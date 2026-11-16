@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 6 Quiz: Similarity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF7;
+    --grid-line: rgba(28,43,74,0.055);
+    --ink: #1C2B4A;
+    --text: #2B3648;
+    --text-soft: #64707F;
+    --blue: #2E86AB;
+    --blue-soft: #E9F3F8;
+    --amber: #D98A2B;
+    --amber-soft: #FCF1DE;
+    --coral: #D65A5A;
+    --coral-soft: #FBEBEB;
+    --teal: #2C9C82;
+    --teal-soft: #E6F5F0;
+    --card-bg: #FFFFFF;
+    --border: #E4E0D4;
+    --gray: #94A0AD;
+    --gray-line: #CBD3DC;
+      --violet: #7C5CBF;
+    --violet-soft: #EFE9F8;
+}
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; color: var(--ink); }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 80px; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; }
+  .back-link:hover { color: var(--blue); }
+
+  .hero { background: var(--ink); border-radius: 18px; padding: 26px 28px; color: #fff; margin-bottom: 22px; }
+  .hero h1 { color: #fff; font-size: 1.7rem; margin: 0 0 6px; }
+  .hero p { margin: 0; color: #C8D3E0; font-size: 0.96rem; max-width: 52ch; }
+
+  .statline { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-soft); margin-bottom: 8px; }
+  .statline b { color: var(--ink); }
+  .progress-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+  .progress-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.25s ease; }
+
+  .qcard {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px;
+    padding: 26px 28px; box-shadow: 0 4px 18px rgba(28,43,74,0.06);
+  }
+  .qkicker { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--blue); margin: 0 0 8px; }
+  .qtext { font-size: 1.15rem; font-weight: 700; color: var(--ink); line-height: 1.35; margin: 0 0 16px; }
+  .diagram-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 6px; margin-bottom: 18px; }
+  .diagram-wrap svg { display: block; width: 100%; height: auto; max-height: 270px; }
+
+  .opt {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; text-align: left; font-family: 'Inter', sans-serif; font-size: 0.98rem; font-weight: 600;
+    color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 10px; cursor: pointer; transition: all 0.15s ease;
+  }
+  .opt:hover:not(.locked) { border-color: var(--blue); background: var(--blue-soft); }
+  .opt .letter {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px; border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; color: var(--text-soft);
+  }
+  .opt.correct { border-color: var(--teal); background: var(--teal-soft); }
+  .opt.correct .letter { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .opt.incorrect { border-color: var(--coral); background: var(--coral-soft); }
+  .opt.incorrect .letter { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .opt.locked { cursor: default; }
+  .opt.dim { opacity: 0.55; }
+
+  .explain {
+    display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+    background: var(--blue-soft); color: var(--ink); font-size: 0.9rem; line-height: 1.45;
+  }
+  .explain.show { display: block; }
+  .explain b { color: var(--blue); }
+
+  .qcontrols { display: flex; justify-content: flex-end; margin-top: 18px; }
+  .btn {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.92rem;
+    border: 1px solid var(--ink); background: var(--ink); color: #fff;
+    border-radius: 10px; padding: 11px 20px; cursor: pointer; transition: opacity 0.15s ease;
+  }
+  .btn:hover { opacity: 0.88; }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+  .btn.ghost { background: var(--card-bg); color: var(--ink); }
+
+  /* results screen */
+  .results { text-align: center; }
+  .score-big { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 3rem; color: var(--ink); margin: 6px 0; }
+  .score-msg { font-size: 1rem; color: var(--text-soft); margin-bottom: 22px; }
+  .missed-list { text-align: left; margin: 20px 0; padding: 0; list-style: none; }
+  .missed-list li { padding: 10px 0; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--text-soft); }
+  .missed-list li b { color: var(--ink); display: block; margin-bottom: 2px; }
+
+  @media (max-width: 480px) {
+    .qtext { font-size: 1.03rem; }
+  }
+  .sec-picker{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+  .sec-picker button{font:600 0.8rem Inter,sans-serif;border:1.5px solid var(--border);background:var(--card-bg);color:var(--text-soft);padding:7px 12px;border-radius:999px;cursor:pointer}
+  .sec-picker button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="geometry.html">&larr; Back to Geometry</a>
+  <div class="hero">
+    <h1>Unit 6 Quiz</h1>
+    <p id="heroSub"></p>
+  </div>
+  <div class="sec-picker" id="secPicker"></div>
+  <div id="quizArea">
+    <div class="statline">
+      <span>Question <b id="qNum">1</b> of <b id="qTotal">1</b></span>
+      <span id="scoreLive">Score: 0</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="qcard">
+      <p class="qkicker" id="qKicker"></p>
+      <p class="qtext" id="qText"></p>
+      <div class="diagram-wrap" id="diagramWrap" style="display:none;"></div>
+      <div id="optsWrap"></div>
+      <div class="explain" id="explain"></div>
+      <div class="qcontrols"><button class="btn" id="btnNext" disabled>Next Question &rarr;</button></div>
+    </div>
+  </div>
+  <div id="resultsArea" style="display:none;">
+    <div class="qcard results">
+      <p class="qkicker">Quiz complete</p>
+      <div class="score-big" id="finalScore">0 / 0</div>
+      <p class="score-msg" id="finalMsg"></p>
+      <ul class="missed-list" id="missedList"></ul>
+      <button class="btn" id="btnRetake">Retake Quiz</button>
+    </div>
+  </div>
+</div>
+<script>
+function svg(inner, vb, h) { return '<svg viewBox="'+vb+'" width="100%" height="'+(h||180)+'" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>'; }
+function lineEl(x1,y1,x2,y2,color,w,dash){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="5 4"':'')+'/>'; }
+function dot(x,y,color,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'" fill="'+(color||'var(--ink)')+'"/>'; }
+function txt(x,y,s,color,size,weight,anchor){ return '<text x="'+x+'" y="'+y+'" fill="'+(color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="'+(size||13)+'" font-weight="'+(weight||700)+'" text-anchor="'+(anchor||'middle')+'">'+s+'</text>'; }
+function poly(pts,color,w,fill){ return '<polygon points="'+pts+'" fill="'+(fill||'none')+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linejoin="round"/>'; }
+function ellipseEl(cx,cy,rx,ry,fill,stroke,w){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function circleEl(cx,cy,r,fill,stroke,w){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function rectEl(x,y,w,h,rx,fill,stroke,sw){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(sw||2.5)+'"/>'; }
+function pathEl(d,stroke,w,fill,dash){ return '<path d="'+d+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="4 3"':'')+'/>'; }
+function wavy(x1,y1,x2,y2,amp,cycles,color,w){
+  var n=28, pts=[];
+  var dx=x2-x1, dy=y2-y1, len=Math.sqrt(dx*dx+dy*dy)||1;
+  var ux=dx/len, uy=dy/len, px=-uy, py=ux;
+  for(var i=0;i<=n;i++){
+    var t=i/n;
+    var bx=x1+dx*t, by=y1+dy*t;
+    var off=Math.sin(t*Math.PI*2*cycles)*amp;
+    pts.push((bx+px*off).toFixed(1)+','+(by+py*off).toFixed(1));
+  }
+  return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round"/>';
+}
+/* ---- Coordinate grid with several figures (original helper for Unit 4) ----
+   opts: {min,max,h, shapes:[{pts,labels,color,dash}], lines:[{a:[x,y],b:[x,y],color,label}], points:[{p,label,color}]} */
+function gridPlot(opts){
+  var min=(opts.min!==undefined)?opts.min:-7, max=(opts.max!==undefined)?opts.max:7;
+  var u=16, pad=16, n=max-min, size=n*u+pad*2;
+  function X(x){ return pad+(x-min)*u; } function Y(y){ return pad+(max-y)*u; }
+  var s='';
+  for(var i=min;i<=max;i++){
+    s+='<line x1="'+X(i)+'" y1="'+Y(min)+'" x2="'+X(i)+'" y2="'+Y(max)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(i)+'" x2="'+X(max)+'" y2="'+Y(i)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+  }
+  if(min<0&&max>0){
+    s+='<line x1="'+X(0)+'" y1="'+Y(min)+'" x2="'+X(0)+'" y2="'+Y(max)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(0)+'" x2="'+X(max)+'" y2="'+Y(0)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+  }
+  (opts.lines||[]).forEach(function(L){
+    s+='<line x1="'+X(L.a[0])+'" y1="'+Y(L.a[1])+'" x2="'+X(L.b[0])+'" y2="'+Y(L.b[1])+'" stroke="'+(L.color||'var(--violet)')+'" stroke-width="2" stroke-dasharray="6 4"/>';
+    if(L.label) s+='<text x="'+(X(L.b[0])+(L.dx||-4))+'" y="'+(Y(L.b[1])+(L.dy||12))+'" fill="'+(L.color||'var(--violet)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" text-anchor="end">'+L.label+'</text>';
+  });
+  (opts.shapes||[]).forEach(function(sh){
+    var col=sh.color||'var(--blue)';
+    var ptsStr=sh.pts.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ');
+    s+=(sh.pts.length>2?'<polygon points="'+ptsStr+'" fill="'+(sh.fill||'none')+'" fill-opacity="0.18"':'<polyline points="'+ptsStr+'" fill="none"')+' stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"'+(sh.dash?' stroke-dasharray="6 4"':'')+'/>';
+    var cx=0,cy=0; sh.pts.forEach(function(p){cx+=p[0];cy+=p[1];}); cx/=sh.pts.length; cy/=sh.pts.length;
+    sh.pts.forEach(function(p,i){
+      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3.4" fill="'+col+'"/>';
+      if(sh.labels&&sh.labels[i]){
+        var dx=p[0]-cx, dy=p[1]-cy, L=Math.sqrt(dx*dx+dy*dy)||1;
+        s+='<text x="'+(X(p[0])+dx/L*13)+'" y="'+(Y(p[1])-dy/L*13+5)+'" fill="'+col+'" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">'+sh.labels[i]+'</text>';
+      }
+    });
+  });
+  (opts.points||[]).forEach(function(P){
+    s+='<circle cx="'+X(P.p[0])+'" cy="'+Y(P.p[1])+'" r="4" fill="'+(P.color||'var(--ink)')+'"/>';
+    if(P.label) s+='<text x="'+(X(P.p[0])+8)+'" y="'+(Y(P.p[1])-7)+'" fill="'+(P.color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">'+P.label+'</text>';
+  });
+  return '<svg viewBox="0 0 '+size+' '+size+'" width="100%" height="'+(opts.h||230)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+}
+
+/* ============ triangle marking helper (original) ============
+   triMark(pts, labels, opts): opts.ticks = {sideIndex: count} (side i = pts[i]→pts[i+1]),
+   opts.arcs = {vertexIndex: count}, opts.right = vertexIndex, opts.color, opts.fill, opts.sideLabels = {i:'text'} */
+function triMark(pts, labels, o){
+  o = o || {}; var col = o.color || 'var(--blue)', s = '';
+  var n = pts.length;
+  s += '<polygon points="'+pts.map(function(p){return p[0]+','+p[1];}).join(' ')+'" fill="'+(o.fill||'none')+'" stroke="'+col+'" stroke-width="2.4" stroke-linejoin="round"/>';
+  var cx=0, cy=0; pts.forEach(function(p){cx+=p[0];cy+=p[1];}); cx/=n; cy/=n;
+  Object.keys(o.ticks||{}).forEach(function(k){
+    var i=+k, a=pts[i], b=pts[(i+1)%n], c=o.ticks[k], mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+    var dx=b[0]-a[0], dy=b[1]-a[1], L=Math.sqrt(dx*dx+dy*dy), ux=dx/L, uy=dy/L, px=-uy, py=ux;
+    for(var t=0;t<c;t++){ var off=(t-(c-1)/2)*5; var x=mx+ux*off, y=my+uy*off;
+      s += '<line x1="'+(x-px*6)+'" y1="'+(y-py*6)+'" x2="'+(x+px*6)+'" y2="'+(y+py*6)+'" stroke="var(--coral)" stroke-width="2"/>'; }
+  });
+  Object.keys(o.arcs||{}).forEach(function(k){
+    var i=+k, v=pts[i], a=pts[(i+n-1)%n], b=pts[(i+1)%n], c=o.arcs[k];
+    var a1=Math.atan2(a[1]-v[1],a[0]-v[0]), a2=Math.atan2(b[1]-v[1],b[0]-v[0]);
+    var d=a2-a1; while(d<=-Math.PI) d+=2*Math.PI; while(d>Math.PI) d-=2*Math.PI;
+    for(var t=0;t<c;t++){ var r=14+t*5; var x1=v[0]+r*Math.cos(a1), y1=v[1]+r*Math.sin(a1), x2=v[0]+r*Math.cos(a1+d), y2=v[1]+r*Math.sin(a1+d);
+      s += '<path d="M'+x1.toFixed(1)+','+y1.toFixed(1)+' A'+r+','+r+' 0 0,'+(d>0?1:0)+' '+x2.toFixed(1)+','+y2.toFixed(1)+'" fill="none" stroke="var(--teal)" stroke-width="2"/>'; }
+  });
+  if(o.right!==undefined){
+    var i=o.right, v=pts[i], a=pts[(i+n-1)%n], b=pts[(i+1)%n];
+    function u(p){ var dx=p[0]-v[0], dy=p[1]-v[1], L=Math.sqrt(dx*dx+dy*dy); return [dx/L*11, dy/L*11]; }
+    var ua=u(a), ub=u(b);
+    s += '<polyline points="'+(v[0]+ua[0])+','+(v[1]+ua[1])+' '+(v[0]+ua[0]+ub[0])+','+(v[1]+ua[1]+ub[1])+' '+(v[0]+ub[0])+','+(v[1]+ub[1])+'" fill="none" stroke="var(--ink)" stroke-width="1.6"/>';
+  }
+  Object.keys(o.sideLabels||{}).forEach(function(k){
+    var i=+k, a=pts[i], b=pts[(i+1)%n], mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2, dx=mx-cx, dy=my-cy, L=Math.sqrt(dx*dx+dy*dy)||1;
+    s += '<text x="'+(mx+dx/L*14)+'" y="'+(my+dy/L*14+4)+'" fill="var(--text-soft)" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" text-anchor="middle">'+o.sideLabels[k]+'</text>';
+  });
+  (labels||[]).forEach(function(l,i){ if(!l) return; var p=pts[i], dx=p[0]-cx, dy=p[1]-cy, L=Math.sqrt(dx*dx+dy*dy)||1;
+    s += '<text x="'+(p[0]+dx/L*13)+'" y="'+(p[1]+dy/L*13+5)+'" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" text-anchor="middle">'+l+'</text>'; });
+  return s;
+}
+function pair(a, b, caption, vb){ return svg(a + b + ((caption&&!window.NOCAP)?txt(210,198,caption,'var(--ink)',11,700):''), vb||'0 0 420 206', 200); }
+
+/* ============ Unit 6 similarity diagrams (original) ============ */
+function scTri(pts,k,ox,oy){ return pts.map(function(p){ return [ox+(p[0]-pts[0][0])*k, oy+(p[1]-pts[0][1])*k]; }); }
+function par(x,y,col){ return '<path d="M'+(x-4)+','+(y-5)+' L'+(x+3)+','+y+' L'+(x-4)+','+(y+5)+'" fill="none" stroke="'+(col||'var(--coral)')+'" stroke-width="2" stroke-linecap="round"/>'; }
+var SM6 = [[30,158],[130,158],[80,98]];
+var BG6 = scTri(SM6,1.5,215,164);
+
+function diagAA(){
+  return pair(triMark(SM6,['A','B','C'],{arcs:{0:1,1:2}}), triMark(BG6,['D','E','F'],{arcs:{0:1,1:2},color:'var(--violet)'}), 'AA~: two pairs of congruent angles');
+}
+function diagSAS6(){
+  return pair(triMark(SM6,['A','B','C'],{arcs:{0:1},sideLabels:{0:'10',2:'8'}}), triMark(BG6,['D','E','F'],{arcs:{0:1},sideLabels:{0:'15',2:'12'},color:'var(--violet)'}), 'SAS~: sides in proportion, included angle congruent');
+}
+function diagSSS6(){
+  return pair(triMark([[30,158],[150,158],[30,68]],['A','B','C'],{right:0,sideLabels:{0:'8',1:'10',2:'6'}}), triMark([[200,164],[380,164],[200,29]],['D','E','F'],{right:0,sideLabels:{0:'12',1:'15',2:'9'},color:'var(--violet)'}), 'SSS~: all three pairs of sides in proportion');
+}
+function diagSimRect(){
+  var s = rectEl(30,110,90,60,4,'var(--blue-soft)','var(--blue)',2.6) + rectEl(180,70,150,100,4,'var(--violet-soft)','var(--violet)',2.6);
+  s += txt(75,185,'9','var(--ink)',13) + txt(20,144,'6','var(--ink)',13) + txt(255,185,'15','var(--ink)',13) + txt(170,124,'10','var(--ink)',13);
+  if(!window.NOCAP) s += txt(210,200,'9/15 = 6/10 = 3/5: same shape, so similar','var(--ink)',11,700);
+  return svg(s,'0 0 420 206',200);
+}
+function diagParallel(){
+  var A=[210,20],B=[80,170],C=[340,170],D=[151.5,87.5],E=[268.5,87.5];
+  var s = triMark([A,B,C],['A','B','C'],{arcs:{0:1,1:2}}) + triMark([A,D,E],['','D','E'],{arcs:{1:2},color:'var(--violet)'});
+  s += par(210,87.5) + par(210,170);
+  if(!window.NOCAP) s += txt(210,198,'DE ∥ BC: ∠D ≅ ∠B (corresponding), ∠A is shared','var(--ink)',11,700);
+  return svg(s,'0 0 420 206',200);
+}
+function diagBowtie(){
+  var A=[80,40],B=[80,160],C=[340,40],D=[340,160],P=[210,100];
+  var s = triMark([A,B,P],['A','B',''],{arcs:{0:1,2:2}}) + triMark([D,C,P],['D','C',''],{arcs:{0:1,2:2},color:'var(--violet)'});
+  s += txt(210,88,'P','var(--ink)',13) + par(80,100) + par(340,100);
+  if(!window.NOCAP) s += txt(210,198,'AB ∥ CD: alternate interior angles, plus vertical angles at P','var(--ink)',11,700);
+  return svg(s,'0 0 420 206',200);
+}
+function diagAltitude(){
+  var A=[40,170],B=[380,170],C=[130,20],D=[130,170];
+  var s = triMark([A,B,C],['A','B','C'],{right:2}) + lineEl(130,20,130,170,'var(--coral)',2.4,true);
+  s += '<polyline points="119,170 119,159 130,159" fill="none" stroke="var(--ink)" stroke-width="1.6"/>';
+  s += txt(130,188,'D','var(--ink)',13) + txt(148,100,'h','var(--coral)',13) + txt(85,160,'x','var(--teal)',13) + txt(255,160,'y','var(--teal)',13);
+  if(!window.NOCAP) s += txt(300,60,'altitude CD ⊥ hypotenuse AB','var(--ink)',11,700);
+  return svg(s,'0 0 420 206',200);
+}
+function diag3Sim(){
+  function f(p,ox){ return [ox+(p[0]-40)*0.45, 170+(p[1]-170)*0.45]; }
+  var A=[40,170],B=[380,170],C=[130,20],D=[130,170];
+  var s = triMark([A,B,C].map(function(p){return f(p,20);}),['A','B','C'],{right:2,arcs:{0:1,1:2}})
+        + triMark([A,C,D].map(function(p){return f(p,215);}),['A','C','D'],{right:2,arcs:{0:1,1:2},color:'var(--violet)'})
+        + triMark([C,B,D].map(function(p){return f(p,270);}),['C','B','D'],{right:2,arcs:{0:1,1:2},color:'var(--teal)'});
+  s += txt(95,196,'ΔABC','var(--ink)',11,700) + txt(233,196,'ΔACD','var(--ink)',11,700) + txt(326,196,'ΔCBD','var(--ink)',11,700);
+  return svg(s,'0 0 420 206',200);
+}
+function diagShadow(){
+  var s = lineEl(110,180,340,180,'var(--gray)',2.2) + lineEl(246,180,246,16,'var(--teal)',4) + lineEl(178,180,178,132,'var(--coral)',4) + lineEl(150,180,246,16,'var(--amber)',2,true);
+  s += dot(150,180,'var(--amber)',4);
+  s += txt(264,100,'pole','var(--teal)',12,700,'start') + txt(150,125,'person','var(--coral)',12,700,'end') + txt(164,198,'shadow','var(--ink)',11,700) + txt(214,198,'shadow','var(--ink)',11,700);
+  if(!window.NOCAP) s += txt(20,34,'same sun angle →','var(--ink)',11,700,'start') + txt(20,48,'similar triangles','var(--ink)',11,700,'start');
+  return svg(s,'0 0 420 206',200);
+}
+
+window.NOCAP = true;
+var DIAGQ = { aa:diagAA, sas6:diagSAS6, sss6:diagSSS6, simRect:diagSimRect, parallel:diagParallel, bowtie:diagBowtie, altitude:diagAltitude, sim3:diag3Sim, shadow:diagShadow };
+/* First option is always correct; the page shuffles options every time. */
+var ALLQ = [
+  {"sec": "6.1", "kicker": "6.1 Proportions", "text": "Solve: 6/9 = n/15.", "opts": ["10", "9", "22.5", "12"], "explain": "Cross multiply: 9n = 6 · 15 = 90, so n = 10. (6/9 and 10/15 both reduce to 2/3.)"},
+  {"sec": "6.1", "kicker": "6.1 Proportions", "text": "Solve: 4/(b + 3) = 8/10.", "opts": ["2", "5", "1", "7"], "explain": "Cross multiply: 40 = 8(b + 3) = 8b + 24, so 8b = 16 and b = 2."},
+  {"sec": "6.1", "kicker": "6.1 Scale Factor", "text": "ΔABC ~ ΔDEF, AB = 6 and DE = 15. What is the scale factor of ABC to DEF?", "opts": ["2/5", "5/2", "9", "3/5"], "explain": "The scale factor of ABC to DEF is AB/DE = 6/15 = 2/5."},
+  {"sec": "6.1", "kicker": "6.1 Scale Factor", "text": "ΔABC ~ ΔDEF with AB = 12, DE = 9, and BC = 20. What is EF?", "opts": ["15", "12", "26.7", "11"], "explain": "AB/DE = BC/EF → 12/9 = 20/EF → 12 · EF = 180 → EF = 15."},
+  {"sec": "6.1", "kicker": "6.1 Enlargement or Reduction?", "text": "A figure is dilated so every side is multiplied by 0.6. What kind of change is this?", "opts": ["A reduction (K < 1)", "An enlargement (K > 1)", "A congruence (K = 1)", "Not similar"], "explain": "K = new ÷ old = 0.6 is less than 1, so the figure gets smaller: a reduction. It is still similar to the original."},
+  {"sec": "6.1", "kicker": "6.1 Perimeters", "text": "Two similar quadrilaterals have scale factor 3/4 (first to second). The first has perimeter 36. What is the perimeter of the second?", "opts": ["48", "27", "36", "12"], "explain": "The ratio of perimeters equals K: 36/P = 3/4 → 3P = 144 → P = 48."},
+  {"sec": "6.1", "kicker": "6.1 Similar Rectangles", "text": "Is a 9 × 6 rectangle similar to a 15 × 10 rectangle?", "opts": ["Yes: 9/15 = 6/10 = 3/5", "No: 9 ≠ 15", "Yes: the areas are equal", "No: the perimeters are different"], "explain": "Both pairs of sides have the same ratio (3/5), and all rectangle angles are right angles, so they are similar.", "diagram": "simRect"},
+  {"sec": "6.1", "kicker": "6.1 Similar Rectangles", "text": "Is a 12 × 8 rectangle similar to a 20 × 15 rectangle?", "opts": ["No: 12/20 = 3/5 but 8/15 ≠ 3/5", "Yes: both are rectangles", "Yes: 12/20 = 3/5", "No: 20 is not a multiple of 12"], "explain": "Similar rectangles need the SAME ratio on both pairs of sides. 12/20 = 0.6 but 8/15 ≈ 0.53."},
+  {"sec": "6.1", "kicker": "6.1 Geometric Mean", "text": "What is the geometric mean of 8 and 18?", "opts": ["12", "13", "144", "10"], "explain": "x² = 8 · 18 = 144, so x = 12. (The average, 13, is the arithmetic mean.)"},
+  {"sec": "6.1", "kicker": "6.1 Similarity Statements", "text": "ABCD ~ WXYZ. Which angle corresponds to ∠C?", "opts": ["∠Y", "∠X", "∠Z", "∠W"], "explain": "Match by position: A ↔ W, B ↔ X, C ↔ Y, D ↔ Z."},
+  {"sec": "6.1", "kicker": "6.1 Similarity Statements", "text": "ABCD ~ WXYZ. Which proportion is correct?", "opts": ["AB/WX = BC/XY", "AB/WX = BC/YZ", "AB/XY = BC/WX", "AB/WZ = BC/XY"], "explain": "Corresponding sides: AB ↔ WX and BC ↔ XY. Both ratios equal K."},
+  {"sec": "6.1", "kicker": "6.1 Real World", "text": "A 6 in × 4 in photo is enlarged so it is 15 in wide. How tall is the enlargement?", "opts": ["10 in", "9 in", "6 in", "7.5 in"], "explain": "6/15 = 4/h → 6h = 60 → h = 10. The enlargement has K = 15/6 = 5/2, so 4 · 5/2 = 10."},
+  {"sec": "6.2", "kicker": "6.2 Similarity Shortcuts — Diagram", "text": "Which shortcut proves these triangles similar?", "opts": ["AA~", "SAS~", "SSS~", "SSA"], "explain": "Two pairs of angles are marked congruent: angle-angle.", "diagram": "aa"},
+  {"sec": "6.2", "kicker": "6.2 Similarity Shortcuts — Diagram", "text": "Which shortcut proves these triangles similar?", "opts": ["SAS~", "SSS~", "AA~", "SSA"], "explain": "Two pairs of sides are in proportion (2/3 each) and the INCLUDED angle is congruent: SAS~.", "diagram": "sas6"},
+  {"sec": "6.2", "kicker": "6.2 Similarity Shortcuts — Diagram", "text": "Which shortcut proves these triangles similar?", "opts": ["SSS~", "SAS~", "AA~", "HL"], "explain": "8/12, 6/9, and 10/15 all equal 2/3: all three pairs of sides are proportional.", "diagram": "sss6"},
+  {"sec": "6.2", "kicker": "6.2 Checking Sides", "text": "Triangle 1 has sides 6, 9, 12. Triangle 2 has sides 10, 15, 20. Are they similar?", "opts": ["Yes, by SSS~ (K = 3/5)", "No: the sides are different", "Yes, by AA~", "Not enough information"], "explain": "6/10 = 9/15 = 12/20 = 3/5. All three ratios match."},
+  {"sec": "6.2", "kicker": "6.2 Checking Sides", "text": "Triangle 1 has sides 4, 7, 9. Triangle 2 has sides 8, 14, 20. Are they similar?", "opts": ["No: 9/20 ≠ 1/2", "Yes: 4/8 = 7/14 = 1/2", "Yes, by SAS~", "Yes, by AA~"], "explain": "Two ratios match (1/2) but the third pair, 9/20, does not. All three must match for SSS~."},
+  {"sec": "6.2", "kicker": "6.2 SAS~", "text": "AB = 6, AC = 10, DE = 9, DF = 15, and ∠A ≅ ∠D. Which statement is correct?", "opts": ["ΔABC ~ ΔDEF by SAS~", "ΔABC ~ ΔDEF by AA~", "ΔABC ~ ΔDEF by SSS~", "They are not similar"], "explain": "6/9 = 10/15 = 2/3 and ∠A is the angle between AB and AC, so SAS~ works."},
+  {"sec": "6.2", "kicker": "6.2 Missing Side", "text": "ΔABC ~ ΔDEF with AB = 8, BC = 12, and DE = 6. Find EF.", "opts": ["9", "16", "4", "8"], "explain": "AB/DE = BC/EF → 8/6 = 12/EF → EF = 72/8 = 9."},
+  {"sec": "6.2", "kicker": "6.2 Overlapping Triangles — Diagram", "text": "DE ∥ BC. Which similarity statement is correct?", "opts": ["ΔADE ~ ΔABC by AA~", "ΔADE ~ ΔABC by SSS~", "ΔADE ~ ΔACB by AA~", "ΔADE ~ ΔABC by SAS~"], "explain": "∠A is shared and ∠ADE ≅ ∠ABC (corresponding angles), so AA~, with D ↔ B and E ↔ C.", "diagram": "parallel"},
+  {"sec": "6.2", "kicker": "6.2 Overlapping Triangles", "text": "DE ∥ BC in ΔABC, with AD = 4, AB = 10, and DE = 6. Find BC.", "opts": ["15", "9.6", "2.4", "24"], "explain": "ΔADE ~ ΔABC, so AD/AB = DE/BC → 4/10 = 6/BC → BC = 60/4 = 15."},
+  {"sec": "6.2", "kicker": "6.2 Shadows — Diagram", "text": "A 5 ft person casts a 4 ft shadow. At the same time a tree casts an 18 ft shadow. How tall is the tree?", "opts": ["22.5 ft", "14.4 ft", "13 ft", "20 ft"], "explain": "Similar right triangles: 5/h = 4/18 → 4h = 90 → h = 22.5 ft.", "diagram": "shadow"},
+  {"sec": "6.2", "kicker": "6.2 Angle Check", "text": "Triangle 1 has angles 50° and 70°. Triangle 2 has angles 70° and 60°. Are they similar?", "opts": ["Yes, by AA~ (the third angles are 60° and 50°)", "No: the angles are different", "Yes, by SSS~", "Not enough information"], "explain": "Triangle 1 is 50°, 70°, 60° and triangle 2 is 70°, 60°, 50°. All three angles match, and AA~ needs only two."},
+  {"sec": "6.2", "kicker": "6.2 Similarity Statement", "text": "In ΔABC and ΔDEF, ∠A ≅ ∠E and ∠B ≅ ∠D. Which similarity statement is correct?", "opts": ["ΔABC ~ ΔEDF", "ΔABC ~ ΔDEF", "ΔABC ~ ΔEFD", "ΔABC ~ ΔFED"], "explain": "Match by position: A ↔ E, B ↔ D, so C ↔ F. That gives ΔABC ~ ΔEDF."},
+  {"sec": "6.2", "kicker": "6.2 Not a Shortcut", "text": "Two triangles have two pairs of proportional sides and a pair of congruent angles that is NOT between those sides. Can you conclude they are similar?", "opts": ["No: that is SSA, not a shortcut", "Yes, by SAS~", "Yes, by AA~", "Yes, by SSS~"], "explain": "SAS~ needs the INCLUDED angle. An angle outside the two sides doesn't guarantee the shape."},
+  {"sec": "6.3", "kicker": "6.3 Proof Reasons — Diagram", "text": "AB ∥ CD, and AD and BC cross at P. What reason proves ∠A ≅ ∠D?", "opts": ["Alternate interior angles theorem", "Vertical angles are congruent", "Reflexive property", "Definition of midpoint"], "explain": "AB ∥ CD with transversal AD makes ∠A and ∠D alternate interior angles.", "diagram": "bowtie"},
+  {"sec": "6.3", "kicker": "6.3 Proof Reasons — Diagram", "text": "Same figure. What reason proves ∠APB ≅ ∠DPC?", "opts": ["Vertical angles are congruent", "Alternate interior angles theorem", "Corresponding angles postulate", "Reflexive property"], "explain": "The two angles are across from each other where AD and BC cross.", "diagram": "bowtie"},
+  {"sec": "6.3", "kicker": "6.3 Proof Reasons", "text": "DE ∥ BC in ΔABC, D on AB and E on AC. What reason proves ∠ADE ≅ ∠ABC?", "opts": ["Corresponding angles postulate", "Vertical angles are congruent", "Reflexive property", "Alternate interior angles theorem"], "explain": "DE and BC are parallel, cut by transversal AB: ∠ADE and ∠ABC are corresponding angles."},
+  {"sec": "6.3", "kicker": "6.3 Proof Reasons", "text": "Overlapping triangles ΔADE and ΔABC share ∠A. What reason lets you write ∠A ≅ ∠A?", "opts": ["Reflexive property", "Vertical angles are congruent", "Given", "Corresponding angles postulate"], "explain": "A shared angle is congruent to itself: reflexive property."},
+  {"sec": "6.3", "kicker": "6.3 Proof Reasons", "text": "Given ∠PQR and ∠XYZ are right angles. What reason proves ∠PQR ≅ ∠XYZ?", "opts": ["All right angles are congruent", "Reflexive property", "Vertical angles are congruent", "SAS~"], "explain": "Any two right angles are congruent."},
+  {"sec": "6.3", "kicker": "6.3 Last Line", "text": "Given: ∠N ≅ ∠Q and MN/PQ = NO/QR. What is the final reason for ΔMNO ~ ΔPQR?", "opts": ["SAS~", "AA~", "SSS~", "Reflexive property"], "explain": "Two proportional sides plus the angle between them (∠N is between MN and NO): SAS~."},
+  {"sec": "6.3", "kicker": "6.3 Last Line", "text": "Given: AB/DE = BC/EF = AC/DF. What is the final reason for ΔABC ~ ΔDEF?", "opts": ["SSS~", "SAS~", "AA~", "Given"], "explain": "All three pairs of sides are proportional: SSS~."},
+  {"sec": "6.3", "kicker": "6.3 Equilateral", "text": "Given: ΔSTU and ΔVWX are equilateral. Why are they similar?", "opts": ["AA~: every angle is 60°", "SSS~: all sides are congruent", "They are congruent", "SAS~: they share an angle"], "explain": "Every angle of an equilateral triangle is 60°, so two pairs of angles match: AA~."},
+  {"sec": "6.3", "kicker": "6.3 Strategy", "text": "The Given line says a pair of sides is parallel. What should you look for next?", "opts": ["Corresponding or alternate interior angles", "Congruent sides for SSS~", "A midpoint", "The hypotenuse"], "explain": "Parallel sides give congruent angles, which you can use for AA~."},
+  {"sec": "6.3", "kicker": "6.3 Last Line", "text": "What is usually the LAST line of a similarity proof?", "opts": ["The similarity statement, with AA~, SAS~ or SSS~ as the reason", "The given information", "The reflexive property", "A list of all the congruent angles"], "explain": "Build up your pairs of angles or sides first, then finish with the similarity statement and the shortcut you used."},
+  {"sec": "6.4", "kicker": "6.4 Altitude — Diagram", "text": "Right ΔABC has its right angle at C, and altitude CD is drawn to hypotenuse AB. Which statement is true?", "opts": ["ΔACD ~ ΔABC", "ΔACD ≅ ΔABC", "ΔACD ~ ΔCDB with A ↔ C, C ↔ D", "ΔACD ~ ΔBAC"], "explain": "The altitude to the hypotenuse makes two smaller right triangles, each similar to the whole triangle (they share an acute angle with it).", "diagram": "altitude"},
+  {"sec": "6.4", "kicker": "6.4 Altitude", "text": "The altitude to the hypotenuse splits it into pieces of length 4 and 9. Find the altitude.", "opts": ["6", "6.5", "13", "36"], "explain": "h² = 4 · 9 = 36, so h = 6."},
+  {"sec": "6.4", "kicker": "6.4 Altitude", "text": "The altitude to the hypotenuse is 6, and one piece of the hypotenuse is 4. How long is the other piece?", "opts": ["9", "1.5", "2", "24"], "explain": "4/6 = 6/y → 4y = 36 → y = 9."},
+  {"sec": "6.4", "kicker": "6.4 Altitude", "text": "The pieces of the hypotenuse are 5 and 20. Find the altitude.", "opts": ["10", "12.5", "15", "100"], "explain": "h² = 5 · 20 = 100, so h = 10."},
+  {"sec": "6.4", "kicker": "6.4 Altitude — Radicals", "text": "The pieces of the hypotenuse are 4 and 10. Find the altitude.", "opts": ["2√10 ≈ 6.3", "7", "14", "√14 ≈ 3.7"], "explain": "h² = 4 · 10 = 40, so h = √40 = 2√10 ≈ 6.3."},
+  {"sec": "6.4", "kicker": "6.4 Leg Rule", "text": "Right ΔABC (right angle at C) has altitude CD, with AD = 3 and DB = 9. How long is leg AC?", "opts": ["6", "4.5", "9", "3√3"], "explain": "AB = 3 + 9 = 12. AC² = AD · AB = 3 · 12 = 36, so AC = 6."},
+  {"sec": "6.4", "kicker": "6.4 Leg Rule", "text": "The altitude splits a hypotenuse into pieces 16 and 9. How long is the leg next to the piece of length 16?", "opts": ["20", "12", "25", "√(16 · 9)"], "explain": "The whole hypotenuse is 25. Leg² = 16 · 25 = 400, so the leg is 20. (The other leg is √(9 · 25) = 15.)"},
+  {"sec": "6.4", "kicker": "6.4 Setting Up", "text": "Which proportion is correct for AD, AC, and AB (altitude CD, right angle at C)?", "opts": ["AD/AC = AC/AB", "AD/AC = AB/AC", "AD/CD = AB/AC", "AC/AD = CB/AB"], "explain": "AC is the geometric mean of AD and AB, so it appears twice in the middle: AD/AC = AC/AB."},
+  {"sec": "6.4", "kicker": "6.4 Check Your Work", "text": "Right ΔPQR has altitude QS to hypotenuse PR, with PS = 2 and SR = 8. Find QS.", "opts": ["4", "5", "16", "√10"], "explain": "QS² = 2 · 8 = 16, so QS = 4."},
+  {"sec": "6.4", "kicker": "6.4 Altitude from the Legs", "text": "A right triangle has legs 6 and 8 and hypotenuse 10. How long is the altitude to the hypotenuse?", "opts": ["4.8", "5", "7", "2.4"], "explain": "Area = ½ · 6 · 8 = 24 = ½ · 10 · h, so h = 4.8."},
+  {"sec": "6.4", "kicker": "6.4 Area", "text": "Altitude 6 splits a hypotenuse into pieces 4 and 9. What is the area of the whole triangle?", "opts": ["39", "78", "54", "24"], "explain": "The hypotenuse is 4 + 9 = 13, so area = ½ · 13 · 6 = 39."},
+  {"sec": "6.4", "kicker": "6.4 Altitude", "text": "The altitude to the hypotenuse is 6 and one piece of the hypotenuse is 12. How long is the other piece?", "opts": ["3", "2", "72", "18"], "explain": "12/6 = 6/y → 12y = 36 → y = 3."}
+];
+var SECS=[['all','All of Unit 6'],['6.1','6.1 Similarity Basics'],['6.2','6.2 Triangle Similarity'],['6.3','6.3 Proofs'],['6.4','6.4 Right Triangles']];
+
+
+/* ---- quiz engine: per-lesson picker + answer order shuffled on every render ---- */
+var Q = ALLQ.slice(), idx = 0, score = 0, answered = false, missed = [], shown = [];
+
+function render(){
+  var q = Q[idx];
+  document.getElementById('qNum').textContent = idx+1;
+  document.getElementById('qTotal').textContent = Q.length;
+  document.getElementById('scoreLive').textContent = 'Score: '+score;
+  document.getElementById('progressFill').style.width = Math.round((idx/Q.length)*100)+'%';
+  document.getElementById('qKicker').textContent = q.kicker;
+  document.getElementById('qText').innerHTML = q.text;
+  var dWrap = document.getElementById('diagramWrap');
+  if(q.plot){ dWrap.style.display='block'; dWrap.innerHTML = gridPlot(q.plot); }
+  else if(q.diagram && DIAGQ[q.diagram]){ dWrap.style.display='block'; dWrap.innerHTML = DIAGQ[q.diagram](); }
+  else { dWrap.style.display='none'; dWrap.innerHTML=''; }
+  var optsWrap = document.getElementById('optsWrap');
+  optsWrap.innerHTML='';
+  var letters=['A','B','C','D'];
+  shown = q.opts.map(function(_,k){return k;});
+  for(var k=shown.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=shown[k]; shown[k]=shown[j]; shown[j]=t; }
+  shown.forEach(function(orig, i){
+    var b = document.createElement('button');
+    b.className='opt';
+    b.innerHTML = '<span class="letter">'+letters[i]+'</span><span>'+q.opts[orig]+'</span>';
+    b.addEventListener('click', function(){ selectAnswer(orig); });
+    optsWrap.appendChild(b);
+  });
+  document.getElementById('explain').classList.remove('show');
+  document.getElementById('explain').textContent='';
+  document.getElementById('btnNext').disabled = true;
+  answered = false;
+}
+
+function selectAnswer(i){
+  if(answered) return;
+  answered = true;
+  var q = Q[idx];
+  document.querySelectorAll('.opt').forEach(function(el,pos){
+    var i2 = shown[pos];
+    el.classList.add('locked');
+    if(i2===0) el.classList.add('correct');
+    else if(i2===i) el.classList.add('incorrect');
+    else el.classList.add('dim');
+  });
+  if(i===0) score++; else missed.push(q);
+  document.getElementById('scoreLive').textContent = 'Score: '+score;
+  var ex = document.getElementById('explain');
+  ex.innerHTML = '<b>'+(i===0?'Correct. ':'Not quite. ')+'</b>'+q.explain;
+  ex.classList.add('show');
+  document.getElementById('btnNext').disabled = false;
+}
+
+function nextQuestion(){ if(idx < Q.length-1){ idx++; render(); } else { showResults(); } }
+
+function showResults(){
+  document.getElementById('quizArea').style.display='none';
+  document.getElementById('resultsArea').style.display='block';
+  document.getElementById('finalScore').textContent = score+' / '+Q.length;
+  var pct = Math.round((score/Q.length)*100), msg;
+  if(pct===100) msg = 'Perfect score — locked in.';
+  else if(pct>=80) msg = 'Strong work. Review the missed ones below and you\'ve got it.';
+  else if(pct>=60) msg = 'Good start — a few gaps to close. Check the missed questions below.';
+  else msg = 'Worth another pass through the flashcards before the next round.';
+  document.getElementById('finalMsg').textContent = msg+' ('+pct+'%)';
+  var list = document.getElementById('missedList'); list.innerHTML='';
+  if(missed.length===0){ var li=document.createElement('li'); li.textContent='No missed questions — nice.'; list.appendChild(li); }
+  else missed.forEach(function(q){ var li=document.createElement('li'); li.innerHTML='<b>'+q.text+'</b>Correct answer: '+q.opts[0]; list.appendChild(li); });
+}
+
+var currentSec = 'all';
+function startSec(k){
+  currentSec = k;
+  Q = k==='all' ? ALLQ.slice() : ALLQ.filter(function(x){return x.sec===k;});
+  idx=0; score=0; missed=[]; answered=false;
+  document.getElementById('resultsArea').style.display='none';
+  document.getElementById('quizArea').style.display='block';
+  var label=SECS.filter(function(s){return s[0]===k;})[0][1];
+  document.getElementById('heroSub').textContent = Q.length+' questions · '+label+'. Pick a lesson below or take the whole unit. Answer order shuffles every time.';
+  Array.prototype.forEach.call(document.getElementById('secPicker').children,function(b){b.classList.toggle('active',b.dataset.k===k);});
+  render();
+}
+document.getElementById('btnNext').addEventListener('click', nextQuestion);
+document.getElementById('btnRetake').addEventListener('click', function(){ startSec(currentSec); });
+(function(){ var p=document.getElementById('secPicker');
+  SECS.forEach(function(s){ var b=document.createElement('button'); b.textContent=s[1]; b.dataset.k=s[0]; b.onclick=function(){startSec(s[0]);}; p.appendChild(b); });
+})();
+startSec('all');
+</script>
+</body>
+</html>

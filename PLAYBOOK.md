@@ -20,6 +20,7 @@ A static study site: study guide + flashcards + self-graded quiz per unit, organ
 - `unit3_guide.html`, `unit3_flashcards.html`, `unit3_quiz.html` — Geometry Unit 3, Quadrilaterals (lessons 3.1–3.10)
 - `unit4_guide.html`, `unit4_flashcards.html`, `unit4_quiz.html` — Geometry Unit 4, Transformations (lessons 4.1–4.7)
 - `unit5_guide.html`, `unit5_flashcards.html`, `unit5_quiz.html` — Geometry Unit 5, Congruent Triangles (lessons 5.1–5.4)
+- `unit6_guide.html`, `unit6_flashcards.html`, `unit6_quiz.html` — Geometry Unit 6, Similarity (lessons 6.1–6.4)
 - `bio_unit1_*`, `bio_unit2_*`, `bio_unit3_*` — Biology units
 
 **Pattern for every future unit:** three files named `unitN_guide.html` / `unitN_flashcards.html` / `unitN_quiz.html`, linked from the relevant subject page under a new "Unit N — <title>" section-label block, and given a card on that subject page. Biology files use the `bio_` prefix (`bio_unitN_*`).
@@ -52,7 +53,7 @@ Source materials are kept outside this repo and are never committed to it.
 
 ## Publishing
 
-The Claude GitHub app is installed on this repo, so a Claude session can push directly once the site owner has approved the update. In a cloud session, attach the repo with push access first; before that, pushes fail with a git-proxy 403 ("not in this session's authorized repository set"). If pushing still fails:
+The Claude GitHub app is installed on this repo, so a Claude session can push directly once the site owner has approved the update. In a cloud session, attach the repo with push access first; before that, pushes fail with a git-proxy 403 ("not in this session's authorized repository set"). (Nov 16: attaching the repo with `add_repo` and push access worked, so direct pushes are the default.) If pushing still fails:
 
 1. If the session offers a way to attach the repo with push access, try that once.
 2. Otherwise, commit locally, then package `git format-patch origin/main --stdout > update.patch` plus a zip of the repo minus `.git`, and hand both to the site owner.
@@ -75,6 +76,8 @@ The Geometry teacher approved the content going back up (site owner confirmed, S
 - **Unit 3** (Quadrilaterals, 3.1–3.10; no 3.5/3.8 materials): guide with 6 tabs, 34 flashcards in 5 categories, 31-question quiz.
 - **Unit 4** (Transformations, 4.1–4.7; no 4.4 file): guide with 7 tabs, 30 flashcards in 5 categories, 58-question quiz with a per-lesson picker and runtime shuffle. 4.8/4.9 are reviews with no new content. All coordinates are original and generated/checked by script. The handouts are headed "3.1–3.8 H Geo" but are filed as Unit 4; the site uses the Unit 4 numbers. Key slips: the rotations key labels J as (−5, 3) where the graph shows (−5, −3); the 4.5 key gives R180 of B(10, −5) as (5, −10) and of C(8, 3) as (−3, −8) (should be (−10, 5) and (−8, −3)).
 - **Unit 5** (Congruent Triangles, 5.1–5.4): guide with 4 tabs, 22 flashcards in 3 categories, 31-question quiz with a per-lesson picker and runtime shuffle. Some handouts are headed "4.1–4.4" but are filed as Unit 5. Keys added Oct 29: the 5.3 key matches the handout; the file "5.4 H proofs key.pdf" is actually a separate 16-proof set (©Lindsay Bowden 2019, third-party: scope only, never copied) that introduced CPCTC, definition of perpendicular, and corresponding angles as reasons, now covered with original examples. All proofs and examples on the site are original.
+
+- **Unit 6** (Similarity, 6.1–6.4): guide with 4 tabs, 24 flashcards in 4 categories, 47-question quiz with a per-lesson picker and runtime shuffle. Built Nov 16 from the 6.1–6.4 worksheets and keys (6.6/6.7 and later lessons not yet posted as files; the "Part 1 Midterm review" is cumulative, not Unit 6). The class convention for "scale factor of A to B" is A's side ÷ B's side (all keys do this), while dilations use new ÷ old; the pages say both. Key notes: the 6.1 warm-up (b) key shows b = −10 but circles −3/2 (−3/2 is correct); the key PDFs are titled "5.x" inside but are the Unit 6 lessons. 6.1 and 6.4 handouts are partly third-party textbook material (scope only, never copied); all examples and quiz numbers are original and checked by script.
 
 ### Biology (live)
 
