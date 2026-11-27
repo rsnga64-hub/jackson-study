@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4: Cell Division &amp; DNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF7;
+    --grid-line: rgba(28,43,74,0.055);
+    --ink: #1C2B4A;
+    --text: #2B3648;
+    --text-soft: #64707F;
+    --blue: #2E86AB;
+    --blue-soft: #E9F3F8;
+    --amber: #D98A2B;
+    --amber-soft: #FCF1DE;
+    --coral: #D65A5A;
+    --coral-soft: #FBEBEB;
+    --teal: #2C9C82;
+    --teal-soft: #E6F5F0;
+    --violet: #7C5CBF;
+    --violet-soft: #EFE9F8;
+    --card-bg: #FFFFFF;
+    --border: #E4E0D4;
+      --gray: #94A0AD;
+    --gray-line: #CBD3DC;
+}
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--ink);
+  }
+
+  a { color: inherit; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; }
+  .back-link:hover { color: var(--blue); }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: var(--ink);
+    border-radius: 18px;
+    padding: 28px 30px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-text h1 {
+    color: #fff;
+    font-size: 1.9rem;
+    margin: 0 0 6px;
+    line-height: 1.15;
+  }
+  .hero-text p {
+    margin: 0;
+    color: #C8D3E0;
+    font-size: 0.98rem;
+    max-width: 48ch;
+  }
+  .hero svg { flex-shrink: 0; }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 26px 0 20px;
+  }
+  .tab-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.86rem;
+    border: 1.5px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-soft);
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: transform 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .tab-btn:hover { transform: translateY(-1px); }
+  .tab-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .tab-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* ---------- Panels ---------- */
+  .panel { display: none; animation: fade .18s ease; }
+  .panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .section-title {
+    font-size: 1.3rem;
+    margin: 0 0 4px;
+  }
+  .section-sub {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    margin: 0 0 18px;
+  }
+
+  /* ---------- Callout boxes ---------- */
+  .box {
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 14px 0;
+    border-left: 4px solid transparent;
+  }
+  .box h4 {
+    margin: 0 0 6px;
+    font-size: 0.98rem;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .box p, .box ul { margin: 0; font-size: 0.93rem; line-height: 1.55; }
+  .box ul { padding-left: 20px; }
+  .box ul li { margin: 4px 0; }
+
+  .box.theorem { background: var(--blue-soft); border-color: var(--blue); }
+  .box.theorem h4 { color: var(--blue); }
+  .box.postulate { background: var(--teal-soft); border-color: var(--teal); }
+  .box.postulate h4 { color: var(--teal); }
+  .box.watch { background: var(--coral-soft); border-color: var(--coral); }
+  .box.watch h4 { color: var(--coral); }
+  .box.tip { background: var(--amber-soft); border-color: var(--amber); }
+  .box.tip h4 { color: var(--amber); }
+
+  /* ---------- Definition grid ---------- */
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .def-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .def-card .term {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .def-card .desc { font-size: 0.85rem; color: var(--text-soft); }
+
+  .proof-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink);
+    margin: 18px 0 8px;
+  }
+
+  /* ---------- Numeric example (reused here for worked facts) ---------- */
+  .numex {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    font-size: 0.9rem;
+  }
+  .numex .setup { color: var(--text-soft); margin-bottom: 6px; }
+  .numex .steps { font-family: 'Space Grotesk', sans-serif; color: var(--ink); line-height: 1.7; }
+
+  /* ---------- Diagram wrapper ---------- */
+  .diagram-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 14px auto 4px;
+    max-width: 440px;
+  }
+  .diagram-wrap svg { display: block; width: 100%; height: auto; }
+  .diagram-caption {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin: 0 0 16px;
+  }
+
+  /* ---------- Footer: reasons bank + checklist ---------- */
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 16px;
+    margin-top: 34px;
+  }
+  @media (max-width: 700px) { .foot-grid { grid-template-columns: 1fr; } }
+
+  .foot-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .foot-card h3 { font-size: 1rem; margin: 0 0 10px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 0.78rem;
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-weight: 600;
+  }
+  .checklist { list-style: none; margin: 0; padding: 0; font-size: 0.87rem; }
+  .checklist li {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checkmark {
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    margin-top: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="biology.html">&larr; Back to Biology</a>
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Unit 4 &mdash; Cell Division &amp; DNA</h1>
+      <p>Lessons 4.1&ndash;4.3: why cells divide, binary fission and mitosis, the cell cycle and its checkpoints, cancer, and DNA structure and replication.</p>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="panels"></div>
+  <div class="foot-grid">
+    <div class="foot-card">
+      <h3>Term bank</h3>
+      <div class="chip-row"><span class="chip">Asexual reproduction</span><span class="chip">Binary fission</span><span class="chip">Budding</span><span class="chip">Spores</span><span class="chip">Regeneration</span><span class="chip">Fragmentation</span><span class="chip">Nucleoid</span><span class="chip">Origin of replication</span><span class="chip">Septum</span><span class="chip">Mitosis</span><span class="chip">Somatic cell</span><span class="chip">Chromatin</span><span class="chip">Chromosome</span><span class="chip">Chromatid</span><span class="chip">Centromere</span><span class="chip">Centrioles</span><span class="chip">Spindle fibers</span><span class="chip">Prophase</span><span class="chip">Metaphase</span><span class="chip">Anaphase</span><span class="chip">Telophase</span><span class="chip">Cytokinesis</span><span class="chip">Cleavage furrow</span><span class="chip">Cell plate</span><span class="chip">Cell cycle</span><span class="chip">Interphase</span><span class="chip">G1 / S / G2 / M</span><span class="chip">G0</span><span class="chip">Checkpoint</span><span class="chip">Cyclin</span><span class="chip">Cdk</span><span class="chip">MPF</span><span class="chip">Growth factor</span><span class="chip">Apoptosis</span><span class="chip">Tumor</span><span class="chip">Benign</span><span class="chip">Malignant</span><span class="chip">Metastasis</span><span class="chip">Proto-oncogene</span><span class="chip">Oncogene</span><span class="chip">Tumor suppressor</span><span class="chip">p53</span><span class="chip">HeLa cells</span><span class="chip">Nucleotide</span><span class="chip">Deoxyribose</span><span class="chip">Nitrogenous base</span><span class="chip">Adenine / Thymine</span><span class="chip">Guanine / Cytosine</span><span class="chip">Purine / Pyrimidine</span><span class="chip">Chargaff&#39;s rule</span><span class="chip">Double helix</span><span class="chip">Antiparallel</span><span class="chip">DNA replication</span><span class="chip">Helicase</span><span class="chip">Topoisomerase</span><span class="chip">DNA polymerase</span><span class="chip">Ligase</span><span class="chip">Okazaki fragment</span><span class="chip">Semi-conservative</span><span class="chip">Mutation</span></div>
+    </div>
+    <div class="foot-card">
+      <h3>Before you answer</h3>
+      <ul class="checklist"><li><span class="checkmark">✓</span><span><b>Order of mitosis:</b> prophase → metaphase → anaphase → telophase, then cytokinesis. Order of the cycle: G1 → S → G2 → M.</span></li><li><span class="checkmark">✓</span><span><b>Where is DNA copied?</b> S phase. <b>Which checkpoint?</b> G1 = size, nutrients, growth factors, DNA damage. G2 = DNA fully copied. M = chromosomes attached.</span></li><li><span class="checkmark">✓</span><span><b>Count chromosomes, not chromatids:</b> a duplicated chromosome is still 1 chromosome with 2 chromatids. Mitosis gives daughters the same number as the parent.</span></li><li><span class="checkmark">✓</span><span><b>Binary fission vs. mitosis:</b> bacteria have no nucleus or spindle, and copying and separating overlap.</span></li><li><span class="checkmark">✓</span><span><b>Base pairs:</b> A–T and G–C. Chargaff: [A] = [T], [G] = [C]. RNA has uracil in place of thymine.</span></li><li><span class="checkmark">✓</span><span><b>Heads up:</b> the "C words" (chromatin, chromosome, chromatid, centromere, centrioles) were left for students to look up in class, so the definitions here are the standard ones. Same for the oncogene / tumor suppressor details (see the Cancer tab).</span></li></ul>
+    </div>
+  </div>
+</div>
+<script>
+function svg(inner, vb, h) { return '<svg viewBox="'+vb+'" width="100%" height="'+(h||180)+'" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>'; }
+function lineEl(x1,y1,x2,y2,color,w,dash){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="5 4"':'')+'/>'; }
+function dot(x,y,color,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'" fill="'+(color||'var(--ink)')+'"/>'; }
+function txt(x,y,s,color,size,weight,anchor){ return '<text x="'+x+'" y="'+y+'" fill="'+(color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="'+(size||13)+'" font-weight="'+(weight||700)+'" text-anchor="'+(anchor||'middle')+'">'+s+'</text>'; }
+function poly(pts,color,w,fill){ return '<polygon points="'+pts+'" fill="'+(fill||'none')+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linejoin="round"/>'; }
+function ellipseEl(cx,cy,rx,ry,fill,stroke,w){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function circleEl(cx,cy,r,fill,stroke,w){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function rectEl(x,y,w,h,rx,fill,stroke,sw){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(sw||2.5)+'"/>'; }
+function pathEl(d,stroke,w,fill,dash){ return '<path d="'+d+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="4 3"':'')+'/>'; }
+function wavy(x1,y1,x2,y2,amp,cycles,color,w){
+  var n=28, pts=[];
+  var dx=x2-x1, dy=y2-y1, len=Math.sqrt(dx*dx+dy*dy)||1;
+  var ux=dx/len, uy=dy/len, px=-uy, py=ux;
+  for(var i=0;i<=n;i++){
+    var t=i/n;
+    var bx=x1+dx*t, by=y1+dy*t;
+    var off=Math.sin(t*Math.PI*2*cycles)*amp;
+    pts.push((bx+px*off).toFixed(1)+','+(by+py*off).toFixed(1));
+  }
+  return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round"/>';
+}
+/* ---- Coordinate grid with several figures (original helper for Unit 4) ----
+   opts: {min,max,h, shapes:[{pts,labels,color,dash}], lines:[{a:[x,y],b:[x,y],color,label}], points:[{p,label,color}]} */
+function gridPlot(opts){
+  var min=(opts.min!==undefined)?opts.min:-7, max=(opts.max!==undefined)?opts.max:7;
+  var u=16, pad=16, n=max-min, size=n*u+pad*2;
+  function X(x){ return pad+(x-min)*u; } function Y(y){ return pad+(max-y)*u; }
+  var s='';
+  for(var i=min;i<=max;i++){
+    s+='<line x1="'+X(i)+'" y1="'+Y(min)+'" x2="'+X(i)+'" y2="'+Y(max)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(i)+'" x2="'+X(max)+'" y2="'+Y(i)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+  }
+  if(min<0&&max>0){
+    s+='<line x1="'+X(0)+'" y1="'+Y(min)+'" x2="'+X(0)+'" y2="'+Y(max)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(0)+'" x2="'+X(max)+'" y2="'+Y(0)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+  }
+  (opts.lines||[]).forEach(function(L){
+    s+='<line x1="'+X(L.a[0])+'" y1="'+Y(L.a[1])+'" x2="'+X(L.b[0])+'" y2="'+Y(L.b[1])+'" stroke="'+(L.color||'var(--violet)')+'" stroke-width="2" stroke-dasharray="6 4"/>';
+    if(L.label) s+='<text x="'+(X(L.b[0])+(L.dx||-4))+'" y="'+(Y(L.b[1])+(L.dy||12))+'" fill="'+(L.color||'var(--violet)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" text-anchor="end">'+L.label+'</text>';
+  });
+  (opts.shapes||[]).forEach(function(sh){
+    var col=sh.color||'var(--blue)';
+    var ptsStr=sh.pts.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ');
+    s+=(sh.pts.length>2?'<polygon points="'+ptsStr+'" fill="'+(sh.fill||'none')+'" fill-opacity="0.18"':'<polyline points="'+ptsStr+'" fill="none"')+' stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"'+(sh.dash?' stroke-dasharray="6 4"':'')+'/>';
+    var cx=0,cy=0; sh.pts.forEach(function(p){cx+=p[0];cy+=p[1];}); cx/=sh.pts.length; cy/=sh.pts.length;
+    sh.pts.forEach(function(p,i){
+      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3.4" fill="'+col+'"/>';
+      if(sh.labels&&sh.labels[i]){
+        var dx=p[0]-cx, dy=p[1]-cy, L=Math.sqrt(dx*dx+dy*dy)||1;
+        s+='<text x="'+(X(p[0])+dx/L*13)+'" y="'+(Y(p[1])-dy/L*13+5)+'" fill="'+col+'" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">'+sh.labels[i]+'</text>';
+      }
+    });
+  });
+  (opts.points||[]).forEach(function(P){
+    s+='<circle cx="'+X(P.p[0])+'" cy="'+Y(P.p[1])+'" r="4" fill="'+(P.color||'var(--ink)')+'"/>';
+    if(P.label) s+='<text x="'+(X(P.p[0])+8)+'" y="'+(Y(P.p[1])-7)+'" fill="'+(P.color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">'+P.label+'</text>';
+  });
+  return '<svg viewBox="0 0 '+size+' '+size+'" width="100%" height="'+(opts.h||230)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+}
+
+function arrowTo(x1,y1,x2,y2,color,w){
+  var dx=x2-x1, dy=y2-y1, L=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/L, uy=dy/L, px=-uy, py=ux, h=9;
+  var bx=x2-ux*h, by=y2-uy*h;
+  return lineEl(x1,y1,bx,by,color,w||2.5) + poly(x2+','+y2+' '+(bx+px*5)+','+(by+py*5)+' '+(bx-px*5)+','+(by-py*5),color,1.5,color);
+}
+function hexagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<6;i++){ var a=Math.PI/3*i+Math.PI/6; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function pentagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<5;i++){ var a=-Math.PI/2+2*Math.PI/5*i; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function phos(x,y){ return circleEl(x,y,13,'var(--amber-soft)','var(--amber)',2.2) + txt(x,y+4,'P','var(--amber)',11,700); }
+function carbons(x,y,n,color){ var s=''; for(var i=0;i<n;i++) s+=circleEl(x+i*13,y,5.5,'var(--card-bg)',color||'var(--ink)',1.6); return s; }
+
+
+function xmark(x,y,c,s){ s=s||6; return lineEl(x-s,y-s*1.1,x+s,y+s*1.1,c||'var(--blue)',3)+lineEl(x+s,y-s*1.1,x-s,y+s*1.1,c||'var(--blue)',3); }
+function sect(cx,cy,r,a1,a2,fill,stroke){
+  function p(a){ var t=a*Math.PI/180; return (cx+r*Math.sin(t)).toFixed(1)+','+(cy-r*Math.cos(t)).toFixed(1); }
+  var large=(a2-a1)>180?1:0;
+  return '<path d="M'+cx+','+cy+' L'+p(a1)+' A'+r+','+r+' 0 '+large+' 1 '+p(a2)+' Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2" stroke-linejoin="round"/>';
+}
+function polar(cx,cy,r,a){ var t=a*Math.PI/180; return [cx+r*Math.sin(t), cy-r*Math.cos(t)]; }
+
+/* binary fission */
+function diagFission(){
+  var i = rectEl(14,38,92,50,25,'var(--teal-soft)','var(--teal)',2.2) + circleEl(60,63,14,'none','var(--coral)',2.5) + dot(60,49,'var(--coral)',3.5)
+    + txt(60,108,'1. DNA copying starts','var(--ink)',9.5,700) + txt(60,121,'at the origin','var(--text-soft)',9,600)
+    + arrowTo(112,63,134,63,'var(--ink)',2)
+    + rectEl(140,38,124,50,25,'var(--teal-soft)','var(--teal)',2.2) + circleEl(176,63,12,'none','var(--coral)',2.5) + circleEl(228,63,12,'none','var(--coral)',2.5)
+    + txt(202,108,'2. cell lengthens,','var(--ink)',9.5,700) + txt(202,121,'copies move apart','var(--text-soft)',9,600)
+    + arrowTo(270,63,292,63,'var(--ink)',2)
+    + rectEl(298,38,52,50,22,'var(--teal-soft)','var(--teal)',2.2) + rectEl(356,38,52,50,22,'var(--teal-soft)','var(--teal)',2.2)
+    + circleEl(324,63,11,'none','var(--coral)',2.5) + circleEl(382,63,11,'none','var(--coral)',2.5)
+    + txt(353,108,'3. septum forms,','var(--ink)',9.5,700) + txt(353,121,'2 identical cells','var(--text-soft)',9,600)
+    + txt(210,22,'no nucleus, no spindle: DNA copying and separating overlap','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 130',150);
+}
+
+/* cell cycle wheel */
+function diagCycle(){
+  var cx=105, cy=88, r=62, i='';
+  i += sect(cx,cy,r,0,148,'var(--blue-soft)','var(--blue)') + sect(cx,cy,r,148,250,'var(--teal-soft)','var(--teal)')
+     + sect(cx,cy,r,250,322,'var(--amber-soft)','var(--amber)') + sect(cx,cy,r,322,360,'var(--coral-soft)','var(--coral)');
+  var g1=polar(cx,cy,38,74), s=polar(cx,cy,38,199), g2=polar(cx,cy,38,286), m=polar(cx,cy,48,341);
+  i += txt(g1[0],g1[1]+4,'G1','var(--blue)',14,700) + txt(s[0],s[1]+4,'S','var(--teal)',14,700) + txt(g2[0],g2[1]+4,'G2','var(--amber)',14,700) + txt(m[0]+2,m[1]-1,'M','var(--coral)',11,700);
+  var c1=polar(cx,cy,r,148), c2=polar(cx,cy,r,322), c3=polar(cx,cy,r,344);
+  i += dot(c1[0],c1[1],'var(--ink)',5.5) + dot(c2[0],c2[1],'var(--ink)',5.5) + dot(c3[0],c3[1],'var(--ink)',5.5);
+  i += circleEl(205,40,16,'var(--card-bg)','var(--gray)',2.2) + txt(205,45,'G0','var(--text-soft)',12,700)
+     + arrowTo(170,62,189,48,'var(--gray)',2);
+  i += txt(232,22,'● = checkpoint','var(--ink)',9.5,700,'start')
+     + txt(232,64,'G1: size, nutrients,','var(--text-soft)',9,600,'start') + txt(232,75,'growth factors, DNA damage','var(--text-soft)',9,600,'start')
+     + txt(232,96,'G2: DNA fully copied?','var(--text-soft)',9,600,'start')
+     + txt(232,117,'M: chromosomes attached','var(--text-soft)',9,600,'start') + txt(232,128,'to the spindle?','var(--text-soft)',9,600,'start')
+     + txt(232,152,'Interphase = G1 + S + G2','var(--ink)',10,700,'start');
+  return svg(i,'0 0 420 170',175);
+}
+
+/* mitosis row */
+function diagMitosis(){
+  var xs=[42,124,206,288,370], y=62, i='';
+  var names=['Prophase','Metaphase','Anaphase','Telophase','Cytokinesis'];
+  for(var k=0;k<5;k++){ if(k<3) i+=circleEl(xs[k],y,34,'var(--teal-soft)','var(--teal)',2.2); }
+  /* prophase */
+  i += circleEl(xs[0],y,18,'none','var(--gray)',1.6).replace('stroke-width','stroke-dasharray="3 3" stroke-width')
+     + xmark(xs[0]-8,y-5,'var(--blue)',5) + xmark(xs[0]+7,y-8,'var(--coral)',5) + xmark(xs[0]-2,y+8,'var(--coral)',5) + xmark(xs[0]+9,y+8,'var(--blue)',5)
+     + dot(xs[0]-30,y-4,'var(--ink)',2.6) + dot(xs[0]+30,y+4,'var(--ink)',2.6);
+  /* metaphase */
+  i += lineEl(xs[1],y-34,xs[1],y+34,'var(--gray)',1.2,true) + xmark(xs[1],y-20,'var(--blue)',5) + xmark(xs[1],y,'var(--coral)',5) + xmark(xs[1],y+20,'var(--blue)',5);
+  /* anaphase */
+  i += lineEl(xs[2],y-34,xs[2],y+34,'var(--gray)',1.2,true);
+  for(var j=-1;j<=1;j++){ var c=(j===0)?'var(--coral)':'var(--blue)';
+    i += lineEl(xs[2]+j*14-5,y-14,xs[2]+j*14,y-24,c,3) + lineEl(xs[2]+j*14+5,y-14,xs[2]+j*14,y-24,c,3)
+       + lineEl(xs[2]+j*14-5,y+14,xs[2]+j*14,y+24,c,3) + lineEl(xs[2]+j*14+5,y+14,xs[2]+j*14,y+24,c,3); }
+  /* telophase */
+  i += ellipseEl(xs[3],y,28,38,'var(--teal-soft)','var(--teal)',2.2) + circleEl(xs[3],y-20,10,'var(--blue-soft)','var(--blue)',2) + circleEl(xs[3],y+20,10,'var(--blue-soft)','var(--blue)',2)
+     + pathEl('M'+(xs[3]-28)+','+y+' Q'+xs[3]+','+(y-8)+' '+(xs[3]+28)+','+y,'var(--coral)',1.8,'none',true);
+  /* cytokinesis */
+  i += circleEl(xs[4],y-18,19,'var(--teal-soft)','var(--teal)',2.2) + circleEl(xs[4],y+18,19,'var(--teal-soft)','var(--teal)',2.2)
+     + circleEl(xs[4],y-18,8,'var(--blue-soft)','var(--blue)',2) + circleEl(xs[4],y+18,8,'var(--blue-soft)','var(--blue)',2);
+  for(var k2=0;k2<5;k2++) i += txt(xs[k2],128,names[k2],'var(--ink)',10,700);
+  i += txt(210,10,'1 parent cell  →  2 identical daughter cells','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 138',160);
+}
+
+/* chromatin / chromosome / chromatid */
+function diagChromo(){
+  var i = wavy(14,66,104,66,9,5,'var(--blue)',2.5) + txt(59,100,'chromatin','var(--blue)',11,700) + txt(59,113,'loose DNA (not dividing)','var(--text-soft)',8.5,600)
+    + arrowTo(114,66,142,66,'var(--ink)',2)
+    + xmark(185,66,'var(--blue)',13) + dot(185,66,'var(--amber)',5.5)
+    + txt(185,100,'duplicated chromosome','var(--ink)',10,700) + txt(185,113,'(2 sister chromatids)','var(--text-soft)',8.5,600)
+    + txt(185,28,'chromatid','var(--blue)',10,700) + arrowTo(178,31,172,47,'var(--blue)',1.5)
+    + txt(262,52,'centromere','var(--amber)',10,700,'start') + arrowTo(260,56,192,64,'var(--amber)',1.5)
+    + rectEl(318,44,12,34,3,'var(--violet-soft)','var(--violet)',2) + rectEl(338,48,34,12,3,'var(--violet-soft)','var(--violet)',2)
+    + txt(345,100,'centrioles','var(--violet)',10,700) + txt(345,113,'(make spindle fibers)','var(--text-soft)',8.5,600);
+  return svg(i,'0 0 420 125',140);
+}
+
+/* cyclin / Cdk graph */
+function diagCyclin(){
+  var i = lineEl(40,20,40,112,'var(--ink)',2) + lineEl(40,112,300,112,'var(--ink)',2)
+    + rectEl(106,24,18,88,0,'var(--coral-soft)','none',0) + rectEl(188,24,18,88,0,'var(--coral-soft)','none',0) + rectEl(270,24,18,88,0,'var(--coral-soft)','none',0)
+    + lineEl(40,76,300,76,'var(--teal)',2.5,true)
+    + '<polyline points="40,108 112,44 124,108 194,44 206,108 276,44 288,108" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>'
+    + txt(115,126,'mitosis','var(--coral)',9,700) + txt(197,126,'mitosis','var(--coral)',9,700) + txt(279,126,'mitosis','var(--coral)',9,700)
+    + txt(64,126,'interphase','var(--text-soft)',8.5,600) + txt(150,126,'interphase','var(--text-soft)',8.5,600) + txt(236,126,'interphase','var(--text-soft)',8.5,600)
+    + txt(22,66,'level','var(--text-soft)',9,700,'middle')
+    + lineEl(320,38,342,38,'var(--blue)',3) + txt(348,42,'cyclin','var(--blue)',10,700,'start') + txt(320,54,'rises, then is','var(--text-soft)',8.5,600,'start') + txt(320,65,'broken down','var(--text-soft)',8.5,600,'start')
+    + lineEl(320,86,342,86,'var(--teal)',2.5,true) + txt(348,90,'Cdk','var(--teal)',10,700,'start') + txt(320,102,'steady, reused','var(--text-soft)',8.5,600,'start')
+    + txt(170,14,'cyclin + Cdk = MPF, active at mitosis','var(--text-soft)',9,600);
+  return svg(i,'0 0 420 135',150);
+}
+
+/* benign vs malignant */
+function diagTumor(){
+  var i = rectEl(14,22,184,108,10,'none','var(--gray-line)',1.5) + rectEl(222,22,184,108,10,'none','var(--gray-line)',1.5);
+  i += circleEl(106,80,30,'var(--teal-soft)','var(--teal)',2.5);
+  var pts=[[96,72],[116,70],[106,84],[94,90],[118,92],[106,100]];
+  pts.forEach(function(p){ i+=circleEl(p[0],p[1],6,'var(--card-bg)','var(--teal)',1.6); });
+  i += txt(106,38,'Benign tumor','var(--teal)',11,700) + txt(106,122,'stays in one place','var(--text-soft)',9.5,600);
+  i += pathEl('M276,72 Q282,50 306,58 Q330,48 338,74 Q344,96 318,100 Q296,110 282,96 Q268,88 276,72 Z','var(--coral)',2.5,'var(--coral-soft)');
+  i += circleEl(362,52,5,'var(--card-bg)','var(--coral)',1.6) + circleEl(372,80,5,'var(--card-bg)','var(--coral)',1.6) + circleEl(358,106,5,'var(--card-bg)','var(--coral)',1.6);
+  i += arrowTo(342,66,354,54,'var(--coral)',1.5) + arrowTo(344,80,364,80,'var(--coral)',1.5) + arrowTo(336,92,352,104,'var(--coral)',1.5);
+  i += txt(314,38,'Malignant tumor','var(--coral)',11,700) + txt(314,122,'invades, spreads','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 138',150);
+}
+
+/* nucleotide */
+function diagNucleotide(){
+  var i = phos(70,70) + lineEl(83,70,108,70,'var(--ink)',3)
+    + pentagon(134,70,26,'var(--blue-soft)','var(--blue)') + txt(134,74,'sugar','var(--blue)',9.5,700)
+    + lineEl(160,70,196,70,'var(--ink)',3) + rectEl(196,54,64,32,6,'var(--teal-soft)','var(--teal)',2.2) + txt(228,74,'base','var(--teal)',11,700)
+    + txt(70,106,'phosphate group','var(--amber)',9.5,700) + txt(134,116,'deoxyribose','var(--blue)',9.5,700) + txt(228,106,'A, T, G or C','var(--teal)',9.5,700)
+    + txt(165,26,'one nucleotide (the monomer of DNA)','var(--ink)',11,700)
+    + txt(330,60,'RNA: ribose sugar,','var(--text-soft)',9,600,'start') + txt(330,72,'and U in place of T','var(--text-soft)',9,600,'start');
+  return svg(i,'0 0 420 130',150);
+}
+
+/* DNA ladder */
+function diagLadder(){
+  var cols={A:['var(--blue-soft)','var(--blue)'],T:['var(--amber-soft)','var(--amber)'],G:['var(--teal-soft)','var(--teal)'],C:['var(--violet-soft)','var(--violet)']};
+  var pairs=[['A','T'],['C','G'],['T','A'],['G','C']], i='', y0=30;
+  i += lineEl(60,14,60,138,'var(--ink)',4) + lineEl(200,14,200,138,'var(--ink)',4);
+  pairs.forEach(function(p,k){ var y=y0+k*30;
+    i += rectEl(66,y-11,56,22,5,cols[p[0]][0],cols[p[0]][1],2) + txt(94,y+5,p[0],cols[p[0]][1],14,700)
+       + rectEl(138,y-11,56,22,5,cols[p[1]][0],cols[p[1]][1],2) + txt(166,y+5,p[1],cols[p[1]][1],14,700)
+       + lineEl(124,y,136,y,'var(--ink)',2,true); });
+  i += txt(60,10,"5'",'var(--ink)',10,700) + txt(60,152,"3'",'var(--ink)',10,700) + txt(200,10,"3'",'var(--ink)',10,700) + txt(200,152,"5'",'var(--ink)',10,700)
+    + txt(224,34,'sugar–phosphate','var(--ink)',9.5,700,'start') + txt(224,46,'backbone (the sides)','var(--ink)',9.5,700,'start')
+    + txt(224,78,'bases = the rungs','var(--ink)',9.5,700,'start') + txt(224,92,'A–T and C–G','var(--ink)',9.5,700,'start')
+    + txt(224,112,'dotted = hydrogen bonds','var(--text-soft)',9,600,'start')
+    + txt(224,132,"strands run opposite ways (antiparallel)",'var(--text-soft)',9,600,'start');
+  return svg(i,'0 0 420 158',172);
+}
+
+/* replication fork */
+function diagFork(){
+  var i = '';
+  i += lineEl(20,76,150,76,'var(--blue)',3) + lineEl(20,86,150,86,'var(--blue)',3);
+  i += lineEl(150,76,260,34,'var(--blue)',3) + lineEl(150,86,260,128,'var(--blue)',3);
+  i += lineEl(158,64,262,25,'var(--coral)',3,true) + lineEl(158,98,262,137,'var(--coral)',3,true);
+  i += circleEl(150,81,10,'var(--amber-soft)','var(--amber)',2) + txt(150,84,'H','var(--amber)',10,700);
+  i += txt(112,112,'helicase unzips','var(--amber)',9.5,700) + txt(112,124,'(breaks H bonds)','var(--amber)',8.5,600);
+  i += circleEl(70,81,9,'var(--violet-soft)','var(--violet)',2) + txt(70,84,'T','var(--violet)',9.5,700) + txt(70,60,'topoisomerase','var(--violet)',9.5,700) + txt(70,48,'(stops supercoiling)','var(--violet)',8.5,600);
+  i += txt(300,30,'DNA polymerase adds','var(--coral)',9.5,700,'start') + txt(300,42,'matching nucleotides','var(--coral)',9.5,700,'start')
+    + txt(300,84,'ligase joins the pieces','var(--teal)',9.5,700,'start')
+    + txt(300,128,'solid = old, dashed = new','var(--text-soft)',9,600,'start');
+  return svg(i,'0 0 420 150',165);
+}
+
+/* semi-conservative */
+function diagSemi(){
+  function mol(x,c1,c2){ return lineEl(x-6,30,x-6,100,c1,4) + lineEl(x+6,30,x+6,100,c2,4); }
+  var i = mol(60,'var(--blue)','var(--blue)') + txt(60,122,'parent DNA','var(--ink)',10,700) + txt(60,134,'(2 old strands)','var(--text-soft)',9,600)
+    + arrowTo(96,66,160,66,'var(--ink)',2) + txt(128,56,'replication','var(--text-soft)',9,700)
+    + mol(220,'var(--blue)','var(--coral)') + mol(330,'var(--coral)','var(--blue)')
+    + txt(275,122,'2 identical daughter DNAs','var(--ink)',10,700) + txt(275,134,'each = 1 old + 1 new strand','var(--text-soft)',9,600)
+    + txt(275,22,'blue = old strand, coral = new strand','var(--text-soft)',9,600);
+  return svg(i,'0 0 420 142',160);
+}
+
+var DIAGRAMS = {fission:diagFission, cycle:diagCycle, mitosis:diagMitosis, chromo:diagChromo, cyclin:diagCyclin, tumor:diagTumor, nucleotide:diagNucleotide, ladder:diagLadder, fork:diagFork, semi:diagSemi};
+
+const sections = [
+  {
+    id: "c1",
+    label: "4.1 Why Cells Divide",
+    icon: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"18\" cy=\"18\" r=\"3\"/><path d=\"M9 12h3l3-5M12 12l3 5\"/></svg>",
+    title: "Why cells divide",
+    sub: "Lesson 4.1: cell division is for growth and repair in many-celled organisms, and for reproducing in most single-celled ones.",
+    body: "<div class=\"box postulate\"><h4>Two big reasons cells divide</h4><ul><li>In <b>multicellular</b> organisms, cell division is mainly for <b>growth and repair</b>.</li><li>Most <b>unicellular</b> organisms (and a few multicellular ones) use it to <b>reproduce</b>. This is called <b>asexual reproduction</b>: the offspring are <b>genetically identical</b> to the parent.</li></ul></div><div class=\"proof-label\">Examples of asexual reproduction</div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Binary fission</span><span class=\"desc\"><b>Bacteria.</b> The organism copies its parts and divides in two.</span></div><div class=\"def-card\"><span class=\"term\">Budding</span><span class=\"desc\"><b>Hydra.</b> A new individual grows from an outgrowth of the parent, splits off, and lives independently.</span></div><div class=\"def-card\"><span class=\"term\">Spores</span><span class=\"desc\"><b>Fungi, algae, protozoa.</b> Airborne cells released by the parent, enclosed until the environment is right.</span></div><div class=\"def-card\"><span class=\"term\">Regeneration</span><span class=\"desc\"><b>Sea stars, newts.</b> A body part breaks off and the organism grows a new one.</span></div><div class=\"def-card\"><span class=\"term\">Fragmentation</span><span class=\"desc\"><b>Flatworms.</b> One parent breaks into parts that each regenerate into a whole new individual.</span></div><div class=\"def-card\"><span class=\"term\">Plant cuttings (propagation)</span><span class=\"desc\"><b>Plants.</b> Uses multicellular structures formed by the parent plant.</span></div></div><div class=\"box tip\"><h4>Which cell division?</h4><p>Two types of cell division in this unit: <b>binary fission</b> (prokaryotes) and <b>mitosis</b> (eukaryotes). When multicellular eukaryotes reproduce asexually, they are using mitosis. Mitosis is also used to grow, repair damaged tissue, and replace old cells.</p></div><div class=\"proof-label\">Binary fission: step by step</div><div class=\"diagram-wrap\" data-diagram=\"fission\"></div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Nucleoid</span><span class=\"desc\">Bacteria have <b>no nucleus</b>. Their usually <b>single, circular chromosome</b> sits in the nucleoid.</span></div><div class=\"def-card\"><span class=\"term\">Origin of replication</span><span class=\"desc\">Where copying begins. The two copies move toward opposite ends while the cell gets longer.</span></div><div class=\"def-card\"><span class=\"term\">Septum</span><span class=\"desc\">A new dividing wall forms down the middle (bacteria have a cell wall, so they must rebuild it), then the septum splits and the two cells are released.</span></div></div><div class=\"box watch\"><h4>Binary fission vs. mitosis</h4><ul><li><b>Alike:</b> the chromosomes are copied and separated, and the cytoplasm divides to make two cells.</li><li><b>Different:</b> bacteria form <b>no spindle</b>, and DNA <b>copying and separating happen at the same time</b>. In mitosis the DNA is copied in S phase, long before it separates.</li></ul></div>"
+  },
+  {
+    id: "c2",
+    label: "4.1 Mitosis",
+    icon: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><ellipse cx=\"12\" cy=\"12\" rx=\"9\" ry=\"7\"/><path d=\"M8 9l4 6M12 9l-4 6\"/></svg>",
+    title: "Mitosis",
+    sub: "Lesson 4.1: how one body cell becomes two identical daughter cells.",
+    body: "<div class=\"box postulate\"><h4>What mitosis is</h4><p>A type of <b>eukaryotic</b> cell division that results in <b>two daughter cells</b>, each with the <b>same number and kind of chromosomes</b> as the parent. It starts with a single somatic (body) cell and ends with two identical daughter cells.</p><ul><li><b>Purpose:</b> growth of new cells, repair of damaged cells, replacing dying cells.</li><li>Human body cells have <b>46 chromosomes</b>. Each daughter cell also has 46.</li></ul></div><div class=\"box tip\"><h4>Why copy the DNA first?</h4><p>Each daughter cell needs a <b>complete set</b> of genetic information, so the DNA is replicated <b>before</b> the cell divides (in S phase of interphase).</p></div><div class=\"proof-label\">The \"C\" words</div><div class=\"diagram-wrap\" data-diagram=\"chromo\"></div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Chromatin</span><span class=\"desc\">DNA wrapped with proteins in its <b>loose</b> form.</span></div><div class=\"def-card\"><span class=\"term\">Chromosome</span><span class=\"desc\">DNA in its <b>condensed</b> form. Humans have 46.</span></div><div class=\"def-card\"><span class=\"term\">Chromatid</span><span class=\"desc\">One of the <b>two identical copies</b> in a duplicated chromosome (sister chromatids).</span></div><div class=\"def-card\"><span class=\"term\">Centromere</span><span class=\"desc\">Where the two sister chromatids are <b>joined</b>.</span></div><div class=\"def-card\"><span class=\"term\">Centrioles</span><span class=\"desc\">Move to the <b>poles</b> and help make the <b>spindle fibers</b>.</span></div></div><div class=\"proof-label\">The phases of mitosis</div><div class=\"diagram-wrap\" data-diagram=\"mitosis\"></div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Prophase</span><span class=\"desc\">Chromatin <b>condenses</b> into duplicated chromosomes. The <b>nuclear membrane breaks down</b>. Centrioles move to the poles and <b>spindle fibers form</b> and grow.</span></div><div class=\"def-card\"><span class=\"term\">Metaphase</span><span class=\"desc\">Chromosomes <b>line up</b> along the metaphase plate (the middle), held by spindle fibers attached at the kinetochore.</span></div><div class=\"def-card\"><span class=\"term\">Anaphase</span><span class=\"desc\">Chromatids are <b>pulled apart</b> as the spindle fibers shorten, moving toward opposite poles.</span></div><div class=\"def-card\"><span class=\"term\">Telophase</span><span class=\"desc\">The <b>nuclear membrane reforms</b> around each set, chromatids uncoil into chromatin, and the spindle breaks down.</span></div><div class=\"def-card\"><span class=\"term\">Cytokinesis</span><span class=\"desc\">The <b>cytoplasm splits</b>, forming two identical daughter cells. It begins toward the end of telophase.</span></div></div><div class=\"box theorem\"><h4>Cytokinesis: animal vs. plant</h4><ul><li><b>Animal cell:</b> a <b>cleavage furrow</b> forms as the cell membrane pinches inward.</li><li><b>Plant cell:</b> the cell wall stops the membrane from pinching, so a <b>cell plate</b> forms halfway between the divided nuclei.</li></ul></div><div class=\"box watch\"><h4>Count carefully</h4><p>A cell that starts with 8 chromosomes still has 8 chromosomes after its DNA is copied: each one just has <b>2 chromatids</b> (16 chromatids total). After anaphase and cytokinesis, each daughter cell has 8 chromosomes.</p></div>"
+  },
+  {
+    id: "c3",
+    label: "4.2 The Cell Cycle",
+    icon: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M21 12a9 9 0 1 1-3-6.7\"/><path d=\"M21 3v6h-6\"/></svg>",
+    title: "The cell cycle",
+    sub: "Lesson 4.2: mitosis is only a small part of a bigger cycle.",
+    body: "<div class=\"box postulate\"><h4>Cells spend most of their time preparing</h4><p>Mitosis is a small part of the <b>cell cycle</b>. Cells spend much more time preparing to divide than dividing. <b>Cancer is a disease of the cell cycle.</b></p></div><div class=\"diagram-wrap\" data-diagram=\"cycle\"></div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">G1</span><span class=\"desc\">The cell <b>grows</b> by making more proteins and organelles.</span></div><div class=\"def-card\"><span class=\"term\">S</span><span class=\"desc\"><b>DNA replication</b>: the DNA is copied.</span></div><div class=\"def-card\"><span class=\"term\">G2</span><span class=\"desc\">The cell <b>prepares</b> for division (for example, centrosomes appear), and the copied DNA is checked.</span></div><div class=\"def-card\"><span class=\"term\">M</span><span class=\"desc\"><b>Mitosis and cytokinesis</b>.</span></div><div class=\"def-card\"><span class=\"term\">Interphase</span><span class=\"desc\"><b>G1 + S + G2</b>: the whole preparing period.</span></div><div class=\"def-card\"><span class=\"term\">G0</span><span class=\"desc\">A <b>resting</b> state: not dividing or planning to. Mature nerve and muscle cells are examples.</span></div></div><div class=\"proof-label\">Three checkpoints</div><div class=\"box theorem\"><h4>Checkpoint = a quality-control stop</h4><p>A checkpoint checks conditions before the cell goes on. There are three.</p><ul><li><b>G1 checkpoint</b> (late G1): cell size, nutrients, growth factors, DNA damage, and room for more cells. It also decides whether the cell enters <b>G0</b>.</li><li><b>G2 checkpoint</b> (late G2): cell size and whether the DNA was completely and accurately replicated.</li><li><b>M (spindle) checkpoint</b>: whether every chromosome is attached to the spindle.</li></ul></div><div class=\"box tip\"><h4>If a checkpoint fails</h4><ul><li>A mutation that lets a cell pass <b>G1</b> before it has grown enough sends the cell on without the materials it needs.</li><li>Passing <b>G2</b> before the DNA is fully copied risks daughter cells with incomplete DNA.</li><li>Passing the <b>M</b> checkpoint without chromosomes ready risks chromosomes being split unevenly.</li></ul></div><div class=\"box watch\"><h4>What the class data showed</h4><p>In the cell-cycle table, <b>cancerous cells</b> finished the whole cycle in <b>less time</b> than normal cells, mostly because their <b>interphase was shorter</b>. Their mitosis phases were only slightly shorter. That points to a cycle that is not being held in check.</p></div>"
+  },
+  {
+    id: "c4",
+    label: "4.2 Regulation",
+    icon: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 21V5M20 21V5M4 9h16M4 15h16\"/></svg>",
+    title: "Controls on cell division",
+    sub: "Lesson 4.2: regulatory proteins decide when a cell divides.",
+    body: "<div class=\"box postulate\"><h4>Regulatory proteins</h4><p>Proteins that <b>control cell division</b> both inside and outside the cell.</p></div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Internal regulators</span><span class=\"desc\">Proteins <b>inside</b> the cell that act as <b>checkpoints</b>. The <b>cyclin/kinase complex</b> regulates the checkpoints.</span></div><div class=\"def-card\"><span class=\"term\">External regulators</span><span class=\"desc\">Also called <b>growth factors</b>. Proteins that tell cells to <b>speed up or slow down</b> division. They can be in the cell membrane or outside the cell. Surface proteins also tell cells to stop when it is too crowded.</span></div></div><div class=\"proof-label\">Cyclin, Cdk, and MPF</div><div class=\"diagram-wrap\" data-diagram=\"cyclin\"></div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Cdk</span><span class=\"desc\"><b>Cyclin-dependent kinase.</b> A kinase enzyme that does its job (adds phosphate groups, giving energy) only when bound to cyclin. Its amount stays steady and it is reused.</span></div><div class=\"def-card\"><span class=\"term\">Cyclin</span><span class=\"desc\">Its level <b>rises and falls</b> with the cycle. It is <b>broken down</b> after it has done its job.</span></div><div class=\"def-card\"><span class=\"term\">MPF</span><span class=\"desc\"><b>Maturation promoting factor:</b> cyclin + Cdk + a phosphate. It peaks as the cell moves into mitosis.</span></div></div><div class=\"box tip\"><h4>If cyclin never went away</h4><p>A cell with a degradation-resistant cyclin would keep getting the signal to divide, since the cyclin would not be broken down at the end of mitosis.</p></div><div class=\"proof-label\">When a cell fails the checkpoint</div><div class=\"box theorem\"><h4>Apoptosis</h4><ul><li><b>Apoptosis</b> = programmed cell death. It occurs when a cell does not meet the requirements to pass a checkpoint.</li><li>If apoptosis fails, it could lead to <b>cancer</b>.</li></ul></div>"
+  },
+  {
+    id: "c5",
+    label: "4.2 Cancer",
+    icon: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18v.5\"/></svg>",
+    title: "Cancer: uncontrolled growth",
+    sub: "Lesson 4.2 and the Unit 4 intro: what happens when the controls break.",
+    body: "<div class=\"box postulate\"><h4>What goes wrong</h4><ul><li>Cancer cells have <b>damaged DNA</b> that keeps the regulatory proteins from working.</li><li>With the internal and external regulators not working, the cell cycle breaks down and cells <b>divide uncontrollably</b> and form <b>tumors</b>.</li><li>Cancers arise when cell division becomes poorly regulated in certain cell types.</li></ul></div><div class=\"diagram-wrap\" data-diagram=\"tumor\"></div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Benign tumor</span><span class=\"desc\"><b>Noncancerous.</b> Does not spread. Can still be a problem if it is somewhere that it cannot be removed.</span></div><div class=\"def-card\"><span class=\"term\">Malignant tumor</span><span class=\"desc\"><b>Cancerous.</b> Breaks away and spreads through the bloodstream, invading and destroying healthy tissue.</span></div><div class=\"def-card\"><span class=\"term\">Metastasis</span><span class=\"desc\">The process by which cancer cells leave the primary tumor and invade and colonize other tissues.</span></div></div><div class=\"proof-label\">The two gene groups (accelerator and brake)</div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Proto-oncogenes</span><span class=\"desc\">Normal genes that <b>stimulate</b> the cell cycle: the <b>accelerator</b>. Cyclins are made by this group. A mutated one is an <b>oncogene</b>: it stays \"on\" (<b>gain of function</b>), and only <b>one</b> allele needs to be mutated.</span></div><div class=\"def-card\"><span class=\"term\">Tumor suppressor genes</span><span class=\"desc\">Normal genes that <b>inhibit</b> the cell cycle: the <b>brake</b>. Their proteins signal crowding, repair DNA, and control apoptosis. Mutated, they <b>lose function</b>, and <b>both</b> alleles have to be mutated.</span></div><div class=\"def-card\"><span class=\"term\">p53</span><span class=\"desc\">A tumor suppressor gene that causes <b>apoptosis</b> when a cell is worn out or defects are detected.</span></div></div><div class=\"box watch\"><h4>Heads up</h4><p>The allele and gain/loss-of-function details come from the fill-in blanks on the Click &amp; Learn handout, which has no answer key in the files. They are the standard answers, so check them against your notes.</p></div><div class=\"proof-label\">Treatment and research</div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Treatments</span><span class=\"desc\">The most common: <b>surgery, radiation, and chemotherapy</b>.</span></div><div class=\"def-card\"><span class=\"term\">HeLa cells</span><span class=\"desc\">Named for <b>Henrietta Lacks</b>, a woman with cervical cancer in the 1950s. Her cells were the first \"immortal\" cell line and divide rapidly in the lab. Used to create the <b>polio vaccine</b> and still used in research into diseases from HIV to Ebola to Parkinson's.</span></div><div class=\"def-card\"><span class=\"term\">Chemo and normal cells</span><span class=\"desc\">A drug that stops the spindle (like paclitaxel, which blocks microtubules) hits the M checkpoint. It affects normal cells too, hitting fast-dividing tissue (intestine, hair follicles) first.</span></div></div>"
+  },
+  {
+    id: "c6",
+    label: "4.3 DNA Structure",
+    icon: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 3c0 6 10 6 10 12M17 3c0 6-10 6-10 12M7 21c0-3 2-4.5 5-6M17 21c0-3-2-4.5-5-6M9 8h6M9 15h6\"/></svg>",
+    title: "DNA structure",
+    sub: "Lesson 4.3: nucleotides, base pairing, and the double helix.",
+    body: "<div class=\"box postulate\"><h4>What DNA does</h4><ul><li><b>Storing</b> information</li><li><b>Copying</b> information</li><li><b>Gene expression</b></li></ul></div><div class=\"proof-label\">The nucleotide</div><div class=\"diagram-wrap\" data-diagram=\"nucleotide\"></div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Nucleotide</span><span class=\"desc\">The <b>monomer</b> of nucleic acids (DNA is a nucleic acid): <b>phosphate group</b> + <b>sugar</b> + <b>nitrogenous base</b>. DNA's sugar is <b>deoxyribose</b>.</span></div><div class=\"def-card\"><span class=\"term\">DNA bases</span><span class=\"desc\"><b>Adenine, thymine, guanine, cytosine</b>. RNA has <b>uracil</b> instead of thymine (and ribose instead of deoxyribose).</span></div><div class=\"def-card\"><span class=\"term\">Purine / pyrimidine</span><span class=\"desc\"><b>Purines</b> (adenine, guanine) have a double-ring base. <b>Pyrimidines</b> (cytosine, thymine, uracil) have a single ring.</span></div></div><div class=\"proof-label\">The double helix</div><div class=\"diagram-wrap\" data-diagram=\"ladder\"></div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Backbone</span><span class=\"desc\">The <b>sides</b>: alternating sugar and phosphate.</span></div><div class=\"def-card\"><span class=\"term\">Rungs</span><span class=\"desc\">Pairs of <b>nitrogenous bases</b>: <b>A with T</b> and <b>G with C</b>, joined by hydrogen bonds.</span></div><div class=\"def-card\"><span class=\"term\">Antiparallel</span><span class=\"desc\">The two strands run in <b>opposite directions</b>.</span></div></div><div class=\"box theorem\"><h4>How the structure was found</h4><ul><li><b>Erwin Chargaff</b> found that the amount of adenine is roughly equal to thymine, and guanine roughly equal to cytosine. <b>Chargaff's rule: [A] = [T] and [G] = [C].</b></li><li><b>James Watson and Francis Crick</b> built the model of DNA after seeing Franklin's photo: bases in the middle, sugars and phosphates on the outside, A with T and C with G, and the strands antiparallel.</li></ul></div><div class=\"box tip\"><h4>Using Chargaff's rule</h4><p>If a sample is 30% adenine, it is also 30% thymine. That leaves 100 − 60 = 40% for G + C, so 20% each.</p></div><div class=\"box theorem\"><h4>Where the DNA is</h4><p>In human cells, DNA is condensed and organized into <b>chromosomes</b> (46 of them) to help the cell divide. A <b>gene</b> is a section of DNA.</p></div>"
+  },
+  {
+    id: "c7",
+    label: "4.3 DNA Replication",
+    icon: "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2\"/></svg>",
+    title: "DNA replication",
+    sub: "Lesson 4.3 (and the DNA replication lesson): how the cell copies its DNA.",
+    body: "<div class=\"box postulate\"><h4>Why replicate?</h4><p>A cell has to <b>copy its DNA before it divides</b> (S phase), so each daughter cell gets a full set. It happens in the nucleus. Replication has to be accurate: errors are called <b>mutations</b>.</p></div><div class=\"diagram-wrap\" data-diagram=\"fork\"></div><div class=\"proof-label\">The enzymes</div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Helicase</span><span class=\"desc\"><b>Unzips</b> the DNA by breaking the hydrogen bonds between bases.</span></div><div class=\"def-card\"><span class=\"term\">Topoisomerase</span><span class=\"desc\">Binds the coiled DNA <b>ahead of helicase</b> to prevent supercoiling.</span></div><div class=\"def-card\"><span class=\"term\">DNA polymerase</span><span class=\"desc\">Adds <b>corresponding (complementary) nucleotides</b> to create the new strands.</span></div><div class=\"def-card\"><span class=\"term\">Ligase</span><span class=\"desc\">Binds <b>Okazaki fragments</b> and the leading and lagging strand backbones together.</span></div></div><div class=\"box tip\"><h4>Building the new strand</h4><p>DNA polymerase pairs each exposed base with its partner (A–T, G–C). A template reading <b>ATGCATGATAATAGGC</b> gets the new strand <b>TACGTACTATTATCCG</b>.</p></div><div class=\"proof-label\">Semi-conservative</div><div class=\"diagram-wrap\" data-diagram=\"semi\"></div><div class=\"box theorem\"><h4>Why \"semi-conservative\"?</h4><p><b>Semi</b> = half and <b>conserve</b> = keep. Each new DNA molecule <b>keeps one old strand</b> and gets <b>one new strand</b>. The two daughter molecules are identical to each other and to the original.</p></div>"
+  }
+];
+
+const tabsEl = document.getElementById('tabs');
+const panelsEl = document.getElementById('panels');
+sections.forEach((s, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (i === 0 ? ' active' : '');
+  btn.innerHTML = s.icon + '<span>' + s.label + '</span>';
+  btn.onclick = () => selectTab(s.id);
+  btn.dataset.id = s.id;
+  tabsEl.appendChild(btn);
+  const panel = document.createElement('div');
+  panel.className = 'panel' + (i === 0 ? ' active' : '');
+  panel.id = s.id;
+  panel.innerHTML = '<h2 class="section-title">' + s.title + '</h2><p class="section-sub">' + s.sub + '</p>' + s.body;
+  panelsEl.appendChild(panel);
+});
+document.querySelectorAll('[data-diagram]').forEach(function(el){ var fn = DIAGRAMS[el.dataset.diagram]; if (fn) el.innerHTML = fn(); });
+function selectTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.id === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  window.scrollTo({top: document.getElementById('tabs').offsetTop - 10, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>

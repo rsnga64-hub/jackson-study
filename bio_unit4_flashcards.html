@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4 Flashcards: Cell Division &amp; DNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF7;
+    --grid-line: rgba(28,43,74,0.055);
+    --ink: #1C2B4A;
+    --text: #2B3648;
+    --text-soft: #64707F;
+    --blue: #2E86AB;
+    --blue-soft: #E9F3F8;
+    --amber: #D98A2B;
+    --amber-soft: #FCF1DE;
+    --coral: #D65A5A;
+    --coral-soft: #FBEBEB;
+    --teal: #2C9C82;
+    --teal-soft: #E6F5F0;
+    --violet: #7C5CBF;
+    --violet-soft: #EFE9F8;
+    --card-bg: #FFFFFF;
+    --border: #E4E0D4;
+    --gray: #94A0AD;
+    --gray-line: #CBD3DC;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  h1, h2, h3, .display { font-family: 'Space Grotesk', sans-serif; color: var(--ink); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; }
+  a { color: inherit; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; }
+  .back-link:hover { color: var(--blue); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: var(--ink);
+    border-radius: 18px;
+    padding: 26px 28px;
+    color: #fff;
+    margin-bottom: 22px;
+  }
+  .hero h1 { color: #fff; font-size: 1.7rem; margin: 0 0 6px; line-height: 1.15; }
+  .hero p { margin: 0; color: #C8D3E0; font-size: 0.96rem; max-width: 52ch; }
+
+  /* ---------- Category tabs ---------- */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+  .tab-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.84rem;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-soft);
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ---------- Progress / stats ---------- */
+  .statline {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.82rem; color: var(--text-soft); margin-bottom: 10px; flex-wrap: wrap; gap: 6px;
+  }
+  .statline b { color: var(--ink); }
+  .progress-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.2s ease; }
+
+  /* ---------- Flashcard ---------- */
+  .stage { perspective: 1600px; margin-bottom: 18px; }
+  .flashcard {
+    position: relative;
+    min-height: 420px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(.4,.2,.2,1);
+    transform-style: preserve-3d;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    box-shadow: 0 4px 18px rgba(28,43,74,0.07);
+    padding: 26px 28px;
+    display: flex; flex-direction: column;
+  }
+  .face.back { transform: rotateY(180deg); overflow-y: auto; }
+  .cat-tag {
+    display: inline-flex; align-self: flex-start;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.72rem;
+    letter-spacing: 0.02em; text-transform: uppercase;
+    padding: 4px 11px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .face.front { align-items: center; text-align: center; justify-content: center; }
+  .term { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--ink); font-size: 1.45rem; line-height: 1.25; margin: 0; }
+  .flip-hint { margin-top: 18px; font-size: 0.8rem; color: var(--gray); }
+  .def { font-size: 0.98rem; font-weight: 600; color: var(--ink); line-height: 1.42; margin: 0 0 10px; }
+  .extra { font-size: 0.86rem; color: var(--text-soft); line-height: 1.45; margin: 0 0 14px; }
+  .diagram-wrap { margin-top: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 6px; }
+  .diagram-wrap svg { display: block; width: 100%; height: auto; max-height: 190px; }
+
+  /* ---------- Controls ---------- */
+  .controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .btn {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.88rem;
+    border: 1px solid var(--border); background: var(--card-bg); color: var(--ink);
+    border-radius: 10px; padding: 10px 16px; cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--ink); }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn.primary:hover { opacity: 0.9; }
+  .rate-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 6px; }
+  .btn.rate-bad { border-color: var(--coral); color: var(--coral); }
+  .btn.rate-bad:hover { background: var(--coral-soft); }
+  .btn.rate-good { border-color: var(--teal); color: var(--teal); }
+  .btn.rate-good:hover { background: var(--teal-soft); }
+
+  .tally { text-align: center; font-size: 0.82rem; color: var(--text-soft); margin-top: 4px; }
+  .tally b.good { color: var(--teal); }
+  .tally b.bad { color: var(--coral); }
+
+  @media (max-width: 480px) {
+    .flashcard { min-height: 460px; }
+    .term { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="biology.html">&larr; Back to Biology</a>
+  <div class="hero">
+    <h1>Unit 4 Flashcards</h1>
+    <p>Lessons 4.1&ndash;4.3: cell division, mitosis, the cell cycle and its controls, cancer, DNA structure, and replication. Tap a card to flip it.</p>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="statline">
+    <span>Card <b id="cardNum">1</b> of <b id="cardTotal">14</b></span>
+    <span id="filterLabel">All cards</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+  <div class="stage">
+    <div class="flashcard" id="flashcard">
+      <div class="face front">
+        <span class="cat-tag" id="catTagFront"></span>
+        <p class="term" id="termText"></p>
+        <p class="flip-hint">Tap the card to see the definition</p>
+      </div>
+      <div class="face back">
+        <span class="cat-tag" id="catTagBack"></span>
+        <p class="def" id="defText"></p>
+        <p class="extra" id="extraText"></p>
+        <div class="diagram-wrap" id="diagramWrap" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rate-row" id="rateRow" style="visibility:hidden;">
+    <button class="btn rate-bad" id="btnBad">Still learning</button>
+    <button class="btn rate-good" id="btnGood">Got it</button>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="btnPrev">&larr; Prev</button>
+    <button class="btn primary" id="btnShuffle">Shuffle</button>
+    <button class="btn" id="btnNext">Next &rarr;</button>
+  </div>
+
+  <p class="tally" id="tally"></p>
+</div>
+
+<script>
+function svg(inner, vb, h) { return '<svg viewBox="'+vb+'" width="100%" height="'+(h||180)+'" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>'; }
+function lineEl(x1,y1,x2,y2,color,w,dash){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="5 4"':'')+'/>'; }
+function dot(x,y,color,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'" fill="'+(color||'var(--ink)')+'"/>'; }
+function txt(x,y,s,color,size,weight,anchor){ return '<text x="'+x+'" y="'+y+'" fill="'+(color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="'+(size||13)+'" font-weight="'+(weight||700)+'" text-anchor="'+(anchor||'middle')+'">'+s+'</text>'; }
+function poly(pts,color,w,fill){ return '<polygon points="'+pts+'" fill="'+(fill||'none')+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linejoin="round"/>'; }
+function ellipseEl(cx,cy,rx,ry,fill,stroke,w){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function circleEl(cx,cy,r,fill,stroke,w){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function rectEl(x,y,w,h,rx,fill,stroke,sw){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(sw||2.5)+'"/>'; }
+function pathEl(d,stroke,w,fill,dash){ return '<path d="'+d+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="4 3"':'')+'/>'; }
+function wavy(x1,y1,x2,y2,amp,cycles,color,w){
+  var n=28, pts=[];
+  var dx=x2-x1, dy=y2-y1, len=Math.sqrt(dx*dx+dy*dy)||1;
+  var ux=dx/len, uy=dy/len, px=-uy, py=ux;
+  for(var i=0;i<=n;i++){
+    var t=i/n;
+    var bx=x1+dx*t, by=y1+dy*t;
+    var off=Math.sin(t*Math.PI*2*cycles)*amp;
+    pts.push((bx+px*off).toFixed(1)+','+(by+py*off).toFixed(1));
+  }
+  return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round"/>';
+}
+/* ---- Coordinate grid with several figures (original helper for Unit 4) ----
+   opts: {min,max,h, shapes:[{pts,labels,color,dash}], lines:[{a:[x,y],b:[x,y],color,label}], points:[{p,label,color}]} */
+function gridPlot(opts){
+  var min=(opts.min!==undefined)?opts.min:-7, max=(opts.max!==undefined)?opts.max:7;
+  var u=16, pad=16, n=max-min, size=n*u+pad*2;
+  function X(x){ return pad+(x-min)*u; } function Y(y){ return pad+(max-y)*u; }
+  var s='';
+  for(var i=min;i<=max;i++){
+    s+='<line x1="'+X(i)+'" y1="'+Y(min)+'" x2="'+X(i)+'" y2="'+Y(max)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(i)+'" x2="'+X(max)+'" y2="'+Y(i)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+  }
+  if(min<0&&max>0){
+    s+='<line x1="'+X(0)+'" y1="'+Y(min)+'" x2="'+X(0)+'" y2="'+Y(max)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(0)+'" x2="'+X(max)+'" y2="'+Y(0)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+  }
+  (opts.lines||[]).forEach(function(L){
+    s+='<line x1="'+X(L.a[0])+'" y1="'+Y(L.a[1])+'" x2="'+X(L.b[0])+'" y2="'+Y(L.b[1])+'" stroke="'+(L.color||'var(--violet)')+'" stroke-width="2" stroke-dasharray="6 4"/>';
+    if(L.label) s+='<text x="'+(X(L.b[0])+(L.dx||-4))+'" y="'+(Y(L.b[1])+(L.dy||12))+'" fill="'+(L.color||'var(--violet)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" text-anchor="end">'+L.label+'</text>';
+  });
+  (opts.shapes||[]).forEach(function(sh){
+    var col=sh.color||'var(--blue)';
+    var ptsStr=sh.pts.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ');
+    s+=(sh.pts.length>2?'<polygon points="'+ptsStr+'" fill="'+(sh.fill||'none')+'" fill-opacity="0.18"':'<polyline points="'+ptsStr+'" fill="none"')+' stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"'+(sh.dash?' stroke-dasharray="6 4"':'')+'/>';
+    var cx=0,cy=0; sh.pts.forEach(function(p){cx+=p[0];cy+=p[1];}); cx/=sh.pts.length; cy/=sh.pts.length;
+    sh.pts.forEach(function(p,i){
+      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3.4" fill="'+col+'"/>';
+      if(sh.labels&&sh.labels[i]){
+        var dx=p[0]-cx, dy=p[1]-cy, L=Math.sqrt(dx*dx+dy*dy)||1;
+        s+='<text x="'+(X(p[0])+dx/L*13)+'" y="'+(Y(p[1])-dy/L*13+5)+'" fill="'+col+'" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">'+sh.labels[i]+'</text>';
+      }
+    });
+  });
+  (opts.points||[]).forEach(function(P){
+    s+='<circle cx="'+X(P.p[0])+'" cy="'+Y(P.p[1])+'" r="4" fill="'+(P.color||'var(--ink)')+'"/>';
+    if(P.label) s+='<text x="'+(X(P.p[0])+8)+'" y="'+(Y(P.p[1])-7)+'" fill="'+(P.color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">'+P.label+'</text>';
+  });
+  return '<svg viewBox="0 0 '+size+' '+size+'" width="100%" height="'+(opts.h||230)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+}
+
+function arrowTo(x1,y1,x2,y2,color,w){
+  var dx=x2-x1, dy=y2-y1, L=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/L, uy=dy/L, px=-uy, py=ux, h=9;
+  var bx=x2-ux*h, by=y2-uy*h;
+  return lineEl(x1,y1,bx,by,color,w||2.5) + poly(x2+','+y2+' '+(bx+px*5)+','+(by+py*5)+' '+(bx-px*5)+','+(by-py*5),color,1.5,color);
+}
+function hexagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<6;i++){ var a=Math.PI/3*i+Math.PI/6; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function pentagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<5;i++){ var a=-Math.PI/2+2*Math.PI/5*i; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function phos(x,y){ return circleEl(x,y,13,'var(--amber-soft)','var(--amber)',2.2) + txt(x,y+4,'P','var(--amber)',11,700); }
+function carbons(x,y,n,color){ var s=''; for(var i=0;i<n;i++) s+=circleEl(x+i*13,y,5.5,'var(--card-bg)',color||'var(--ink)',1.6); return s; }
+
+
+function xmark(x,y,c,s){ s=s||6; return lineEl(x-s,y-s*1.1,x+s,y+s*1.1,c||'var(--blue)',3)+lineEl(x+s,y-s*1.1,x-s,y+s*1.1,c||'var(--blue)',3); }
+function sect(cx,cy,r,a1,a2,fill,stroke){
+  function p(a){ var t=a*Math.PI/180; return (cx+r*Math.sin(t)).toFixed(1)+','+(cy-r*Math.cos(t)).toFixed(1); }
+  var large=(a2-a1)>180?1:0;
+  return '<path d="M'+cx+','+cy+' L'+p(a1)+' A'+r+','+r+' 0 '+large+' 1 '+p(a2)+' Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2" stroke-linejoin="round"/>';
+}
+function polar(cx,cy,r,a){ var t=a*Math.PI/180; return [cx+r*Math.sin(t), cy-r*Math.cos(t)]; }
+
+/* binary fission */
+function diagFission(){
+  var i = rectEl(14,38,92,50,25,'var(--teal-soft)','var(--teal)',2.2) + circleEl(60,63,14,'none','var(--coral)',2.5) + dot(60,49,'var(--coral)',3.5)
+    + txt(60,108,'1. DNA copying starts','var(--ink)',9.5,700) + txt(60,121,'at the origin','var(--text-soft)',9,600)
+    + arrowTo(112,63,134,63,'var(--ink)',2)
+    + rectEl(140,38,124,50,25,'var(--teal-soft)','var(--teal)',2.2) + circleEl(176,63,12,'none','var(--coral)',2.5) + circleEl(228,63,12,'none','var(--coral)',2.5)
+    + txt(202,108,'2. cell lengthens,','var(--ink)',9.5,700) + txt(202,121,'copies move apart','var(--text-soft)',9,600)
+    + arrowTo(270,63,292,63,'var(--ink)',2)
+    + rectEl(298,38,52,50,22,'var(--teal-soft)','var(--teal)',2.2) + rectEl(356,38,52,50,22,'var(--teal-soft)','var(--teal)',2.2)
+    + circleEl(324,63,11,'none','var(--coral)',2.5) + circleEl(382,63,11,'none','var(--coral)',2.5)
+    + txt(353,108,'3. septum forms,','var(--ink)',9.5,700) + txt(353,121,'2 identical cells','var(--text-soft)',9,600)
+    + txt(210,22,'no nucleus, no spindle: DNA copying and separating overlap','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 130',150);
+}
+
+/* cell cycle wheel */
+function diagCycle(){
+  var cx=105, cy=88, r=62, i='';
+  i += sect(cx,cy,r,0,148,'var(--blue-soft)','var(--blue)') + sect(cx,cy,r,148,250,'var(--teal-soft)','var(--teal)')
+     + sect(cx,cy,r,250,322,'var(--amber-soft)','var(--amber)') + sect(cx,cy,r,322,360,'var(--coral-soft)','var(--coral)');
+  var g1=polar(cx,cy,38,74), s=polar(cx,cy,38,199), g2=polar(cx,cy,38,286), m=polar(cx,cy,48,341);
+  i += txt(g1[0],g1[1]+4,'G1','var(--blue)',14,700) + txt(s[0],s[1]+4,'S','var(--teal)',14,700) + txt(g2[0],g2[1]+4,'G2','var(--amber)',14,700) + txt(m[0]+2,m[1]-1,'M','var(--coral)',11,700);
+  var c1=polar(cx,cy,r,148), c2=polar(cx,cy,r,322), c3=polar(cx,cy,r,344);
+  i += dot(c1[0],c1[1],'var(--ink)',5.5) + dot(c2[0],c2[1],'var(--ink)',5.5) + dot(c3[0],c3[1],'var(--ink)',5.5);
+  i += circleEl(205,40,16,'var(--card-bg)','var(--gray)',2.2) + txt(205,45,'G0','var(--text-soft)',12,700)
+     + arrowTo(170,62,189,48,'var(--gray)',2);
+  i += txt(232,22,'● = checkpoint','var(--ink)',9.5,700,'start')
+     + txt(232,64,'G1: size, nutrients,','var(--text-soft)',9,600,'start') + txt(232,75,'growth factors, DNA damage','var(--text-soft)',9,600,'start')
+     + txt(232,96,'G2: DNA fully copied?','var(--text-soft)',9,600,'start')
+     + txt(232,117,'M: chromosomes attached','var(--text-soft)',9,600,'start') + txt(232,128,'to the spindle?','var(--text-soft)',9,600,'start')
+     + txt(232,152,'Interphase = G1 + S + G2','var(--ink)',10,700,'start');
+  return svg(i,'0 0 420 170',175);
+}
+
+/* mitosis row */
+function diagMitosis(){
+  var xs=[42,124,206,288,370], y=62, i='';
+  var names=['Prophase','Metaphase','Anaphase','Telophase','Cytokinesis'];
+  for(var k=0;k<5;k++){ if(k<3) i+=circleEl(xs[k],y,34,'var(--teal-soft)','var(--teal)',2.2); }
+  /* prophase */
+  i += circleEl(xs[0],y,18,'none','var(--gray)',1.6).replace('stroke-width','stroke-dasharray="3 3" stroke-width')
+     + xmark(xs[0]-8,y-5,'var(--blue)',5) + xmark(xs[0]+7,y-8,'var(--coral)',5) + xmark(xs[0]-2,y+8,'var(--coral)',5) + xmark(xs[0]+9,y+8,'var(--blue)',5)
+     + dot(xs[0]-30,y-4,'var(--ink)',2.6) + dot(xs[0]+30,y+4,'var(--ink)',2.6);
+  /* metaphase */
+  i += lineEl(xs[1],y-34,xs[1],y+34,'var(--gray)',1.2,true) + xmark(xs[1],y-20,'var(--blue)',5) + xmark(xs[1],y,'var(--coral)',5) + xmark(xs[1],y+20,'var(--blue)',5);
+  /* anaphase */
+  i += lineEl(xs[2],y-34,xs[2],y+34,'var(--gray)',1.2,true);
+  for(var j=-1;j<=1;j++){ var c=(j===0)?'var(--coral)':'var(--blue)';
+    i += lineEl(xs[2]+j*14-5,y-14,xs[2]+j*14,y-24,c,3) + lineEl(xs[2]+j*14+5,y-14,xs[2]+j*14,y-24,c,3)
+       + lineEl(xs[2]+j*14-5,y+14,xs[2]+j*14,y+24,c,3) + lineEl(xs[2]+j*14+5,y+14,xs[2]+j*14,y+24,c,3); }
+  /* telophase */
+  i += ellipseEl(xs[3],y,28,38,'var(--teal-soft)','var(--teal)',2.2) + circleEl(xs[3],y-20,10,'var(--blue-soft)','var(--blue)',2) + circleEl(xs[3],y+20,10,'var(--blue-soft)','var(--blue)',2)
+     + pathEl('M'+(xs[3]-28)+','+y+' Q'+xs[3]+','+(y-8)+' '+(xs[3]+28)+','+y,'var(--coral)',1.8,'none',true);
+  /* cytokinesis */
+  i += circleEl(xs[4],y-18,19,'var(--teal-soft)','var(--teal)',2.2) + circleEl(xs[4],y+18,19,'var(--teal-soft)','var(--teal)',2.2)
+     + circleEl(xs[4],y-18,8,'var(--blue-soft)','var(--blue)',2) + circleEl(xs[4],y+18,8,'var(--blue-soft)','var(--blue)',2);
+  for(var k2=0;k2<5;k2++) i += txt(xs[k2],128,names[k2],'var(--ink)',10,700);
+  i += txt(210,10,'1 parent cell  →  2 identical daughter cells','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 138',160);
+}
+
+/* chromatin / chromosome / chromatid */
+function diagChromo(){
+  var i = wavy(14,66,104,66,9,5,'var(--blue)',2.5) + txt(59,100,'chromatin','var(--blue)',11,700) + txt(59,113,'loose DNA (not dividing)','var(--text-soft)',8.5,600)
+    + arrowTo(114,66,142,66,'var(--ink)',2)
+    + xmark(185,66,'var(--blue)',13) + dot(185,66,'var(--amber)',5.5)
+    + txt(185,100,'duplicated chromosome','var(--ink)',10,700) + txt(185,113,'(2 sister chromatids)','var(--text-soft)',8.5,600)
+    + txt(185,28,'chromatid','var(--blue)',10,700) + arrowTo(178,31,172,47,'var(--blue)',1.5)
+    + txt(262,52,'centromere','var(--amber)',10,700,'start') + arrowTo(260,56,192,64,'var(--amber)',1.5)
+    + rectEl(318,44,12,34,3,'var(--violet-soft)','var(--violet)',2) + rectEl(338,48,34,12,3,'var(--violet-soft)','var(--violet)',2)
+    + txt(345,100,'centrioles','var(--violet)',10,700) + txt(345,113,'(make spindle fibers)','var(--text-soft)',8.5,600);
+  return svg(i,'0 0 420 125',140);
+}
+
+/* cyclin / Cdk graph */
+function diagCyclin(){
+  var i = lineEl(40,20,40,112,'var(--ink)',2) + lineEl(40,112,300,112,'var(--ink)',2)
+    + rectEl(106,24,18,88,0,'var(--coral-soft)','none',0) + rectEl(188,24,18,88,0,'var(--coral-soft)','none',0) + rectEl(270,24,18,88,0,'var(--coral-soft)','none',0)
+    + lineEl(40,76,300,76,'var(--teal)',2.5,true)
+    + '<polyline points="40,108 112,44 124,108 194,44 206,108 276,44 288,108" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>'
+    + txt(115,126,'mitosis','var(--coral)',9,700) + txt(197,126,'mitosis','var(--coral)',9,700) + txt(279,126,'mitosis','var(--coral)',9,700)
+    + txt(64,126,'interphase','var(--text-soft)',8.5,600) + txt(150,126,'interphase','var(--text-soft)',8.5,600) + txt(236,126,'interphase','var(--text-soft)',8.5,600)
+    + txt(22,66,'level','var(--text-soft)',9,700,'middle')
+    + lineEl(320,38,342,38,'var(--blue)',3) + txt(348,42,'cyclin','var(--blue)',10,700,'start') + txt(320,54,'rises, then is','var(--text-soft)',8.5,600,'start') + txt(320,65,'broken down','var(--text-soft)',8.5,600,'start')
+    + lineEl(320,86,342,86,'var(--teal)',2.5,true) + txt(348,90,'Cdk','var(--teal)',10,700,'start') + txt(320,102,'steady, reused','var(--text-soft)',8.5,600,'start')
+    + txt(170,14,'cyclin + Cdk = MPF, active at mitosis','var(--text-soft)',9,600);
+  return svg(i,'0 0 420 135',150);
+}
+
+/* benign vs malignant */
+function diagTumor(){
+  var i = rectEl(14,22,184,108,10,'none','var(--gray-line)',1.5) + rectEl(222,22,184,108,10,'none','var(--gray-line)',1.5);
+  i += circleEl(106,80,30,'var(--teal-soft)','var(--teal)',2.5);
+  var pts=[[96,72],[116,70],[106,84],[94,90],[118,92],[106,100]];
+  pts.forEach(function(p){ i+=circleEl(p[0],p[1],6,'var(--card-bg)','var(--teal)',1.6); });
+  i += txt(106,38,'Benign tumor','var(--teal)',11,700) + txt(106,122,'stays in one place','var(--text-soft)',9.5,600);
+  i += pathEl('M276,72 Q282,50 306,58 Q330,48 338,74 Q344,96 318,100 Q296,110 282,96 Q268,88 276,72 Z','var(--coral)',2.5,'var(--coral-soft)');
+  i += circleEl(362,52,5,'var(--card-bg)','var(--coral)',1.6) + circleEl(372,80,5,'var(--card-bg)','var(--coral)',1.6) + circleEl(358,106,5,'var(--card-bg)','var(--coral)',1.6);
+  i += arrowTo(342,66,354,54,'var(--coral)',1.5) + arrowTo(344,80,364,80,'var(--coral)',1.5) + arrowTo(336,92,352,104,'var(--coral)',1.5);
+  i += txt(314,38,'Malignant tumor','var(--coral)',11,700) + txt(314,122,'invades, spreads','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 138',150);
+}
+
+/* nucleotide */
+function diagNucleotide(){
+  var i = phos(70,70) + lineEl(83,70,108,70,'var(--ink)',3)
+    + pentagon(134,70,26,'var(--blue-soft)','var(--blue)') + txt(134,74,'sugar','var(--blue)',9.5,700)
+    + lineEl(160,70,196,70,'var(--ink)',3) + rectEl(196,54,64,32,6,'var(--teal-soft)','var(--teal)',2.2) + txt(228,74,'base','var(--teal)',11,700)
+    + txt(70,106,'phosphate group','var(--amber)',9.5,700) + txt(134,116,'deoxyribose','var(--blue)',9.5,700) + txt(228,106,'A, T, G or C','var(--teal)',9.5,700)
+    + txt(165,26,'one nucleotide (the monomer of DNA)','var(--ink)',11,700)
+    + txt(330,60,'RNA: ribose sugar,','var(--text-soft)',9,600,'start') + txt(330,72,'and U in place of T','var(--text-soft)',9,600,'start');
+  return svg(i,'0 0 420 130',150);
+}
+
+/* DNA ladder */
+function diagLadder(){
+  var cols={A:['var(--blue-soft)','var(--blue)'],T:['var(--amber-soft)','var(--amber)'],G:['var(--teal-soft)','var(--teal)'],C:['var(--violet-soft)','var(--violet)']};
+  var pairs=[['A','T'],['C','G'],['T','A'],['G','C']], i='', y0=30;
+  i += lineEl(60,14,60,138,'var(--ink)',4) + lineEl(200,14,200,138,'var(--ink)',4);
+  pairs.forEach(function(p,k){ var y=y0+k*30;
+    i += rectEl(66,y-11,56,22,5,cols[p[0]][0],cols[p[0]][1],2) + txt(94,y+5,p[0],cols[p[0]][1],14,700)
+       + rectEl(138,y-11,56,22,5,cols[p[1]][0],cols[p[1]][1],2) + txt(166,y+5,p[1],cols[p[1]][1],14,700)
+       + lineEl(124,y,136,y,'var(--ink)',2,true); });
+  i += txt(60,10,"5'",'var(--ink)',10,700) + txt(60,152,"3'",'var(--ink)',10,700) + txt(200,10,"3'",'var(--ink)',10,700) + txt(200,152,"5'",'var(--ink)',10,700)
+    + txt(224,34,'sugar–phosphate','var(--ink)',9.5,700,'start') + txt(224,46,'backbone (the sides)','var(--ink)',9.5,700,'start')
+    + txt(224,78,'bases = the rungs','var(--ink)',9.5,700,'start') + txt(224,92,'A–T and C–G','var(--ink)',9.5,700,'start')
+    + txt(224,112,'dotted = hydrogen bonds','var(--text-soft)',9,600,'start')
+    + txt(224,132,"strands run opposite ways (antiparallel)",'var(--text-soft)',9,600,'start');
+  return svg(i,'0 0 420 158',172);
+}
+
+/* replication fork */
+function diagFork(){
+  var i = '';
+  i += lineEl(20,76,150,76,'var(--blue)',3) + lineEl(20,86,150,86,'var(--blue)',3);
+  i += lineEl(150,76,260,34,'var(--blue)',3) + lineEl(150,86,260,128,'var(--blue)',3);
+  i += lineEl(158,64,262,25,'var(--coral)',3,true) + lineEl(158,98,262,137,'var(--coral)',3,true);
+  i += circleEl(150,81,10,'var(--amber-soft)','var(--amber)',2) + txt(150,84,'H','var(--amber)',10,700);
+  i += txt(112,112,'helicase unzips','var(--amber)',9.5,700) + txt(112,124,'(breaks H bonds)','var(--amber)',8.5,600);
+  i += circleEl(70,81,9,'var(--violet-soft)','var(--violet)',2) + txt(70,84,'T','var(--violet)',9.5,700) + txt(70,60,'topoisomerase','var(--violet)',9.5,700) + txt(70,48,'(stops supercoiling)','var(--violet)',8.5,600);
+  i += txt(300,30,'DNA polymerase adds','var(--coral)',9.5,700,'start') + txt(300,42,'matching nucleotides','var(--coral)',9.5,700,'start')
+    + txt(300,84,'ligase joins the pieces','var(--teal)',9.5,700,'start')
+    + txt(300,128,'solid = old, dashed = new','var(--text-soft)',9,600,'start');
+  return svg(i,'0 0 420 150',165);
+}
+
+/* semi-conservative */
+function diagSemi(){
+  function mol(x,c1,c2){ return lineEl(x-6,30,x-6,100,c1,4) + lineEl(x+6,30,x+6,100,c2,4); }
+  var i = mol(60,'var(--blue)','var(--blue)') + txt(60,122,'parent DNA','var(--ink)',10,700) + txt(60,134,'(2 old strands)','var(--text-soft)',9,600)
+    + arrowTo(96,66,160,66,'var(--ink)',2) + txt(128,56,'replication','var(--text-soft)',9,700)
+    + mol(220,'var(--blue)','var(--coral)') + mol(330,'var(--coral)','var(--blue)')
+    + txt(275,122,'2 identical daughter DNAs','var(--ink)',10,700) + txt(275,134,'each = 1 old + 1 new strand','var(--text-soft)',9,600)
+    + txt(275,22,'blue = old strand, coral = new strand','var(--text-soft)',9,600);
+  return svg(i,'0 0 420 142',160);
+}
+
+var CATS = [
+  {key:"div", label:"4.1 Cell Division", color:'var(--blue)'},
+  {key:"mit", label:"4.1 Mitosis", color:'var(--teal)'},
+  {key:"cyc", label:"4.2 Cell Cycle", color:'var(--amber)'},
+  {key:"reg", label:"4.2 Regulation & Cancer", color:'var(--coral)'},
+  {key:"dna", label:"4.3 DNA Structure", color:'var(--violet)'},
+  {key:"rep", label:"4.3 DNA Replication", color:'var(--ink)'}
+];
+function catInfo(key){ for(var i=0;i<CATS.length;i++) if(CATS[i].key===key) return CATS[i]; return CATS[0]; }
+
+var CARDS = [
+  {cat:"div", term:"Why cells divide", def:"In multicellular organisms, cell division is mainly for growth and repair.", extra:"Most unicellular organisms use cell division to reproduce.", diagram:null},
+  {cat:"div", term:"Asexual reproduction", def:"One parent makes offspring that are genetically identical to it.", extra:"Examples: binary fission, budding, spores, regeneration, fragmentation, plant cuttings.", diagram:null},
+  {cat:"div", term:"Binary fission", def:"Asexual reproduction in bacteria: the cell copies its DNA and divides in two.", extra:"Every part of the cell is copied, then the cell splits.", diagram:diagFission},
+  {cat:"div", term:"Nucleoid", def:"The region of a bacterial cell where its single, circular chromosome is found.", extra:"Bacteria have no nucleus.", diagram:diagFission},
+  {cat:"div", term:"Origin of replication", def:"The spot on the bacterial chromosome where DNA copying starts. The two copies move toward opposite ends of the cell.", extra:null, diagram:null},
+  {cat:"div", term:"Septum", def:"The new dividing wall that forms down the middle of a dividing bacterium, then splits in two.", extra:"Bacteria have a cell wall, so they must build a new wall when they divide.", diagram:null},
+  {cat:"div", term:"Budding", def:"A new individual grows from an outgrowth of the parent, splits off, and lives on its own.", extra:"Example: Hydra.", diagram:null},
+  {cat:"div", term:"Spores", def:"Airborne cells released by the parent and enclosed until the environment is right.", extra:"Fungi, algae, and protozoa.", diagram:null},
+  {cat:"div", term:"Regeneration", def:"A body part breaks off and the organism grows a new one.", extra:"Examples: sea stars, newts.", diagram:null},
+  {cat:"div", term:"Fragmentation", def:"A single parent breaks into parts, and each part regenerates into a whole new individual.", extra:"Example: flatworms.", diagram:null},
+  {cat:"div", term:"Plant cuttings (propagation)", def:"Asexual reproduction in plants using multicellular structures formed by the parent plant.", extra:null, diagram:null},
+  {cat:"div", term:"Binary fission vs. mitosis", def:"Both copy DNA and split the cytoplasm into two cells. Bacteria have no spindle, and copying and separating the DNA happen at the same time.", extra:"In mitosis the DNA is copied in S phase, long before it is separated.", diagram:null},
+  {cat:"mit", term:"Mitosis", def:"Eukaryotic cell division that makes two daughter cells with the same number and kind of chromosomes as the parent cell.", extra:"Starts with one somatic (body) cell and ends with two identical daughter cells.", diagram:diagMitosis},
+  {cat:"mit", term:"Purpose of mitosis", def:"Growth of new cells, repair of damaged cells, and replacing dying cells.", extra:"Multicellular eukaryotes that reproduce asexually also use mitosis.", diagram:null},
+  {cat:"mit", term:"Chromosome number", def:"Human body cells have 46 chromosomes, and each daughter cell after mitosis also has 46.", extra:"Parent and daughters have identical genetic information.", diagram:null},
+  {cat:"mit", term:"Why copy DNA first?", def:"So each daughter cell can receive a complete set of genetic information.", extra:"The copying happens in S phase, before mitosis starts.", diagram:null},
+  {cat:"mit", term:"Chromatin", def:"DNA wrapped with proteins in its loose, uncondensed form.", extra:"Cells are in this form when they are not dividing.", diagram:diagChromo},
+  {cat:"mit", term:"Chromosome", def:"DNA in its condensed, tightly packed form. Humans have 46.", extra:null, diagram:diagChromo},
+  {cat:"mit", term:"Chromatid", def:"One of the two identical copies that make up a duplicated chromosome (sister chromatids).", extra:null, diagram:diagChromo},
+  {cat:"mit", term:"Centromere", def:"The spot where the two sister chromatids are joined.", extra:null, diagram:diagChromo},
+  {cat:"mit", term:"Centrioles", def:"Structures that move to the poles in prophase and help form the spindle fibers.", extra:null, diagram:diagChromo},
+  {cat:"mit", term:"Prophase", def:"Chromatin condenses into duplicated chromosomes, the nuclear membrane breaks down, centrioles move to the poles, and spindle fibers form and grow.", extra:null, diagram:diagMitosis},
+  {cat:"mit", term:"Metaphase", def:"Chromosomes line up along the metaphase plate (the middle), held by spindle fibers attached at the kinetochore.", extra:null, diagram:diagMitosis},
+  {cat:"mit", term:"Anaphase", def:"Sister chromatids are pulled apart as the spindle fibers shorten, and move toward opposite poles.", extra:null, diagram:diagMitosis},
+  {cat:"mit", term:"Telophase", def:"The nuclear membrane reforms around each set, chromatids uncoil back into chromatin, and the spindle breaks down.", extra:null, diagram:diagMitosis},
+  {cat:"mit", term:"Cytokinesis", def:"The cytoplasm splits, forming two identical daughter cells.", extra:"It begins toward the end of telophase.", diagram:diagMitosis},
+  {cat:"mit", term:"Animal cell cytokinesis", def:"A cleavage furrow forms as the cell membrane pinches inward.", extra:null, diagram:null},
+  {cat:"mit", term:"Plant cell cytokinesis", def:"The membrane cannot pinch because of the cell wall, so a cell plate forms halfway between the two nuclei.", extra:null, diagram:null},
+  {cat:"cyc", term:"Cell cycle", def:"The full life cycle of a cell: interphase (growing and preparing) plus mitosis and cytokinesis.", extra:"Mitosis is only a small part. Cells spend much more time preparing to divide than dividing.", diagram:diagCycle},
+  {cat:"cyc", term:"Interphase", def:"Everything in the cell cycle except mitosis and cytokinesis: G1, S, and G2.", extra:null, diagram:diagCycle},
+  {cat:"cyc", term:"G1 phase", def:"The cell grows by making more proteins and organelles.", extra:null, diagram:diagCycle},
+  {cat:"cyc", term:"S phase", def:"DNA replication: the DNA is copied.", extra:"S stands for synthesis.", diagram:diagCycle},
+  {cat:"cyc", term:"G2 phase", def:"The cell prepares for division (for example, centrosomes appear) and the copied DNA is checked.", extra:null, diagram:diagCycle},
+  {cat:"cyc", term:"M phase", def:"Mitosis and cytokinesis.", extra:null, diagram:diagCycle},
+  {cat:"cyc", term:"G0 phase", def:"A resting state: the cell is not dividing or getting ready to divide.", extra:"Mature nerve and muscle cells are examples. Cells can leave G0 when conditions call for division.", diagram:diagCycle},
+  {cat:"cyc", term:"Checkpoint", def:"A control point where the cell checks conditions before moving on in the cycle.", extra:"There are three: G1, G2, and M.", diagram:diagCycle},
+  {cat:"cyc", term:"G1 checkpoint", def:"Checks cell size, nutrients, growth factors, and DNA damage (is there room for more cells?).", extra:"It also decides whether the cell enters G0.", diagram:diagCycle},
+  {cat:"cyc", term:"G2 checkpoint", def:"Checks cell size and that the DNA was completely and accurately copied.", extra:null, diagram:diagCycle},
+  {cat:"cyc", term:"M (spindle) checkpoint", def:"Checks that all chromosomes are attached to the spindle.", extra:null, diagram:diagCycle},
+  {cat:"cyc", term:"Cancer cells vs. normal cells", def:"In the class data, the cancerous cells took less total time to get through the cycle, mostly because interphase was shorter.", extra:"Cancer is a disease of the cell cycle.", diagram:null},
+  {cat:"reg", term:"Regulatory proteins", def:"Proteins that control cell division both inside and outside the cell: internal and external regulators.", extra:null, diagram:null},
+  {cat:"reg", term:"Internal regulators", def:"Proteins inside the cell that act as checkpoints. The cyclin/kinase complex regulates the checkpoints.", extra:null, diagram:null},
+  {cat:"reg", term:"Cyclin", def:"A regulatory protein whose amount rises and falls through the cell cycle. It works with a Cdk.", extra:"It is broken down after it has done its job.", diagram:diagCyclin},
+  {cat:"reg", term:"Cdk (cyclin-dependent kinase)", def:"A kinase enzyme that is active only when bound to cyclin. Its amount stays steady and it is reused each cycle.", extra:"Kinases add phosphate groups (phosphorylate) to other molecules.", diagram:diagCyclin},
+  {cat:"reg", term:"MPF", def:"Maturation promoting factor: cyclin + Cdk + a phosphate. It peaks as the cell goes into mitosis.", extra:"Afterward the cyclin is degraded.", diagram:diagCyclin},
+  {cat:"reg", term:"External regulators (growth factors)", def:"Proteins that tell cells to speed up or slow down division. They can be in the cell membrane or outside the cell.", extra:"Surface proteins also tell cells to stop dividing when it is too crowded.", diagram:null},
+  {cat:"reg", term:"Apoptosis", def:"Programmed cell death. It occurs when a cell does not meet the requirements to pass a checkpoint.", extra:"If apoptosis fails, it could lead to cancer.", diagram:null},
+  {cat:"reg", term:"Cancer", def:"Damaged DNA keeps the regulatory proteins from working, so cells grow and divide uncontrollably and form tumors.", extra:null, diagram:null},
+  {cat:"reg", term:"Benign tumor", def:"A noncancerous tumor that does not spread.", extra:"Can still be a problem if it is somewhere it cannot be removed.", diagram:diagTumor},
+  {cat:"reg", term:"Malignant tumor", def:"A cancerous tumor that breaks away and spreads through the bloodstream, invading and destroying healthy tissue.", extra:null, diagram:diagTumor},
+  {cat:"reg", term:"Metastasis", def:"The process by which cancer cells leave a primary tumor and invade and colonize other tissues.", extra:null, diagram:null},
+  {cat:"reg", term:"Proto-oncogene", def:"A normal gene that stimulates the cell cycle (the accelerator). Cyclins are made by this group of genes.", extra:"Mutated, it becomes an oncogene: stuck \"on,\" a gain of function. Only one allele has to be mutated.", diagram:null},
+  {cat:"reg", term:"Tumor suppressor gene", def:"A gene that inhibits the cell cycle (the brake). Its proteins signal crowding, repair DNA, and control apoptosis.", extra:"Mutated, it loses function. Both alleles have to be mutated.", diagram:null},
+  {cat:"reg", term:"p53", def:"A tumor suppressor gene that causes apoptosis when a cell is worn out or defects are detected.", extra:null, diagram:null},
+  {cat:"reg", term:"Cancer treatments", def:"The most common are surgery, radiation, and chemotherapy.", extra:null, diagram:null},
+  {cat:"reg", term:"HeLa cells", def:"Cells from Henrietta Lacks (1950s, cervical cancer): the first \"immortal\" cell line, dividing rapidly in the lab.", extra:"Used in research to create the polio vaccine and still used today.", diagram:null},
+  {cat:"dna", term:"Roles of DNA", def:"Storing information, copying information, and gene expression.", extra:null, diagram:null},
+  {cat:"dna", term:"Nucleotide", def:"The monomer of nucleic acids (DNA is a nucleic acid). Three parts: a phosphate group, a sugar, and a nitrogenous base.", extra:"In DNA the sugar is deoxyribose.", diagram:diagNucleotide},
+  {cat:"dna", term:"Nitrogenous bases in DNA", def:"Adenine (A), thymine (T), guanine (G), and cytosine (C).", extra:"RNA uses uracil (U) in place of thymine, and ribose instead of deoxyribose.", diagram:diagNucleotide},
+  {cat:"dna", term:"Purines and pyrimidines", def:"Purines (adenine, guanine) have a double-ring base. Pyrimidines (cytosine, thymine, uracil) have a single ring.", extra:null, diagram:null},
+  {cat:"dna", term:"Base pairing", def:"Adenine pairs with thymine (A–T). Guanine pairs with cytosine (G–C).", extra:"The bases are joined by hydrogen bonds.", diagram:diagLadder},
+  {cat:"dna", term:"Chargaff's rule", def:"The amount of A is about equal to T, and the amount of G is about equal to C: [A] = [T] and [G] = [C].", extra:"Found by Erwin Chargaff.", diagram:null},
+  {cat:"dna", term:"Watson and Crick", def:"Built the model of DNA's structure after seeing Franklin's photo: bases in the middle, sugars and phosphates on the outside.", extra:"A pairs with T, C pairs with G, and the strands are antiparallel.", diagram:diagLadder},
+  {cat:"dna", term:"Double helix", def:"DNA's shape: two strands twisted around each other like a twisted ladder.", extra:null, diagram:diagLadder},
+  {cat:"dna", term:"Backbone and rungs", def:"The sides of the ladder (backbone) are sugar and phosphate. The rungs are pairs of nitrogenous bases.", extra:null, diagram:diagLadder},
+  {cat:"dna", term:"Antiparallel", def:"The two strands run in opposite directions (one 5' to 3', the other 3' to 5').", extra:null, diagram:diagLadder},
+  {cat:"dna", term:"Chromosome vs. gene", def:"DNA is condensed into chromosomes (humans have 46). A gene is a section of DNA that carries instructions.", extra:null, diagram:diagChromo},
+  {cat:"rep", term:"DNA replication", def:"Making a copy of the cell's DNA before the cell divides.", extra:"It happens in S phase of interphase.", diagram:diagFork},
+  {cat:"rep", term:"Helicase", def:"Unzips the DNA by breaking the hydrogen bonds between bases.", extra:null, diagram:diagFork},
+  {cat:"rep", term:"Topoisomerase", def:"Binds to the coiled DNA ahead of helicase to prevent supercoiling.", extra:null, diagram:diagFork},
+  {cat:"rep", term:"DNA polymerase", def:"Adds matching (complementary) nucleotides to build the new strands.", extra:null, diagram:diagFork},
+  {cat:"rep", term:"Ligase", def:"Joins Okazaki fragments and the backbones of the leading and lagging strands together.", extra:null, diagram:diagFork},
+  {cat:"rep", term:"Semi-conservative replication", def:"Each new DNA molecule keeps (conserves) one old strand and has one new strand: semi = half.", extra:"The two daughter molecules are identical to each other and to the original.", diagram:diagSemi},
+  {cat:"rep", term:"Complementary strand", def:"The strand built opposite a template using the pairing rules A–T and G–C.", extra:"Template ATGC becomes TACG.", diagram:null},
+  {cat:"rep", term:"Mutation", def:"An error that occurs during DNA replication.", extra:"Replication has to be accurate so the new cells get correct information.", diagram:null}
+];
+
+/* ============ Deck state & rendering ============ */
+var activeCat = 'all';
+var order = CARDS.map(function(_,i){return i;});
+var pos = 0;
+var flipped = false;
+var goodCount = 0, badCount = 0;
+var seenRated = {};
+
+function currentIndices(){
+  if(activeCat==='all') return order;
+  return order.filter(function(i){ return CARDS[i].cat===activeCat; });
+}
+
+function buildTabs(){
+  var tabsEl = document.getElementById('tabs');
+  var allBtn = document.createElement('button');
+  allBtn.className='tab-btn active'; allBtn.textContent='All'; allBtn.dataset.key='all';
+  tabsEl.appendChild(allBtn);
+  CATS.forEach(function(c){
+    var b=document.createElement('button');
+    b.className='tab-btn'; b.textContent=c.label; b.dataset.key=c.key;
+    tabsEl.appendChild(b);
+  });
+  tabsEl.addEventListener('click', function(e){
+    if(e.target.tagName!=='BUTTON') return;
+    activeCat = e.target.dataset.key;
+    Array.prototype.forEach.call(tabsEl.children, function(b){ b.classList.toggle('active', b.dataset.key===activeCat); });
+    document.getElementById('filterLabel').textContent = activeCat==='all' ? 'All cards' : catInfo(activeCat).label;
+    pos = 0; flipped=false;
+    renderCard();
+  });
+}
+
+function renderCard(){
+  var idxs = currentIndices();
+  if(idxs.length===0) return;
+  if(pos>=idxs.length) pos=0;
+  var card = CARDS[idxs[pos]];
+  var info = catInfo(card.cat);
+
+  document.getElementById('flashcard').classList.remove('flipped');
+  flipped=false;
+
+  document.getElementById('catTagFront').textContent = info.label;
+  document.getElementById('catTagFront').style.background = info.color;
+  document.getElementById('catTagFront').style.color = '#fff';
+  document.getElementById('catTagBack').textContent = info.label;
+  document.getElementById('catTagBack').style.background = info.color;
+  document.getElementById('catTagBack').style.color = '#fff';
+
+  document.getElementById('termText').textContent = card.term;
+  document.getElementById('defText').textContent = card.def;
+  document.getElementById('extraText').textContent = card.extra || '';
+
+  var dWrap = document.getElementById('diagramWrap');
+  if(card.diagram){
+    dWrap.style.display='block';
+    dWrap.innerHTML = card.diagram();
+  } else {
+    dWrap.style.display='none';
+    dWrap.innerHTML='';
+  }
+
+  document.getElementById('cardNum').textContent = pos+1;
+  document.getElementById('cardTotal').textContent = idxs.length;
+  document.getElementById('progressFill').style.width = Math.round(((pos+1)/idxs.length)*100)+'%';
+
+  document.getElementById('rateRow').style.visibility='hidden';
+  updateTally();
+}
+
+function updateTally(){
+  var t = document.getElementById('tally');
+  if(goodCount+badCount===0){ t.textContent=''; return; }
+  t.innerHTML = '<b class="good">'+goodCount+'</b> got it &middot; <b class="bad">'+badCount+'</b> still learning';
+}
+
+function nextCard(){ var idxs=currentIndices(); pos=(pos+1)%idxs.length; renderCard(); }
+function prevCard(){ var idxs=currentIndices(); pos=(pos-1+idxs.length)%idxs.length; renderCard(); }
+function shuffleDeck(){
+  for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
+  pos=0; goodCount=0; badCount=0; seenRated={}; renderCard();
+}
+
+document.getElementById('flashcard').addEventListener('click', function(){
+  flipped=!flipped;
+  this.classList.toggle('flipped', flipped);
+  document.getElementById('rateRow').style.visibility = flipped ? 'visible' : 'hidden';
+});
+document.getElementById('btnNext').addEventListener('click', function(e){ e.stopPropagation(); nextCard(); });
+document.getElementById('btnPrev').addEventListener('click', function(e){ e.stopPropagation(); prevCard(); });
+document.getElementById('btnShuffle').addEventListener('click', function(e){ e.stopPropagation(); shuffleDeck(); });
+document.getElementById('btnGood').addEventListener('click', function(e){
+  e.stopPropagation();
+  var idxs=currentIndices(); var key=idxs[pos];
+  if(seenRated[key]==='bad') badCount--; if(seenRated[key]!=='good'){ goodCount++; seenRated[key]='good'; }
+  updateTally(); nextCard();
+});
+document.getElementById('btnBad').addEventListener('click', function(e){
+  e.stopPropagation();
+  var idxs=currentIndices(); var key=idxs[pos];
+  if(seenRated[key]==='good') goodCount--; if(seenRated[key]!=='bad'){ badCount++; seenRated[key]='bad'; }
+  updateTally(); nextCard();
+});
+
+buildTabs();
+renderCard();
+</script>
+</body>
+</html>
