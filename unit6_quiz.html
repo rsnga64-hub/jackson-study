@@ -305,7 +305,53 @@ function diagShadow(){
 }
 
 window.NOCAP = true;
-var DIAGQ = { aa:diagAA, sas6:diagSAS6, sss6:diagSSS6, simRect:diagSimRect, parallel:diagParallel, bowtie:diagBowtie, altitude:diagAltitude, sim3:diag3Sim, shadow:diagShadow };
+
+/* ---- diagrams added for 6.6, 6.9, 6.10 (original, hand-built SVG) ---- */
+function tickAcross(p,q,col){ var mx=(p[0]+q[0])/2, my=(p[1]+q[1])/2, dx=q[0]-p[0], dy=q[1]-p[1], L=Math.sqrt(dx*dx+dy*dy)||1, nx=-dy/L*5, ny=dx/L*5; return lineEl(mx-nx,my-ny,mx+nx,my+ny,col||'var(--ink)',2.2); }
+function diagMidseg(){
+  var A=[210,20],B=[70,176],C=[350,176],D=[140,98],E=[280,98];
+  var s=poly(A+' '+B+' '+C,'var(--ink)',2.6)+lineEl(D[0],D[1],E[0],E[1],'var(--coral)',3.6);
+  s+=tickAcross(A,D,'var(--teal)')+tickAcross(D,B,'var(--teal)')+tickAcross(A,E,'var(--violet)')+tickAcross(E,C,'var(--violet)');
+  s+=par(210,98,'var(--coral)')+par(210,176,'var(--ink)');
+  s+=txt(210,13,'A')+txt(56,191,'B')+txt(364,191,'C')+txt(124,96,'D','var(--teal)')+txt(296,96,'E','var(--violet)');
+  if(!window.NOCAP) s+=txt(210,124,'DE = ½ · BC','var(--coral)',12,700)+txt(210,200,'midsegment: halves AB and AC','var(--ink)',11,700);
+  return svg(s,'0 0 420 206',200);
+}
+function diagSplit(){
+  var A=[210,16],B=[50,176],C=[370,176],D=[146,80],E=[274,80];
+  var s=poly(A+' '+B+' '+C,'var(--ink)',2.6)+lineEl(D[0],D[1],E[0],E[1],'var(--coral)',3.2);
+  s+=par(210,80,'var(--coral)')+par(210,176,'var(--ink)');
+  s+=txt(210,11,'A')+txt(36,191,'B')+txt(384,191,'C')+txt(130,78,'D','var(--teal)')+txt(290,78,'E','var(--violet)');
+  s+=txt(168,50,'a','var(--blue)',13,700,'end')+txt(98,138,'b','var(--blue)',13,700,'end')+txt(254,50,'c','var(--amber)',13,700,'start')+txt(322,138,'d','var(--amber)',13,700,'start');
+  if(!window.NOCAP) s+=txt(210,200,'DE ∥ BC  →  a/b = c/d','var(--ink)',11,700);
+  return svg(s,'0 0 420 206',200);
+}
+function diagBisector(){
+  var A=[150,18],B=[50,176],C=[370,176],D=[181,176];
+  function unit(p,q,r){ var dx=q[0]-p[0],dy=q[1]-p[1],L=Math.sqrt(dx*dx+dy*dy); return [p[0]+dx/L*r,p[1]+dy/L*r]; }
+  var s=poly(A+' '+B+' '+C,'var(--ink)',2.6)+lineEl(A[0],A[1],D[0],D[1],'var(--coral)',3);
+  [[B,'var(--teal)'],[C,'var(--violet)']].forEach(function(t){ var p1=unit(A,t[0],30), p2=unit(A,D,30); s+=pathEl('M'+p1[0]+','+p1[1]+' A30,30 0 0 '+(t[0]===B?'0':'1')+' '+p2[0]+','+p2[1],t[1],2.4); });
+  s+=txt(150,12,'A')+txt(36,191,'B')+txt(384,191,'C')+txt(181,194,'D','var(--coral)',13,700);
+  s+=txt(88,92,'c','var(--blue)',13,700,'end')+txt(275,88,'d','var(--amber)',13,700,'start')+txt(116,194,'x','var(--blue)',13,700)+txt(278,194,'y','var(--amber)',13,700);
+  if(!window.NOCAP) s+=txt(300,40,'x/y = c/d','var(--ink)',12,700,'start')+txt(300,56,'(bisector of ∠A)','var(--ink)',11,700,'start');
+  return svg(s,'0 0 420 206',200);
+}
+function diagDilCenter(){
+  return gridPlot({min:0,max:8,h:230,
+    shapes:[{pts:[[2,2],[4,2],[3,4]],labels:['A','B','C'],color:'var(--blue)'},{pts:[[3,3],[7,3],[5,7]],labels:["A′","B′","C′"],color:'var(--violet)',dash:true}],
+    lines:[{a:[1,1],b:[3,3],color:'var(--gray)'},{a:[1,1],b:[7,3],color:'var(--gray)'},{a:[1,1],b:[5,7],color:'var(--gray)'}],
+    points:[{p:[1,1],label:'P',color:'var(--coral)'}]});
+}
+function diagMirror(){
+  var s=lineEl(20,170,400,170,'var(--gray)',2.2)+lineEl(350,170,350,90,'var(--teal)',5)+lineEl(90,170,90,120,'var(--coral)',5);
+  s+=ellipseEl(190,170,13,4,'var(--amber)','var(--amber)',1)+lineEl(90,120,190,170,'var(--amber)',2,true)+lineEl(190,170,350,90,'var(--amber)',2,true);
+  s+=dot(90,120,'var(--coral)',3.5)+dot(350,90,'var(--teal)',3.5);
+  s+=txt(74,148,'eye','var(--coral)',12,700,'end')+txt(190,190,'mirror (X)','var(--ink)',11,700)+txt(364,132,'pole','var(--teal)',12,700,'start');
+  if(!window.NOCAP) s+=txt(24,40,'same angle in and out →','var(--ink)',11,700,'start')+txt(24,54,'similar right triangles','var(--ink)',11,700,'start');
+  return svg(s,'0 0 420 206',200);
+}
+
+var DIAGQ = { midseg:diagMidseg, split:diagSplit, bisector:diagBisector, dcenter:diagDilCenter, mirror:diagMirror, aa:diagAA, sas6:diagSAS6, sss6:diagSSS6, simRect:diagSimRect, parallel:diagParallel, bowtie:diagBowtie, altitude:diagAltitude, sim3:diag3Sim, shadow:diagShadow };
 /* First option is always correct; the page shuffles options every time. */
 var ALLQ = [
   {"sec": "6.1", "kicker": "6.1 Proportions", "text": "Solve: 6/9 = n/15.", "opts": ["10", "9", "22.5", "12"], "explain": "Cross multiply: 9n = 6 · 15 = 90, so n = 10. (6/9 and 10/15 both reduce to 2/3.)"},
@@ -354,9 +400,50 @@ var ALLQ = [
   {"sec": "6.4", "kicker": "6.4 Check Your Work", "text": "Right ΔPQR has altitude QS to hypotenuse PR, with PS = 2 and SR = 8. Find QS.", "opts": ["4", "5", "16", "√10"], "explain": "QS² = 2 · 8 = 16, so QS = 4."},
   {"sec": "6.4", "kicker": "6.4 Altitude from the Legs", "text": "A right triangle has legs 6 and 8 and hypotenuse 10. How long is the altitude to the hypotenuse?", "opts": ["4.8", "5", "7", "2.4"], "explain": "Area = ½ · 6 · 8 = 24 = ½ · 10 · h, so h = 4.8."},
   {"sec": "6.4", "kicker": "6.4 Area", "text": "Altitude 6 splits a hypotenuse into pieces 4 and 9. What is the area of the whole triangle?", "opts": ["39", "78", "54", "24"], "explain": "The hypotenuse is 4 + 9 = 13, so area = ½ · 13 · 6 = 39."},
-  {"sec": "6.4", "kicker": "6.4 Altitude", "text": "The altitude to the hypotenuse is 6 and one piece of the hypotenuse is 12. How long is the other piece?", "opts": ["3", "2", "72", "18"], "explain": "12/6 = 6/y → 12y = 36 → y = 3."}
+  {"sec": "6.4", "kicker": "6.4 Altitude", "text": "The altitude to the hypotenuse is 6 and one piece of the hypotenuse is 12. How long is the other piece?", "opts": ["3", "2", "72", "18"], "explain": "12/6 = 6/y → 12y = 36 → y = 3."},
+  {"sec": "6.6", "kicker": "6.6 Midsegment", "text": "DE is a midsegment of ΔABC (D on AB, E on AC), and BC = 46. Find DE.", "opts": ["23", "92", "46", "11.5"], "explain": "A midsegment is half of the third side: DE = ½ · 46 = 23.", "diagram": "midseg"},
+  {"sec": "6.6", "kicker": "6.6 Midsegment", "text": "D is the midpoint of AB and E is the midpoint of AC. AC = 26. Find EC.", "opts": ["13", "26", "52", "6.5"], "explain": "E is the midpoint of AC, so EC = ½ · 26 = 13."},
+  {"sec": "6.6", "kicker": "6.6 Midsegment with Algebra", "text": "DE is a midsegment, DE = 3x + 5 and BC = 34. Solve for x.", "opts": ["4", "8", "2", "7"], "explain": "DE = ½ · BC = 17, so 3x + 5 = 17 → 3x = 12 → x = 4. (Check: 3 · 4 + 5 = 17 ✓)"},
+  {"sec": "6.6", "kicker": "6.6 Midpoint Algebra", "text": "D is the midpoint of AC. AD = 3x + 1 and DC = 5x − 7. Find AC.", "opts": ["26", "13", "4", "52"], "explain": "A midpoint makes the halves equal: 3x + 1 = 5x − 7 → 8 = 2x → x = 4. Then AD = 13, DC = 13, and AC = 26."},
+  {"sec": "6.6", "kicker": "6.6 Midsegment Triangle", "text": "A triangle has sides 14, 18 and 22. The three midsegments form a smaller triangle. What is its perimeter?", "opts": ["27", "54", "14", "21"], "explain": "Each midsegment is half of the side it is parallel to: 7, 9, and 11. Perimeter = 7 + 9 + 11 = 27 (half of 54)."},
+  {"sec": "6.6", "kicker": "6.6 Triangle Proportionality", "text": "In ΔABC, DE ∥ BC with D on AB and E on AC. AD = 6, DB = 9, AE = 8. Find EC.", "opts": ["12", "5.3", "14", "4.5"], "explain": "A line parallel to one side splits the other two sides proportionally: AD/DB = AE/EC → 6/9 = 8/EC → 6 · EC = 72 → EC = 12.", "diagram": "split"},
+  {"sec": "6.6", "kicker": "6.6 Proportionality with Algebra", "text": "DE ∥ BC. AD = 2x, DB = 12, AE = x + 1, EC = 9. Solve for x.", "opts": ["2", "4", "3", "6"], "explain": "AD/DB = AE/EC → 2x/12 = (x + 1)/9 → 18x = 12x + 12 → 6x = 12 → x = 2. (Check: AD = 4, AE = 3, and 4/12 = 3/9 ✓)"},
+  {"sec": "6.6", "kicker": "6.6 Converse", "text": "In ΔABC, D is on AB and E is on AC with AD = 10, DB = 15, AE = 12, EC = 18. Is DE ∥ BC?", "opts": ["Yes: 10/15 = 12/18", "No: 10/15 ≠ 12/18", "Yes: AD + DB = AE + EC", "Not enough information"], "explain": "Both ratios reduce to 2/3. If a line divides two sides proportionally, it is parallel to the third side (the converse)."},
+  {"sec": "6.6", "kicker": "6.6 Converse", "text": "In ΔABC, D is on AB and E is on AC with AD = 9, DB = 12, AE = 6, EC = 9. Is DE ∥ BC?", "opts": ["No: 9/12 ≠ 6/9", "Yes: 9/12 = 6/9", "Yes: both ratios are less than 1", "Not enough information"], "explain": "9/12 = 3/4 but 6/9 = 2/3. The sides are not divided proportionally, so DE is not parallel to BC."},
+  {"sec": "6.6", "kicker": "6.6 Angle Bisector", "text": "In ΔABC, AB = 10, AC = 15, and BC = 20. The bisector of ∠A meets BC at D. Find BD.", "opts": ["8", "12", "10", "6.7"], "explain": "BD/DC = AB/AC = 10/15 = 2/3, so BD is 2 of 5 equal parts of 20: BD = 8 (and DC = 12).", "diagram": "bisector"},
+  {"sec": "6.6", "kicker": "6.6 Angle Bisector", "text": "The bisector of ∠A in ΔABC meets BC at D with BD = 6 and DC = 9. If AB = 8, find AC.", "opts": ["12", "5.3", "11", "14"], "explain": "BD/DC = AB/AC → 6/9 = 8/AC → 6 · AC = 72 → AC = 12."},
+  {"sec": "6.6", "kicker": "6.6 Set Up", "text": "DE ∥ BC in ΔABC, with D on AB and E on AC. Which proportion is correct?", "opts": ["AD/DB = AE/EC", "AD/DB = EC/AE", "AD/AB = AE/EC", "DE/BC = AD/DB"], "explain": "The two sides are cut in the same order: top piece over bottom piece on each. (DE/BC = AD/AB, not AD/DB.)"},
+  {"sec": "6.7", "kicker": "6.7 Pythagorean Triples", "text": "Which set of numbers is a Pythagorean triple?", "opts": ["20, 21, 29", "6, 7, 10", "9, 12, 16", "10, 24, 27"], "explain": "20² + 21² = 400 + 441 = 841 = 29². The others fail: 36 + 49 = 85 ≠ 100, 81 + 144 = 225 ≠ 256, 100 + 576 = 676 ≠ 729."},
+  {"sec": "6.7", "kicker": "6.7 Scaling a Triple", "text": "A right triangle with sides 8, 15 and 17 is enlarged by a scale factor of 4. What is the length of the new hypotenuse?", "opts": ["68", "21", "136", "34"], "explain": "The hypotenuse is the longest side, 17. Multiply by the scale factor: 17 · 4 = 68. (The new triangle is 32, 60, 68.)"},
+  {"sec": "6.7", "kicker": "6.7 Scaling a Triple", "text": "The triple 7, 24, 25 is multiplied by k = 3. What is the perimeter of the new right triangle?", "opts": ["168", "56", "84", "504"], "explain": "New sides: 21, 72, 75. Perimeter = 21 + 72 + 75 = 168 (which is 3 · 56)."},
+  {"sec": "6.7", "kicker": "6.7 Primitive Triples", "text": "Which of these Pythagorean triples is NOT primitive?", "opts": ["15, 36, 39", "8, 15, 17", "20, 21, 29", "9, 40, 41"], "explain": "15, 36 and 39 all share the factor 3 (it is 5, 12, 13 with k = 3). The other three have no common divisor except 1."},
+  {"sec": "6.7", "kicker": "6.7 Using a Triple", "text": "A 65-inch TV has a length of 56 inches (65 is the diagonal). What is the width?", "opts": ["33 in", "9 in", "41 in", "31 in"], "explain": "Width² = 65² − 56² = 4225 − 3136 = 1089, so width = 33. (33, 56, 65 is itself a Pythagorean triple.)"},
+  {"sec": "6.7", "kicker": "6.7 Reducing", "text": "By what scale factor would you reduce a 65-inch TV to make a 13-inch TV?", "opts": ["1/5", "5", "13/52", "4/5"], "explain": "K = new ÷ old = 13/65 = 1/5. It is a reduction because K < 1."},
+  {"sec": "6.7", "kicker": "6.7 Similar Right Triangles", "text": "Triangle A has sides 9, 12, 15 and triangle B has sides 6, 8, 10. Are they similar?", "opts": ["Yes: all three ratios equal 3/2", "No: the sides are different", "Yes: both have a side of 12", "No: 9 + 12 ≠ 15"], "explain": "Match smallest with smallest: 9/6 = 12/8 = 15/10 = 3/2. All three ratios match, so they are similar by SSS~."},
+  {"sec": "6.7", "kicker": "6.7 Similar or Not", "text": "Triangle A has sides 6, 8, 11 and triangle B has sides 12, 16, 20. Are they similar?", "opts": ["No: 6/12 = 8/16 but 11/20 is different", "Yes: 6/12 = 8/16", "Yes: both are right triangles", "No: the perimeters are different"], "explain": "Two ratios match (1/2) but 11/20 = 0.55 does not. All three ratios must match for SSS~."},
+  {"sec": "6.7", "kicker": "6.7 Scale Factor", "text": "A right triangle has legs 18 and 24. Find the hypotenuse.", "opts": ["30", "42", "21", "15"], "explain": "18 and 24 are 6 · 3 and 6 · 4, so this is the 3-4-5 triangle with k = 6. Hypotenuse = 5 · 6 = 30. (Or 18² + 24² = 900.)"},
+  {"sec": "6.7", "kicker": "6.7 Leg Rule", "text": "In a right triangle with hypotenuse 20 and a leg of 12, the altitude to the hypotenuse creates a piece next to the leg of 12. How long is that piece?", "opts": ["7.2", "8", "16", "6"], "explain": "Leg² = (piece next to it) · (whole hypotenuse): 12² = x · 20 → 144 = 20x → x = 7.2."},
+  {"sec": "6.9", "kicker": "6.9 Scale Factor", "text": "A dilation turns a side of length 6 into a side of length 15. What is the scale factor, and is it an enlargement or a reduction?", "opts": ["K = 5/2, an enlargement", "K = 2/5, a reduction", "K = 5/2, a reduction", "K = 9, an enlargement"], "explain": "K = new ÷ old = 15/6 = 5/2. Since K > 1 the figure gets bigger."},
+  {"sec": "6.9", "kicker": "6.9 Scale Factor", "text": "A side of length 5 is dilated to a side of length 2. What is K, and what kind of dilation is it?", "opts": ["K = 2/5, a reduction", "K = 5/2, an enlargement", "K = 3, a reduction", "K = 2/5, an enlargement"], "explain": "K = new ÷ old = 2/5, which is less than 1, so the figure shrinks: a reduction."},
+  {"sec": "6.9", "kicker": "6.9 Enlargement or Reduction", "text": "Which scale factor produces a reduction?", "opts": ["3/4", "5/4", "1", "7/2"], "explain": "A reduction needs 0 < K < 1. K = 1 leaves the size unchanged, and anything above 1 enlarges."},
+  {"sec": "6.9", "kicker": "6.9 Origin", "text": "Dilate the point (3, −5) by K = 2 with the center at the origin. What is the image?", "opts": ["(6, −10)", "(5, −3)", "(1.5, −2.5)", "(−6, 10)"], "explain": "With the origin as the center, multiply both coordinates: (2 · 3, 2 · (−5)) = (6, −10)."},
+  {"sec": "6.9", "kicker": "6.9 Origin", "text": "Apply D<sub>1/4</sub> (center at the origin) to the point (8, −12).", "opts": ["(2, −3)", "(32, −48)", "(4, −8)", "(−2, 3)"], "explain": "Multiply each coordinate by 1/4: (8/4, −12/4) = (2, −3)."},
+  {"sec": "6.9", "kicker": "6.9 Other Center", "text": "Dilate A(4, 2) by K = 3 with the center at (2, 1). What is the image A′?", "opts": ["(8, 4)", "(12, 6)", "(6, 3)", "(10, 5)"], "explain": "Find the distance from the center: A is 2 right and 1 up from (2, 1). Triple it: 6 right and 3 up. A′ = (2 + 6, 1 + 3) = (8, 4). (12, 6) would be the dilation about the ORIGIN."},
+  {"sec": "6.9", "kicker": "6.9 Other Center", "text": "Dilate P(1, 5) by K = 3 with the center at (−1, 4). What is P′?", "opts": ["(5, 7)", "(3, 15)", "(2, 1)", "(8, 9)"], "explain": "P is 2 right and 1 up from the center (−1, 4). Triple it: 6 right and 3 up. P′ = (−1 + 6, 4 + 3) = (5, 7)."},
+  {"sec": "6.9", "kicker": "6.9 Reduction, Other Center", "text": "Dilate Q(6, 9) by K = 1/2 with the center at (2, 5). What is Q′?", "opts": ["(4, 7)", "(3, 4.5)", "(8, 14)", "(2, 2)"], "explain": "Q is 4 right and 4 up from (2, 5). Half of that is 2 right and 2 up: Q′ = (2 + 2, 5 + 2) = (4, 7)."},
+  {"sec": "6.9", "kicker": "6.9 Finding the Center", "text": "A dilation with K = 2 maps A(3, 2) to A′(5, 2) and B(3, 4) to B′(5, 6). Where is the center?", "opts": ["(1, 2)", "(3, 2)", "(4, 2)", "(2, 3)"], "explain": "The center, a point, and its image are collinear, and the image is twice as far from the center. For A: center = 2A − A′ = (6 − 5, 4 − 2) = (1, 2). Check with B: (6 − 5, 8 − 6) = (1, 2) ✓."},
+  {"sec": "6.9", "kicker": "6.9 Properties", "text": "Which of these is the same before and after a dilation?", "opts": ["The angle measures", "The side lengths", "The perimeter", "The area"], "explain": "A dilation keeps the shape (angle measures, and parallel sides stay parallel) but changes the size, so lengths, perimeter and area all change unless K = 1."},
+  {"sec": "6.9", "kicker": "6.9 Properties", "text": "In a dilation, a point P, its image P′, and the center of dilation are always:", "opts": ["Collinear (on one line)", "The vertices of a right angle", "Equally far apart", "On the same circle"], "explain": "Every point moves along a line through the center, which is why you can find the center by extending lines through corresponding points until they meet."},
+  {"sec": "6.10", "kicker": "6.10 Shadows", "text": "A 1.6 m tall student has a 2 m shadow. At the same time a tree has a 7.5 m shadow. How tall is the tree?", "opts": ["6 m", "4.3 m", "9.4 m", "7.5 m"], "explain": "Similar right triangles: 1.6/2 = H/7.5 → H = 1.6 · 7.5 / 2 = 6 m.", "diagram": "shadow"},
+  {"sec": "6.10", "kicker": "6.10 Shadow Tips Meet", "text": "Maya is 1.5 m tall and stands 12 m from a tree so that the tip of her shadow reaches the tip of the tree's shadow. Her shadow is 3 m long. How tall is the tree?", "opts": ["7.5 m", "6 m", "1.5 m", "9 m"], "explain": "Her shadow is 3 m, and the tree's whole shadow is 3 + 12 = 15 m. So 1.5/3 = H/15 → H = 7.5 m."},
+  {"sec": "6.10", "kicker": "6.10 Mirror Problem", "text": "A mirror lies flat on the ground 12 m from the base of a flagpole. Sam, whose eyes are 1.5 m high, stands 2 m behind the mirror and sees the top of the pole in it. How tall is the pole?", "opts": ["9 m", "6 m", "18 m", "0.25 m"], "explain": "The light reflects at the same angle, so the triangles are similar: 1.5/2 = H/12 → H = 9 m.", "diagram": "mirror"},
+  {"sec": "6.10", "kicker": "6.10 Guy Wire", "text": "A 6 ft pole is placed so that its base is 4 ft from a stake, and it just touches a wire that runs from the stake to the top of a tower. The tower is 20 ft behind the pole. How long is the wire, to the nearest foot?", "opts": ["43 ft", "36 ft", "52 ft", "30 ft"], "explain": "The tower is 4 + 20 = 24 ft from the stake. Similar triangles: 6/4 = H/24 → H = 36 ft. The wire is the hypotenuse: √(24² + 36²) = √1872 ≈ 43.3, so 43 ft."},
+  {"sec": "6.10", "kicker": "6.10 Scale Drawing", "text": "A scale drawing of a rectangular park uses 1 cm = 25 m. The drawing is 3.2 cm by 2.4 cm. What is the park's actual perimeter?", "opts": ["280 m", "11.2 m", "140 m", "4800 m"], "explain": "Actual size: 3.2 · 25 = 80 m and 2.4 · 25 = 60 m. Perimeter = 2(80 + 60) = 280 m."},
+  {"sec": "6.10", "kicker": "6.10 Scale Drawing", "text": "A rectangular floor is 50 ft long and 30 ft wide. In a scale drawing the length is 10 in. What is the perimeter of the floor in the drawing?", "opts": ["32 in", "160 in", "16 in", "80 in"], "explain": "K = 10/50 = 1/5, so the width is 30/5 = 6 in. Perimeter = 2(10 + 6) = 32 in."},
+  {"sec": "6.10", "kicker": "6.10 Area Ratio", "text": "Two similar figures have a scale factor of 3/5. What is the ratio of their areas?", "opts": ["9/25", "3/5", "6/10", "27/125"], "explain": "Perimeters scale by K, but areas scale by K²: (3/5)² = 9/25."},
+  {"sec": "6.10", "kicker": "6.10 Area Ratio", "text": "Two similar rectangles have K (left to right) = 1/4. The left rectangle is 3 by 5. What is the area of the right rectangle?", "opts": ["240", "60", "120", "15"], "explain": "The right rectangle is 4 times as big in each direction: 12 by 20, so its area is 240. (Check: the area ratio is 15/240 = 1/16 = (1/4)².)"}
 ];
-var SECS=[['all','All of Unit 6'],['6.1','6.1 Similarity Basics'],['6.2','6.2 Triangle Similarity'],['6.3','6.3 Proofs'],['6.4','6.4 Right Triangles']];
+var SECS=[['all','All of Unit 6'],['6.1','6.1 Similarity Basics'],['6.2','6.2 Triangle Similarity'],['6.3','6.3 Proofs'],['6.4','6.4 Right Triangles'],['6.6','6.6 Midsegments & Proportionality'],['6.7','6.7 Pythagorean Triples'],['6.9','6.9 Dilations'],['6.10','6.10 Applications']];
 
 
 /* ---- quiz engine: per-lesson picker + answer order shuffled on every render ---- */

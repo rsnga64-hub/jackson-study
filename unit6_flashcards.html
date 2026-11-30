@@ -150,7 +150,7 @@
   <a class="back-link" href="geometry.html">&larr; Back to Geometry</a>
   <div class="hero">
     <h1>Unit 6 Flashcards</h1>
-    <p>Lessons 6.1&ndash;6.4: similar figures, the similarity shortcuts, proof reasons, and similar right triangles. Tap a card to flip it.</p>
+    <p>Lessons 6.1&ndash;6.10: similar figures, the similarity shortcuts, proof reasons, right triangles and triples, midsegments and proportionality, dilations, and applications. Tap a card to flip it.</p>
   </div>
 
   <div class="tabs" id="tabs"></div>
@@ -349,12 +349,62 @@ function diagShadow(){
   return svg(s,'0 0 420 206',200);
 }
 
-var DG = { aa:diagAA, sas6:diagSAS6, sss6:diagSSS6, simRect:diagSimRect, parallel:diagParallel, bowtie:diagBowtie, altitude:diagAltitude, sim3:diag3Sim, shadow:diagShadow };
+
+/* ---- diagrams added for 6.6, 6.9, 6.10 (original, hand-built SVG) ---- */
+function tickAcross(p,q,col){ var mx=(p[0]+q[0])/2, my=(p[1]+q[1])/2, dx=q[0]-p[0], dy=q[1]-p[1], L=Math.sqrt(dx*dx+dy*dy)||1, nx=-dy/L*5, ny=dx/L*5; return lineEl(mx-nx,my-ny,mx+nx,my+ny,col||'var(--ink)',2.2); }
+function diagMidseg(){
+  var A=[210,20],B=[70,176],C=[350,176],D=[140,98],E=[280,98];
+  var s=poly(A+' '+B+' '+C,'var(--ink)',2.6)+lineEl(D[0],D[1],E[0],E[1],'var(--coral)',3.6);
+  s+=tickAcross(A,D,'var(--teal)')+tickAcross(D,B,'var(--teal)')+tickAcross(A,E,'var(--violet)')+tickAcross(E,C,'var(--violet)');
+  s+=par(210,98,'var(--coral)')+par(210,176,'var(--ink)');
+  s+=txt(210,13,'A')+txt(56,191,'B')+txt(364,191,'C')+txt(124,96,'D','var(--teal)')+txt(296,96,'E','var(--violet)');
+  if(!window.NOCAP) s+=txt(210,124,'DE = ½ · BC','var(--coral)',12,700)+txt(210,200,'midsegment: halves AB and AC','var(--ink)',11,700);
+  return svg(s,'0 0 420 206',200);
+}
+function diagSplit(){
+  var A=[210,16],B=[50,176],C=[370,176],D=[146,80],E=[274,80];
+  var s=poly(A+' '+B+' '+C,'var(--ink)',2.6)+lineEl(D[0],D[1],E[0],E[1],'var(--coral)',3.2);
+  s+=par(210,80,'var(--coral)')+par(210,176,'var(--ink)');
+  s+=txt(210,11,'A')+txt(36,191,'B')+txt(384,191,'C')+txt(130,78,'D','var(--teal)')+txt(290,78,'E','var(--violet)');
+  s+=txt(168,50,'a','var(--blue)',13,700,'end')+txt(98,138,'b','var(--blue)',13,700,'end')+txt(254,50,'c','var(--amber)',13,700,'start')+txt(322,138,'d','var(--amber)',13,700,'start');
+  if(!window.NOCAP) s+=txt(210,200,'DE ∥ BC  →  a/b = c/d','var(--ink)',11,700);
+  return svg(s,'0 0 420 206',200);
+}
+function diagBisector(){
+  var A=[150,18],B=[50,176],C=[370,176],D=[181,176];
+  function unit(p,q,r){ var dx=q[0]-p[0],dy=q[1]-p[1],L=Math.sqrt(dx*dx+dy*dy); return [p[0]+dx/L*r,p[1]+dy/L*r]; }
+  var s=poly(A+' '+B+' '+C,'var(--ink)',2.6)+lineEl(A[0],A[1],D[0],D[1],'var(--coral)',3);
+  [[B,'var(--teal)'],[C,'var(--violet)']].forEach(function(t){ var p1=unit(A,t[0],30), p2=unit(A,D,30); s+=pathEl('M'+p1[0]+','+p1[1]+' A30,30 0 0 '+(t[0]===B?'0':'1')+' '+p2[0]+','+p2[1],t[1],2.4); });
+  s+=txt(150,12,'A')+txt(36,191,'B')+txt(384,191,'C')+txt(181,194,'D','var(--coral)',13,700);
+  s+=txt(88,92,'c','var(--blue)',13,700,'end')+txt(275,88,'d','var(--amber)',13,700,'start')+txt(116,194,'x','var(--blue)',13,700)+txt(278,194,'y','var(--amber)',13,700);
+  if(!window.NOCAP) s+=txt(300,40,'x/y = c/d','var(--ink)',12,700,'start')+txt(300,56,'(bisector of ∠A)','var(--ink)',11,700,'start');
+  return svg(s,'0 0 420 206',200);
+}
+function diagDilCenter(){
+  return gridPlot({min:0,max:8,h:230,
+    shapes:[{pts:[[2,2],[4,2],[3,4]],labels:['A','B','C'],color:'var(--blue)'},{pts:[[3,3],[7,3],[5,7]],labels:["A′","B′","C′"],color:'var(--violet)',dash:true}],
+    lines:[{a:[1,1],b:[3,3],color:'var(--gray)'},{a:[1,1],b:[7,3],color:'var(--gray)'},{a:[1,1],b:[5,7],color:'var(--gray)'}],
+    points:[{p:[1,1],label:'P',color:'var(--coral)'}]});
+}
+function diagMirror(){
+  var s=lineEl(20,170,400,170,'var(--gray)',2.2)+lineEl(350,170,350,90,'var(--teal)',5)+lineEl(90,170,90,120,'var(--coral)',5);
+  s+=ellipseEl(190,170,13,4,'var(--amber)','var(--amber)',1)+lineEl(90,120,190,170,'var(--amber)',2,true)+lineEl(190,170,350,90,'var(--amber)',2,true);
+  s+=dot(90,120,'var(--coral)',3.5)+dot(350,90,'var(--teal)',3.5);
+  s+=txt(74,148,'eye','var(--coral)',12,700,'end')+txt(190,190,'mirror (X)','var(--ink)',11,700)+txt(364,132,'pole','var(--teal)',12,700,'start');
+  if(!window.NOCAP) s+=txt(24,40,'same angle in and out →','var(--ink)',11,700,'start')+txt(24,54,'similar right triangles','var(--ink)',11,700,'start');
+  return svg(s,'0 0 420 206',200);
+}
+
+var DG = { midseg:diagMidseg, split:diagSplit, bisector:diagBisector, dcenter:diagDilCenter, mirror:diagMirror, aa:diagAA, sas6:diagSAS6, sss6:diagSSS6, simRect:diagSimRect, parallel:diagParallel, bowtie:diagBowtie, altitude:diagAltitude, sim3:diag3Sim, shadow:diagShadow };
 var CATS = [
   {key:'sim', label:'Similarity Basics', color:'var(--blue)'},
   {key:'crit', label:'Triangle Shortcuts', color:'var(--teal)'},
   {key:'proof', label:'Proof Reasons', color:'var(--violet)'},
-  {key:'right', label:'Right Triangles', color:'var(--amber)'}
+  {key:'right', label:'Right Triangles', color:'var(--amber)'},
+  {key:'prop', label:'6.6 Midsegments & Proportionality', color:'var(--coral)'},
+  {key:'trip', label:'6.7 Pythagorean Triples', color:'var(--teal)'},
+  {key:'dil', label:'6.9 Dilations', color:'var(--violet)'},
+  {key:'app', label:'6.10 Applications', color:'var(--blue)'}
 ];
 function catInfo(key){ for(var i=0;i<CATS.length;i++) if(CATS[i].key===key) return CATS[i]; return CATS[0]; }
 var CARDS = [
@@ -381,7 +431,30 @@ var CARDS = [
   {cat:'right', term:"Altitude to the hypotenuse", def:"The altitude from the right angle splits a right triangle into two smaller right triangles, both similar to the original and to each other.", extra:"ΔACD ~ ΔABC, ΔCBD ~ ΔABC, and ΔACD ~ ΔCBD.", diagram:DG.sim3},
   {cat:'right', term:"Altitude rule", def:"The altitude is the geometric mean of the two pieces of the hypotenuse: h² = x · y.", extra:"Pieces 4 and 9 → h = 6.", diagram:DG.altitude},
   {cat:'right', term:"Leg rule", def:"Each leg is the geometric mean of the hypotenuse and the piece next to that leg: leg² = (piece) · (whole hypotenuse).", extra:"Pieces 3 and 9, hypotenuse 12: shorter leg² = 3 · 12 = 36 → 6.", diagram:null},
-  {cat:'right', term:"Altitude from the legs", def:"altitude = (leg × leg) ÷ hypotenuse, which also comes from area ½ · leg · leg = ½ · hypotenuse · altitude.", extra:"6-8-10 triangle: altitude = 48/10 = 4.8.", diagram:null}
+  {cat:'right', term:"Altitude from the legs", def:"altitude = (leg × leg) ÷ hypotenuse, which also comes from area ½ · leg · leg = ½ · hypotenuse · altitude.", extra:"6-8-10 triangle: altitude = 48/10 = 4.8.", diagram:null},
+  {cat:"prop", term:"Midsegment", def:"A segment that connects the midpoints of two sides of a triangle.", extra:"Every triangle has three midsegments.", diagram:DG.midseg},
+  {cat:"prop", term:"Midsegment theorem", def:"A midsegment is parallel to the third side and half as long: DE ∥ BC and DE = ½ · BC.", extra:"BC = 46 → DE = 23.", diagram:null},
+  {cat:"prop", term:"Triangle proportionality theorem", def:"A line parallel to one side of a triangle divides the other two sides proportionally: AD/DB = AE/EC.", extra:"AD = 6, DB = 9, AE = 8 → EC = 12.", diagram:DG.split},
+  {cat:"prop", term:"Converse of the proportionality theorem", def:"If a line divides two sides of a triangle proportionally, it is parallel to the third side.", extra:"Check by comparing the ratios: 10/15 = 12/18, so parallel.", diagram:null},
+  {cat:"prop", term:"Angle bisector theorem", def:"A bisector of an angle of a triangle divides the opposite side into pieces proportional to the other two sides: x/y = c/d.", extra:"AB = 10, AC = 15, BC = 20 → BD = 8, DC = 12.", diagram:DG.bisector},
+  {cat:"prop", term:"Piece to piece, or piece to whole", def:"For a parallel line in a triangle: AD/DB = AE/EC (pieces) or AD/AB = AE/AC (piece over whole side).", extra:"DE/BC pairs with AD/AB, never AD/DB.", diagram:null},
+  {cat:"trip", term:"Pythagorean triple", def:"Three positive integers a, b, c with a² + b² = c².", extra:"3, 4, 5 · 5, 12, 13 · 7, 24, 25 · 8, 15, 17.", diagram:null},
+  {cat:"trip", term:"Primitive triple", def:"A triple whose numbers have no common divisor other than 1.", extra:"3, 4, 5 is primitive; 6, 8, 10 is not.", diagram:null},
+  {cat:"trip", term:"Scaling a triple", def:"Multiply all three numbers by the same k to get a similar right triangle (a non-primitive triple).", extra:"8, 15, 17 with k = 4 → 32, 60, 68.", diagram:null},
+  {cat:"trip", term:"Triple parity", def:"A Pythagorean triple is all even, or two odd numbers and one even. Never all odd.", extra:null, diagram:null},
+  {cat:"trip", term:"Spotting a hidden triple", def:"Look for a famous triple times a scale factor.", extra:"18, 24, ? is 3-4-5 with k = 6, so the hypotenuse is 30.", diagram:null},
+  {cat:"trip", term:"Similar triangles from side lengths", def:"Sort each triangle's sides smallest to largest and divide matching sides. All ratios equal means similar (SSS~).", extra:"9, 12, 15 and 6, 8, 10: ratios 3/2, 3/2, 3/2 → similar.", diagram:null},
+  {cat:"dil", term:"Dilation", def:"A transformation that keeps shape (and angle measures) but changes size.", extra:"Image sides are parallel to the matching preimage sides.", diagram:DG.dcenter},
+  {cat:"dil", term:"Center of dilation", def:"The fixed point that every distance is stretched or shrunk from.", extra:"A point, its image, and the center are collinear.", diagram:null},
+  {cat:"dil", term:"Dilation scale factor", def:"K = new ÷ old. K > 1 is an enlargement; 0 < K < 1 is a reduction.", extra:"Side 5 becomes 2: K = 2/5, a reduction.", diagram:null},
+  {cat:"dil", term:"Dilation about the origin", def:"Multiply both coordinates by K: (x, y) → (Kx, Ky).", extra:"D₂(3, −5) = (6, −10).", diagram:null},
+  {cat:"dil", term:"Dilation about another center", def:"Measure from the center (a, b), multiply by K, and add back: (a + K(x − a), b + K(y − b)).", extra:"Center (2, 1), K = 3, A(4, 2) → (8, 4).", diagram:null},
+  {cat:"dil", term:"Finding the center of dilation", def:"Draw a line through each point and its image. The lines meet at the center.", extra:"K = 2: center = 2 · (point) − (image).", diagram:null},
+  {cat:"app", term:"Indirect measurement", def:"Use similar triangles and a proportion to find a length you can't measure directly.", extra:"Draw the picture, match sides, solve the proportion.", diagram:null},
+  {cat:"app", term:"Shadows when the tips meet", def:"The big triangle's base includes the distance you stand from the object.", extra:"1.5 m tall, 3 m shadow, 12 m from the tree: 1.5/3 = H/15 → 7.5 m.", diagram:null},
+  {cat:"app", term:"Mirror problems", def:"A mirror on the ground makes the person and the pole into similar right triangles.", extra:"Eye height 1.5, 2 m from mirror, mirror 12 m from pole: H = 9 m.", diagram:DG.mirror},
+  {cat:"app", term:"Scale drawings", def:"Multiply each drawing length by the scale to get actual lengths.", extra:"1 cm = 25 m: 3.2 cm → 80 m.", diagram:null},
+  {cat:"app", term:"Area of similar figures", def:"Perimeter ratio = K, area ratio = K².", extra:"K = 3/5 → area ratio 9/25.", diagram:null}
 ];
 
 /* ============ Deck state & rendering ============ */
