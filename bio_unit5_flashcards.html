@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5 Flashcards: Gene Expression</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF7;
+    --grid-line: rgba(28,43,74,0.055);
+    --ink: #1C2B4A;
+    --text: #2B3648;
+    --text-soft: #64707F;
+    --blue: #2E86AB;
+    --blue-soft: #E9F3F8;
+    --amber: #D98A2B;
+    --amber-soft: #FCF1DE;
+    --coral: #D65A5A;
+    --coral-soft: #FBEBEB;
+    --teal: #2C9C82;
+    --teal-soft: #E6F5F0;
+    --violet: #7C5CBF;
+    --violet-soft: #EFE9F8;
+    --card-bg: #FFFFFF;
+    --border: #E4E0D4;
+    --gray: #94A0AD;
+    --gray-line: #CBD3DC;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  h1, h2, h3, .display { font-family: 'Space Grotesk', sans-serif; color: var(--ink); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; }
+  a { color: inherit; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; }
+  .back-link:hover { color: var(--blue); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: var(--ink);
+    border-radius: 18px;
+    padding: 26px 28px;
+    color: #fff;
+    margin-bottom: 22px;
+  }
+  .hero h1 { color: #fff; font-size: 1.7rem; margin: 0 0 6px; line-height: 1.15; }
+  .hero p { margin: 0; color: #C8D3E0; font-size: 0.96rem; max-width: 52ch; }
+
+  /* ---------- Category tabs ---------- */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+  .tab-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.84rem;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-soft);
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .tab-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ---------- Progress / stats ---------- */
+  .statline {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.82rem; color: var(--text-soft); margin-bottom: 10px; flex-wrap: wrap; gap: 6px;
+  }
+  .statline b { color: var(--ink); }
+  .progress-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+  .progress-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.2s ease; }
+
+  /* ---------- Flashcard ---------- */
+  .stage { perspective: 1600px; margin-bottom: 18px; }
+  .flashcard {
+    position: relative;
+    min-height: 420px;
+    border-radius: 18px;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(.4,.2,.2,1);
+    transform-style: preserve-3d;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0;
+    -webkit-backface-visibility: hidden; backface-visibility: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    box-shadow: 0 4px 18px rgba(28,43,74,0.07);
+    padding: 26px 28px;
+    display: flex; flex-direction: column;
+  }
+  .face.back { transform: rotateY(180deg); overflow-y: auto; }
+  .cat-tag {
+    display: inline-flex; align-self: flex-start;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.72rem;
+    letter-spacing: 0.02em; text-transform: uppercase;
+    padding: 4px 11px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .face.front { align-items: center; text-align: center; justify-content: center; }
+  .term { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--ink); font-size: 1.45rem; line-height: 1.25; margin: 0; }
+  .flip-hint { margin-top: 18px; font-size: 0.8rem; color: var(--gray); }
+  .def { font-size: 0.98rem; font-weight: 600; color: var(--ink); line-height: 1.42; margin: 0 0 10px; }
+  .extra { font-size: 0.86rem; color: var(--text-soft); line-height: 1.45; margin: 0 0 14px; }
+  .diagram-wrap { margin-top: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 6px; }
+  .diagram-wrap svg { display: block; width: 100%; height: auto; max-height: 190px; }
+
+  /* ---------- Controls ---------- */
+  .controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .btn {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.88rem;
+    border: 1px solid var(--border); background: var(--card-bg); color: var(--ink);
+    border-radius: 10px; padding: 10px 16px; cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--ink); }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn.primary:hover { opacity: 0.9; }
+  .rate-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 6px; }
+  .btn.rate-bad { border-color: var(--coral); color: var(--coral); }
+  .btn.rate-bad:hover { background: var(--coral-soft); }
+  .btn.rate-good { border-color: var(--teal); color: var(--teal); }
+  .btn.rate-good:hover { background: var(--teal-soft); }
+
+  .tally { text-align: center; font-size: 0.82rem; color: var(--text-soft); margin-top: 4px; }
+  .tally b.good { color: var(--teal); }
+  .tally b.bad { color: var(--coral); }
+
+  @media (max-width: 480px) {
+    .flashcard { min-height: 460px; }
+    .term { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="biology.html">&larr; Back to Biology</a>
+  <div class="hero">
+    <h1>Unit 5 Flashcards</h1>
+    <p>Lessons 5.1&ndash;5.3: DNA vs. RNA, transcription, translation and codons, and mutations. Tap a card to flip it.</p>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="statline">
+    <span>Card <b id="cardNum">1</b> of <b id="cardTotal">14</b></span>
+    <span id="filterLabel">All cards</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+  <div class="stage">
+    <div class="flashcard" id="flashcard">
+      <div class="face front">
+        <span class="cat-tag" id="catTagFront"></span>
+        <p class="term" id="termText"></p>
+        <p class="flip-hint">Tap the card to see the definition</p>
+      </div>
+      <div class="face back">
+        <span class="cat-tag" id="catTagBack"></span>
+        <p class="def" id="defText"></p>
+        <p class="extra" id="extraText"></p>
+        <div class="diagram-wrap" id="diagramWrap" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rate-row" id="rateRow" style="visibility:hidden;">
+    <button class="btn rate-bad" id="btnBad">Still learning</button>
+    <button class="btn rate-good" id="btnGood">Got it</button>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="btnPrev">&larr; Prev</button>
+    <button class="btn primary" id="btnShuffle">Shuffle</button>
+    <button class="btn" id="btnNext">Next &rarr;</button>
+  </div>
+
+  <p class="tally" id="tally"></p>
+</div>
+
+<script>
+function svg(inner, vb, h) { return '<svg viewBox="'+vb+'" width="100%" height="'+(h||180)+'" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>'; }
+function lineEl(x1,y1,x2,y2,color,w,dash){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="5 4"':'')+'/>'; }
+function dot(x,y,color,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'" fill="'+(color||'var(--ink)')+'"/>'; }
+function txt(x,y,s,color,size,weight,anchor){ return '<text x="'+x+'" y="'+y+'" fill="'+(color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="'+(size||13)+'" font-weight="'+(weight||700)+'" text-anchor="'+(anchor||'middle')+'">'+s+'</text>'; }
+function poly(pts,color,w,fill){ return '<polygon points="'+pts+'" fill="'+(fill||'none')+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linejoin="round"/>'; }
+function ellipseEl(cx,cy,rx,ry,fill,stroke,w){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function circleEl(cx,cy,r,fill,stroke,w){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function rectEl(x,y,w,h,rx,fill,stroke,sw){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(sw||2.5)+'"/>'; }
+function pathEl(d,stroke,w,fill,dash){ return '<path d="'+d+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="4 3"':'')+'/>'; }
+function wavy(x1,y1,x2,y2,amp,cycles,color,w){
+  var n=28, pts=[];
+  var dx=x2-x1, dy=y2-y1, len=Math.sqrt(dx*dx+dy*dy)||1;
+  var ux=dx/len, uy=dy/len, px=-uy, py=ux;
+  for(var i=0;i<=n;i++){
+    var t=i/n;
+    var bx=x1+dx*t, by=y1+dy*t;
+    var off=Math.sin(t*Math.PI*2*cycles)*amp;
+    pts.push((bx+px*off).toFixed(1)+','+(by+py*off).toFixed(1));
+  }
+  return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round"/>';
+}
+/* ---- Coordinate grid with several figures (original helper for Unit 4) ----
+   opts: {min,max,h, shapes:[{pts,labels,color,dash}], lines:[{a:[x,y],b:[x,y],color,label}], points:[{p,label,color}]} */
+function gridPlot(opts){
+  var min=(opts.min!==undefined)?opts.min:-7, max=(opts.max!==undefined)?opts.max:7;
+  var u=16, pad=16, n=max-min, size=n*u+pad*2;
+  function X(x){ return pad+(x-min)*u; } function Y(y){ return pad+(max-y)*u; }
+  var s='';
+  for(var i=min;i<=max;i++){
+    s+='<line x1="'+X(i)+'" y1="'+Y(min)+'" x2="'+X(i)+'" y2="'+Y(max)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(i)+'" x2="'+X(max)+'" y2="'+Y(i)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+  }
+  if(min<0&&max>0){
+    s+='<line x1="'+X(0)+'" y1="'+Y(min)+'" x2="'+X(0)+'" y2="'+Y(max)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(0)+'" x2="'+X(max)+'" y2="'+Y(0)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+  }
+  (opts.lines||[]).forEach(function(L){
+    s+='<line x1="'+X(L.a[0])+'" y1="'+Y(L.a[1])+'" x2="'+X(L.b[0])+'" y2="'+Y(L.b[1])+'" stroke="'+(L.color||'var(--violet)')+'" stroke-width="2" stroke-dasharray="6 4"/>';
+    if(L.label) s+='<text x="'+(X(L.b[0])+(L.dx||-4))+'" y="'+(Y(L.b[1])+(L.dy||12))+'" fill="'+(L.color||'var(--violet)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" text-anchor="end">'+L.label+'</text>';
+  });
+  (opts.shapes||[]).forEach(function(sh){
+    var col=sh.color||'var(--blue)';
+    var ptsStr=sh.pts.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ');
+    s+=(sh.pts.length>2?'<polygon points="'+ptsStr+'" fill="'+(sh.fill||'none')+'" fill-opacity="0.18"':'<polyline points="'+ptsStr+'" fill="none"')+' stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"'+(sh.dash?' stroke-dasharray="6 4"':'')+'/>';
+    var cx=0,cy=0; sh.pts.forEach(function(p){cx+=p[0];cy+=p[1];}); cx/=sh.pts.length; cy/=sh.pts.length;
+    sh.pts.forEach(function(p,i){
+      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3.4" fill="'+col+'"/>';
+      if(sh.labels&&sh.labels[i]){
+        var dx=p[0]-cx, dy=p[1]-cy, L=Math.sqrt(dx*dx+dy*dy)||1;
+        s+='<text x="'+(X(p[0])+dx/L*13)+'" y="'+(Y(p[1])-dy/L*13+5)+'" fill="'+col+'" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">'+sh.labels[i]+'</text>';
+      }
+    });
+  });
+  (opts.points||[]).forEach(function(P){
+    s+='<circle cx="'+X(P.p[0])+'" cy="'+Y(P.p[1])+'" r="4" fill="'+(P.color||'var(--ink)')+'"/>';
+    if(P.label) s+='<text x="'+(X(P.p[0])+8)+'" y="'+(Y(P.p[1])-7)+'" fill="'+(P.color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">'+P.label+'</text>';
+  });
+  return '<svg viewBox="0 0 '+size+' '+size+'" width="100%" height="'+(opts.h||230)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+}
+
+function arrowTo(x1,y1,x2,y2,color,w){
+  var dx=x2-x1, dy=y2-y1, L=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/L, uy=dy/L, px=-uy, py=ux, h=9;
+  var bx=x2-ux*h, by=y2-uy*h;
+  return lineEl(x1,y1,bx,by,color,w||2.5) + poly(x2+','+y2+' '+(bx+px*5)+','+(by+py*5)+' '+(bx-px*5)+','+(by-py*5),color,1.5,color);
+}
+function hexagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<6;i++){ var a=Math.PI/3*i+Math.PI/6; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function pentagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<5;i++){ var a=-Math.PI/2+2*Math.PI/5*i; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function phos(x,y){ return circleEl(x,y,13,'var(--amber-soft)','var(--amber)',2.2) + txt(x,y+4,'P','var(--amber)',11,700); }
+function carbons(x,y,n,color){ var s=''; for(var i=0;i<n;i++) s+=circleEl(x+i*13,y,5.5,'var(--card-bg)',color||'var(--ink)',1.6); return s; }
+
+
+function xmark(x,y,c,s){ s=s||6; return lineEl(x-s,y-s*1.1,x+s,y+s*1.1,c||'var(--blue)',3)+lineEl(x+s,y-s*1.1,x-s,y+s*1.1,c||'var(--blue)',3); }
+function sect(cx,cy,r,a1,a2,fill,stroke){
+  function p(a){ var t=a*Math.PI/180; return (cx+r*Math.sin(t)).toFixed(1)+','+(cy-r*Math.cos(t)).toFixed(1); }
+  var large=(a2-a1)>180?1:0;
+  return '<path d="M'+cx+','+cy+' L'+p(a1)+' A'+r+','+r+' 0 '+large+' 1 '+p(a2)+' Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2" stroke-linejoin="round"/>';
+}
+function polar(cx,cy,r,a){ var t=a*Math.PI/180; return [cx+r*Math.sin(t), cy-r*Math.cos(t)]; }
+
+/* binary fission */
+
+function diagDogma(){
+  var i = rectEl(14,40,92,44,10,'var(--blue-soft)','var(--blue)',2.2) + txt(60,67,'DNA','var(--blue)',15,700)
+    + rectEl(164,40,92,44,10,'var(--amber-soft)','var(--amber)',2.2) + txt(210,67,'mRNA','var(--amber)',15,700)
+    + rectEl(314,40,92,44,10,'var(--teal-soft)','var(--teal)',2.2) + txt(360,67,'protein','var(--teal)',15,700)
+    + arrowTo(108,62,162,62,'var(--ink)',2.5) + arrowTo(258,62,312,62,'var(--ink)',2.5)
+    + txt(135,50,'transcription','var(--ink)',9.5,700) + txt(285,50,'translation','var(--ink)',9.5,700)
+    + txt(135,100,'nucleus','var(--text-soft)',9.5,600) + txt(285,100,'ribosome (cytoplasm)','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 120',140);
+}
+function diagTx(){
+  var t='TACGCT', m='AUGCGA', i='', x0=70, dx=34;
+  i += txt(30,36,'DNA','var(--blue)',10,700) + txt(30,48,'template','var(--blue)',8.5,600);
+  i += txt(30,106,'mRNA','var(--amber)',10,700);
+  for(var k=0;k<6;k++){
+    var x=x0+k*dx;
+    i += rectEl(x-13,26,26,26,5,'var(--blue-soft)','var(--blue)',1.8) + txt(x,44,t[k],'var(--blue)',14,700);
+    i += lineEl(x,53,x,78,'var(--gray-line)',1.6,true);
+    i += rectEl(x-13,80,26,26,5,'var(--amber-soft)','var(--amber)',1.8) + txt(x,98,m[k],'var(--amber)',14,700);
+  }
+  i += ellipseEl(x0+5*dx+46,66,34,30,'none','var(--coral)',2) + txt(x0+5*dx+46,63,'RNA','var(--coral)',9,700) + txt(x0+5*dx+46,74,'polymerase','var(--coral)',9,700);
+  i += txt(180,128,'A pairs with U, T with A, C with G, G with C','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 136',150);
+}
+function diagFrame(){
+  var a=['THE','RED','FOX','SAW'], b=['THE','EDF','OXS','AWT'], i='';
+  i += txt(20,30,'original','var(--text-soft)',9.5,700,'start') + txt(20,86,'delete the R','var(--coral)',9.5,700,'start');
+  for(var k=0;k<4;k++){
+    var x=118+k*70;
+    i += rectEl(x-30,14,60,26,6,'var(--teal-soft)','var(--teal)',1.8) + txt(x,32,a[k],'var(--ink)',14,700);
+    i += rectEl(x-30,70,60,26,6,(k===0?'var(--teal-soft)':'var(--coral-soft)'),(k===0?'var(--teal)':'var(--coral)'),1.8) + txt(x,88,b[k],'var(--ink)',14,700);
+  }
+  i += txt(210,124,'every group of 3 after the change is different','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 134',148);
+}
+
+var CATS = [
+  {key:"ov", label:"5.1 Overview", color:'var(--blue)'},
+  {key:"rna", label:"5.1 DNA vs. RNA", color:'var(--teal)'},
+  {key:"tx", label:"5.1 Transcription", color:'var(--amber)'},
+  {key:"tl", label:"5.2 Translation", color:'var(--violet)'},
+  {key:"mut", label:"5.3 Mutations", color:'var(--coral)'}
+];
+function catInfo(key){ for(var i=0;i<CATS.length;i++) if(CATS[i].key===key) return CATS[i]; return CATS[0]; }
+
+var CARDS = [
+  {cat:"ov", term:"Protein synthesis", def:"Using the genetic information in DNA to make proteins.", extra:"DNA holds the instructions for the order of amino acids, and the proteins made decide the traits of an organism.", diagram:null},
+  {cat:"ov", term:"Transcription", def:"Step 1 of protein synthesis: DNA is used as a template to make mRNA.", extra:"It takes place in the nucleus.", diagram:null},
+  {cat:"ov", term:"Translation", def:"Step 2 of protein synthesis: the mRNA is used to link amino acids together into a protein.", extra:"It takes place at a ribosome in the cytoplasm.", diagram:null},
+  {cat:"ov", term:"DNA → mRNA → protein", def:"The flow of information in a cell: transcription, then translation.", extra:"The DNA stays safe in the nucleus while the RNA carries the message out to the cytoplasm.", diagram:diagDogma},
+  {cat:"ov", term:"Gene expression", def:"The use of a gene's instructions to make a protein.", extra:"Protein synthesis is how a gene is expressed.", diagram:null},
+  {cat:"rna", term:"RNA", def:"Ribonucleic acid: a nucleic acid with ribose sugar and the bases A, U, C, G.", extra:"Usually a single strand.", diagram:null},
+  {cat:"rna", term:"Ribose", def:"The sugar in RNA.", extra:"DNA has deoxyribose.", diagram:null},
+  {cat:"rna", term:"Uracil (U)", def:"The base in RNA that takes the place of thymine (T).", extra:"In RNA, A pairs with U.", diagram:null},
+  {cat:"rna", term:"RNA nucleotide", def:"Phosphate + ribose sugar + nitrogen base (A, U, C or G).", extra:"", diagram:null},
+  {cat:"rna", term:"DNA vs. RNA", def:"DNA: double strand, deoxyribose, A T C G, stays in the nucleus. RNA: single strand, ribose, A U C G, can leave the nucleus.", extra:"Both are nucleic acids made of nucleotides.", diagram:null},
+  {cat:"rna", term:"mRNA (messenger RNA)", def:"Carries information from DNA to the ribosome.", extra:"It contains the instructions for assembling the amino acids of a protein.", diagram:null},
+  {cat:"rna", term:"tRNA (transfer RNA)", def:"Transfers amino acids to the ribosome, following the instructions from the mRNA.", extra:"", diagram:null},
+  {cat:"rna", term:"rRNA (ribosomal RNA)", def:"Makes up the ribosomes.", extra:"", diagram:null},
+  {cat:"tx", term:"RNA polymerase", def:"The enzyme that builds mRNA by adding complementary RNA nucleotides to the template strand.", extra:"", diagram:null},
+  {cat:"tx", term:"Promoter", def:"The region of DNA where RNA polymerase binds to begin transcription.", extra:"The DNA unzips, making the transcription bubble.", diagram:null},
+  {cat:"tx", term:"Template strand", def:"The one strand of DNA that RNA polymerase reads to make the mRNA.", extra:"", diagram:null},
+  {cat:"tx", term:"Transcription base pairing", def:"DNA base → RNA base: A → U, T → A, C → G, G → C.", extra:"Example: template TAC GCT gives mRNA AUG CGA.", diagram:diagTx},
+  {cat:"tx", term:"Termination", def:"RNA polymerase detaches, the DNA strands rejoin, and the single-stranded mRNA is released.", extra:"", diagram:null},
+  {cat:"tx", term:"pre-mRNA editing", def:"Introns are cut out of the pre-mRNA and the exons are spliced together.", extra:"Different cells can make different proteins from the same gene.", diagram:null},
+  {cat:"tx", term:"Introns and exons", def:"Introns are removed and stay \"in\" the nucleus. Exons are kept and \"exit.\"", extra:"", diagram:null},
+  {cat:"tx", term:"5' cap and poly-A tail", def:"\"Bumpers\" that protect the mRNA from enzymes in the cytoplasm: a cap (G) on the 5' end and a poly-A tail (AAAAA) on the 3' end.", extra:"", diagram:null},
+  {cat:"tl", term:"Codon", def:"A group of 3 mRNA bases that codes for one amino acid.", extra:"Example: GCU codes for alanine.", diagram:null},
+  {cat:"tl", term:"Codon wheel", def:"A chart used to look up which amino acid each mRNA codon codes for.", extra:"Read the first base in the center, then outward.", diagram:null},
+  {cat:"tl", term:"Start codon (AUG)", def:"AUG codes for methionine and begins the protein.", extra:"On the DNA template strand it appears as TAC.", diagram:null},
+  {cat:"tl", term:"Stop codons", def:"UAA, UAG and UGA: they end the protein and do not code for an amino acid.", extra:"", diagram:null},
+  {cat:"tl", term:"Polypeptide", def:"A chain of amino acids, written with dashes for the peptide bonds, such as Met-Ala-Gly.", extra:"", diagram:null},
+  {cat:"tl", term:"Ribosome", def:"The structure where translation happens. It reads the mRNA and links amino acids together.", extra:"Ribosomes are made of rRNA.", diagram:null},
+  {cat:"tl", term:"Transcribing and translating", def:"DNA template → mRNA (A→U, T→A, C→G, G→C) → read codons → amino acids.", extra:"Example: TAC CGA ACT → AUG GCU UGA → Met-Ala-stop.", diagram:null},
+  {cat:"mut", term:"Mutation", def:"A permanent change in the DNA sequence.", extra:"Many mutations come from errors in DNA replication.", diagram:null},
+  {cat:"mut", term:"Mutagen", def:"An agent that causes a mutation.", extra:"Radiation, chemicals, infections.", diagram:null},
+  {cat:"mut", term:"Point mutation (substitution)", def:"One base is changed to a different base.", extra:"Usually affects only one amino acid, and sometimes none.", diagram:null},
+  {cat:"mut", term:"Frameshift mutation", def:"An insertion or a deletion of a base that shifts the reading frame.", extra:"Changes every amino acid after the mutation.", diagram:diagFrame},
+  {cat:"mut", term:"Insertion", def:"A frameshift mutation in which one base is added.", extra:"", diagram:null},
+  {cat:"mut", term:"Deletion", def:"A frameshift mutation in which one base is removed.", extra:"", diagram:null},
+  {cat:"mut", term:"Chromosomal mutation", def:"A mutation that changes the structure of chromosomes and can change the location of genes.", extra:"", diagram:null},
+  {cat:"mut", term:"Somatic mutation", def:"A mutation in a body cell during a person's lifetime.", extra:"Not passed to offspring.", diagram:null},
+  {cat:"mut", term:"Gametic mutation", def:"A mutation in the sex cells (gametes).", extra:"Only mutations in gametes can be inherited.", diagram:null}
+];
+
+/* ============ Deck state & rendering ============ */
+var activeCat = 'all';
+var order = CARDS.map(function(_,i){return i;});
+var pos = 0;
+var flipped = false;
+var goodCount = 0, badCount = 0;
+var seenRated = {};
+
+function currentIndices(){
+  if(activeCat==='all') return order;
+  return order.filter(function(i){ return CARDS[i].cat===activeCat; });
+}
+
+function buildTabs(){
+  var tabsEl = document.getElementById('tabs');
+  var allBtn = document.createElement('button');
+  allBtn.className='tab-btn active'; allBtn.textContent='All'; allBtn.dataset.key='all';
+  tabsEl.appendChild(allBtn);
+  CATS.forEach(function(c){
+    var b=document.createElement('button');
+    b.className='tab-btn'; b.textContent=c.label; b.dataset.key=c.key;
+    tabsEl.appendChild(b);
+  });
+  tabsEl.addEventListener('click', function(e){
+    if(e.target.tagName!=='BUTTON') return;
+    activeCat = e.target.dataset.key;
+    Array.prototype.forEach.call(tabsEl.children, function(b){ b.classList.toggle('active', b.dataset.key===activeCat); });
+    document.getElementById('filterLabel').textContent = activeCat==='all' ? 'All cards' : catInfo(activeCat).label;
+    pos = 0; flipped=false;
+    renderCard();
+  });
+}
+
+function renderCard(){
+  var idxs = currentIndices();
+  if(idxs.length===0) return;
+  if(pos>=idxs.length) pos=0;
+  var card = CARDS[idxs[pos]];
+  var info = catInfo(card.cat);
+
+  document.getElementById('flashcard').classList.remove('flipped');
+  flipped=false;
+
+  document.getElementById('catTagFront').textContent = info.label;
+  document.getElementById('catTagFront').style.background = info.color;
+  document.getElementById('catTagFront').style.color = '#fff';
+  document.getElementById('catTagBack').textContent = info.label;
+  document.getElementById('catTagBack').style.background = info.color;
+  document.getElementById('catTagBack').style.color = '#fff';
+
+  document.getElementById('termText').textContent = card.term;
+  document.getElementById('defText').textContent = card.def;
+  document.getElementById('extraText').textContent = card.extra || '';
+
+  var dWrap = document.getElementById('diagramWrap');
+  if(card.diagram){
+    dWrap.style.display='block';
+    dWrap.innerHTML = card.diagram();
+  } else {
+    dWrap.style.display='none';
+    dWrap.innerHTML='';
+  }
+
+  document.getElementById('cardNum').textContent = pos+1;
+  document.getElementById('cardTotal').textContent = idxs.length;
+  document.getElementById('progressFill').style.width = Math.round(((pos+1)/idxs.length)*100)+'%';
+
+  document.getElementById('rateRow').style.visibility='hidden';
+  updateTally();
+}
+
+function updateTally(){
+  var t = document.getElementById('tally');
+  if(goodCount+badCount===0){ t.textContent=''; return; }
+  t.innerHTML = '<b class="good">'+goodCount+'</b> got it &middot; <b class="bad">'+badCount+'</b> still learning';
+}
+
+function nextCard(){ var idxs=currentIndices(); pos=(pos+1)%idxs.length; renderCard(); }
+function prevCard(){ var idxs=currentIndices(); pos=(pos-1+idxs.length)%idxs.length; renderCard(); }
+function shuffleDeck(){
+  for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
+  pos=0; goodCount=0; badCount=0; seenRated={}; renderCard();
+}
+
+document.getElementById('flashcard').addEventListener('click', function(){
+  flipped=!flipped;
+  this.classList.toggle('flipped', flipped);
+  document.getElementById('rateRow').style.visibility = flipped ? 'visible' : 'hidden';
+});
+document.getElementById('btnNext').addEventListener('click', function(e){ e.stopPropagation(); nextCard(); });
+document.getElementById('btnPrev').addEventListener('click', function(e){ e.stopPropagation(); prevCard(); });
+document.getElementById('btnShuffle').addEventListener('click', function(e){ e.stopPropagation(); shuffleDeck(); });
+document.getElementById('btnGood').addEventListener('click', function(e){
+  e.stopPropagation();
+  var idxs=currentIndices(); var key=idxs[pos];
+  if(seenRated[key]==='bad') badCount--; if(seenRated[key]!=='good'){ goodCount++; seenRated[key]='good'; }
+  updateTally(); nextCard();
+});
+document.getElementById('btnBad').addEventListener('click', function(e){
+  e.stopPropagation();
+  var idxs=currentIndices(); var key=idxs[pos];
+  if(seenRated[key]==='good') goodCount--; if(seenRated[key]!=='bad'){ badCount++; seenRated[key]='bad'; }
+  updateTally(); nextCard();
+});
+
+buildTabs();
+renderCard();
+</script>
+</body>
+</html>

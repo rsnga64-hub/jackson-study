@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5 Quiz: Gene Expression</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF7;
+    --grid-line: rgba(28,43,74,0.055);
+    --ink: #1C2B4A;
+    --text: #2B3648;
+    --text-soft: #64707F;
+    --blue: #2E86AB;
+    --blue-soft: #E9F3F8;
+    --amber: #D98A2B;
+    --amber-soft: #FCF1DE;
+    --coral: #D65A5A;
+    --coral-soft: #FBEBEB;
+    --teal: #2C9C82;
+    --teal-soft: #E6F5F0;
+    --violet: #7C5CBF;
+    --violet-soft: #EFE9F8;
+    --card-bg: #FFFFFF;
+    --border: #E4E0D4;
+    --gray: #94A0AD;
+    --gray-line: #CBD3DC;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; color: var(--ink); }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 80px; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; }
+  .back-link:hover { color: var(--blue); }
+
+  .hero { background: var(--ink); border-radius: 18px; padding: 26px 28px; color: #fff; margin-bottom: 22px; }
+  .hero h1 { color: #fff; font-size: 1.7rem; margin: 0 0 6px; }
+  .hero p { margin: 0; color: #C8D3E0; font-size: 0.96rem; max-width: 52ch; }
+
+  .statline { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-soft); margin-bottom: 8px; }
+  .statline b { color: var(--ink); }
+  .progress-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+  .progress-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.25s ease; }
+
+  .qcard {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px;
+    padding: 26px 28px; box-shadow: 0 4px 18px rgba(28,43,74,0.06);
+  }
+  .qkicker { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--blue); margin: 0 0 8px; }
+  .qtext { font-size: 1.1rem; font-weight: 700; color: var(--ink); line-height: 1.35; margin: 0 0 16px; }
+  .diagram-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 6px; margin-bottom: 18px; }
+  .diagram-wrap svg { display: block; width: 100%; height: auto; max-height: 270px; }
+
+  .opt {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; text-align: left; font-family: 'Inter', sans-serif; font-size: 0.96rem; font-weight: 600;
+    color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 10px; cursor: pointer; transition: all 0.15s ease;
+  }
+  .opt:hover:not(.locked) { border-color: var(--blue); background: var(--blue-soft); }
+  .opt .letter {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px; border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; color: var(--text-soft);
+  }
+  .opt.correct { border-color: var(--teal); background: var(--teal-soft); }
+  .opt.correct .letter { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .opt.incorrect { border-color: var(--coral); background: var(--coral-soft); }
+  .opt.incorrect .letter { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .opt.locked { cursor: default; }
+  .opt.dim { opacity: 0.55; }
+
+  .explain {
+    display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+    background: var(--blue-soft); color: var(--ink); font-size: 0.9rem; line-height: 1.45;
+  }
+  .explain.show { display: block; }
+  .explain b { color: var(--blue); }
+
+  .qcontrols { display: flex; justify-content: flex-end; margin-top: 18px; }
+  .btn {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.92rem;
+    border: 1px solid var(--ink); background: var(--ink); color: #fff;
+    border-radius: 10px; padding: 11px 20px; cursor: pointer; transition: opacity 0.15s ease;
+  }
+  .btn:hover { opacity: 0.88; }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+  .btn.ghost { background: var(--card-bg); color: var(--ink); }
+
+  /* results screen */
+  .results { text-align: center; }
+  .score-big { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 3rem; color: var(--ink); margin: 6px 0; }
+  .score-msg { font-size: 1rem; color: var(--text-soft); margin-bottom: 22px; }
+  .missed-list { text-align: left; margin: 20px 0; padding: 0; list-style: none; }
+  .missed-list li { padding: 10px 0; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--text-soft); }
+  .missed-list li b { color: var(--ink); display: block; margin-bottom: 2px; }
+
+  @media (max-width: 480px) {
+    .qtext { font-size: 1.02rem; }
+  }
+  .sec-picker{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+  .sec-picker button{font:600 0.8rem Inter,sans-serif;border:1.5px solid var(--border);background:var(--card-bg);color:var(--text-soft);padding:7px 11px;border-radius:999px;cursor:pointer}
+  .sec-picker button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="biology.html">&larr; Back to Biology</a>
+  <div class="hero">
+    <h1>Unit 5 Quiz</h1>
+    <p id="heroSub"></p>
+  </div>
+  <div class="sec-picker" id="secPicker"></div>
+  <div id="quizArea">
+    <div class="statline">
+      <span>Question <b id="qNum">1</b> of <b id="qTotal">1</b></span>
+      <span id="scoreLive">Score: 0</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="qcard">
+      <p class="qkicker" id="qKicker"></p>
+      <p class="qtext" id="qText"></p>
+      <div class="diagram-wrap" id="diagramWrap" style="display:none;"></div>
+      <div id="optsWrap"></div>
+      <div class="explain" id="explain"></div>
+      <div class="qcontrols"><button class="btn" id="btnNext" disabled>Next Question &rarr;</button></div>
+    </div>
+  </div>
+  <div id="resultsArea" style="display:none;">
+    <div class="qcard results">
+      <p class="qkicker">Quiz complete</p>
+      <div class="score-big" id="finalScore">0 / 0</div>
+      <p class="score-msg" id="finalMsg"></p>
+      <ul class="missed-list" id="missedList"></ul>
+      <button class="btn" id="btnRetake">Retake Quiz</button>
+    </div>
+  </div>
+</div>
+<script>
+function svg(inner, vb, h) { return '<svg viewBox="'+vb+'" width="100%" height="'+(h||180)+'" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>'; }
+function lineEl(x1,y1,x2,y2,color,w,dash){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="5 4"':'')+'/>'; }
+function dot(x,y,color,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'" fill="'+(color||'var(--ink)')+'"/>'; }
+function txt(x,y,s,color,size,weight,anchor){ return '<text x="'+x+'" y="'+y+'" fill="'+(color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="'+(size||13)+'" font-weight="'+(weight||700)+'" text-anchor="'+(anchor||'middle')+'">'+s+'</text>'; }
+function poly(pts,color,w,fill){ return '<polygon points="'+pts+'" fill="'+(fill||'none')+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linejoin="round"/>'; }
+function ellipseEl(cx,cy,rx,ry,fill,stroke,w){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function circleEl(cx,cy,r,fill,stroke,w){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function rectEl(x,y,w,h,rx,fill,stroke,sw){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(sw||2.5)+'"/>'; }
+function pathEl(d,stroke,w,fill,dash){ return '<path d="'+d+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="4 3"':'')+'/>'; }
+function wavy(x1,y1,x2,y2,amp,cycles,color,w){
+  var n=28, pts=[];
+  var dx=x2-x1, dy=y2-y1, len=Math.sqrt(dx*dx+dy*dy)||1;
+  var ux=dx/len, uy=dy/len, px=-uy, py=ux;
+  for(var i=0;i<=n;i++){
+    var t=i/n;
+    var bx=x1+dx*t, by=y1+dy*t;
+    var off=Math.sin(t*Math.PI*2*cycles)*amp;
+    pts.push((bx+px*off).toFixed(1)+','+(by+py*off).toFixed(1));
+  }
+  return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round"/>';
+}
+/* ---- Coordinate grid with several figures (original helper for Unit 4) ----
+   opts: {min,max,h, shapes:[{pts,labels,color,dash}], lines:[{a:[x,y],b:[x,y],color,label}], points:[{p,label,color}]} */
+function gridPlot(opts){
+  var min=(opts.min!==undefined)?opts.min:-7, max=(opts.max!==undefined)?opts.max:7;
+  var u=16, pad=16, n=max-min, size=n*u+pad*2;
+  function X(x){ return pad+(x-min)*u; } function Y(y){ return pad+(max-y)*u; }
+  var s='';
+  for(var i=min;i<=max;i++){
+    s+='<line x1="'+X(i)+'" y1="'+Y(min)+'" x2="'+X(i)+'" y2="'+Y(max)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(i)+'" x2="'+X(max)+'" y2="'+Y(i)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+  }
+  if(min<0&&max>0){
+    s+='<line x1="'+X(0)+'" y1="'+Y(min)+'" x2="'+X(0)+'" y2="'+Y(max)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(0)+'" x2="'+X(max)+'" y2="'+Y(0)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+  }
+  (opts.lines||[]).forEach(function(L){
+    s+='<line x1="'+X(L.a[0])+'" y1="'+Y(L.a[1])+'" x2="'+X(L.b[0])+'" y2="'+Y(L.b[1])+'" stroke="'+(L.color||'var(--violet)')+'" stroke-width="2" stroke-dasharray="6 4"/>';
+    if(L.label) s+='<text x="'+(X(L.b[0])+(L.dx||-4))+'" y="'+(Y(L.b[1])+(L.dy||12))+'" fill="'+(L.color||'var(--violet)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" text-anchor="end">'+L.label+'</text>';
+  });
+  (opts.shapes||[]).forEach(function(sh){
+    var col=sh.color||'var(--blue)';
+    var ptsStr=sh.pts.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ');
+    s+=(sh.pts.length>2?'<polygon points="'+ptsStr+'" fill="'+(sh.fill||'none')+'" fill-opacity="0.18"':'<polyline points="'+ptsStr+'" fill="none"')+' stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"'+(sh.dash?' stroke-dasharray="6 4"':'')+'/>';
+    var cx=0,cy=0; sh.pts.forEach(function(p){cx+=p[0];cy+=p[1];}); cx/=sh.pts.length; cy/=sh.pts.length;
+    sh.pts.forEach(function(p,i){
+      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3.4" fill="'+col+'"/>';
+      if(sh.labels&&sh.labels[i]){
+        var dx=p[0]-cx, dy=p[1]-cy, L=Math.sqrt(dx*dx+dy*dy)||1;
+        s+='<text x="'+(X(p[0])+dx/L*13)+'" y="'+(Y(p[1])-dy/L*13+5)+'" fill="'+col+'" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">'+sh.labels[i]+'</text>';
+      }
+    });
+  });
+  (opts.points||[]).forEach(function(P){
+    s+='<circle cx="'+X(P.p[0])+'" cy="'+Y(P.p[1])+'" r="4" fill="'+(P.color||'var(--ink)')+'"/>';
+    if(P.label) s+='<text x="'+(X(P.p[0])+8)+'" y="'+(Y(P.p[1])-7)+'" fill="'+(P.color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">'+P.label+'</text>';
+  });
+  return '<svg viewBox="0 0 '+size+' '+size+'" width="100%" height="'+(opts.h||230)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+}
+
+function arrowTo(x1,y1,x2,y2,color,w){
+  var dx=x2-x1, dy=y2-y1, L=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/L, uy=dy/L, px=-uy, py=ux, h=9;
+  var bx=x2-ux*h, by=y2-uy*h;
+  return lineEl(x1,y1,bx,by,color,w||2.5) + poly(x2+','+y2+' '+(bx+px*5)+','+(by+py*5)+' '+(bx-px*5)+','+(by-py*5),color,1.5,color);
+}
+function hexagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<6;i++){ var a=Math.PI/3*i+Math.PI/6; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function pentagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<5;i++){ var a=-Math.PI/2+2*Math.PI/5*i; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function phos(x,y){ return circleEl(x,y,13,'var(--amber-soft)','var(--amber)',2.2) + txt(x,y+4,'P','var(--amber)',11,700); }
+function carbons(x,y,n,color){ var s=''; for(var i=0;i<n;i++) s+=circleEl(x+i*13,y,5.5,'var(--card-bg)',color||'var(--ink)',1.6); return s; }
+
+
+function xmark(x,y,c,s){ s=s||6; return lineEl(x-s,y-s*1.1,x+s,y+s*1.1,c||'var(--blue)',3)+lineEl(x+s,y-s*1.1,x-s,y+s*1.1,c||'var(--blue)',3); }
+function sect(cx,cy,r,a1,a2,fill,stroke){
+  function p(a){ var t=a*Math.PI/180; return (cx+r*Math.sin(t)).toFixed(1)+','+(cy-r*Math.cos(t)).toFixed(1); }
+  var large=(a2-a1)>180?1:0;
+  return '<path d="M'+cx+','+cy+' L'+p(a1)+' A'+r+','+r+' 0 '+large+' 1 '+p(a2)+' Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2" stroke-linejoin="round"/>';
+}
+function polar(cx,cy,r,a){ var t=a*Math.PI/180; return [cx+r*Math.sin(t), cy-r*Math.cos(t)]; }
+
+/* binary fission */
+
+function diagDogma(){
+  var i = rectEl(14,40,92,44,10,'var(--blue-soft)','var(--blue)',2.2) + txt(60,67,'DNA','var(--blue)',15,700)
+    + rectEl(164,40,92,44,10,'var(--amber-soft)','var(--amber)',2.2) + txt(210,67,'mRNA','var(--amber)',15,700)
+    + rectEl(314,40,92,44,10,'var(--teal-soft)','var(--teal)',2.2) + txt(360,67,'protein','var(--teal)',15,700)
+    + arrowTo(108,62,162,62,'var(--ink)',2.5) + arrowTo(258,62,312,62,'var(--ink)',2.5)
+    + txt(135,50,'transcription','var(--ink)',9.5,700) + txt(285,50,'translation','var(--ink)',9.5,700)
+    + txt(135,100,'nucleus','var(--text-soft)',9.5,600) + txt(285,100,'ribosome (cytoplasm)','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 120',140);
+}
+function diagTx(){
+  var t='TACGCT', m='AUGCGA', i='', x0=70, dx=34;
+  i += txt(30,36,'DNA','var(--blue)',10,700) + txt(30,48,'template','var(--blue)',8.5,600);
+  i += txt(30,106,'mRNA','var(--amber)',10,700);
+  for(var k=0;k<6;k++){
+    var x=x0+k*dx;
+    i += rectEl(x-13,26,26,26,5,'var(--blue-soft)','var(--blue)',1.8) + txt(x,44,t[k],'var(--blue)',14,700);
+    i += lineEl(x,53,x,78,'var(--gray-line)',1.6,true);
+    i += rectEl(x-13,80,26,26,5,'var(--amber-soft)','var(--amber)',1.8) + txt(x,98,m[k],'var(--amber)',14,700);
+  }
+  i += ellipseEl(x0+5*dx+46,66,34,30,'none','var(--coral)',2) + txt(x0+5*dx+46,63,'RNA','var(--coral)',9,700) + txt(x0+5*dx+46,74,'polymerase','var(--coral)',9,700);
+  i += txt(180,128,'A pairs with U, T with A, C with G, G with C','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 136',150);
+}
+function diagFrame(){
+  var a=['THE','RED','FOX','SAW'], b=['THE','EDF','OXS','AWT'], i='';
+  i += txt(20,30,'original','var(--text-soft)',9.5,700,'start') + txt(20,86,'delete the R','var(--coral)',9.5,700,'start');
+  for(var k=0;k<4;k++){
+    var x=118+k*70;
+    i += rectEl(x-30,14,60,26,6,'var(--teal-soft)','var(--teal)',1.8) + txt(x,32,a[k],'var(--ink)',14,700);
+    i += rectEl(x-30,70,60,26,6,(k===0?'var(--teal-soft)':'var(--coral-soft)'),(k===0?'var(--teal)':'var(--coral)'),1.8) + txt(x,88,b[k],'var(--ink)',14,700);
+  }
+  i += txt(210,124,'every group of 3 after the change is different','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 134',148);
+}
+
+var DIAGQ = {dogma:diagDogma, tx:diagTx, frame:diagFrame};
+
+var ALLQ = [
+  {sec:"ov", kicker:"5.1 Protein Synthesis", text:"What is protein synthesis?", opts:["Using the genetic information in DNA to make proteins", "Copying DNA before a cell divides", "Breaking proteins down into amino acids", "Making DNA from RNA"], explain:"Protein synthesis uses the instructions in DNA to assemble amino acids into proteins."},
+  {sec:"ov", kicker:"5.1 Protein Synthesis", text:"Which lists the two steps of protein synthesis in the correct order?", opts:["Transcription, then translation", "Translation, then transcription", "Replication, then transcription", "Translation, then replication"], explain:"DNA is transcribed into mRNA first, and then the mRNA is translated into a protein."},
+  {sec:"ov", kicker:"5.1 Protein Synthesis", text:"Which shows the flow of information in a cell?", opts:["DNA → mRNA → protein", "Protein → mRNA → DNA", "mRNA → DNA → protein", "DNA → protein → mRNA"], explain:"DNA → (transcription) → mRNA → (translation) → protein.", diagram:"dogma"},
+  {sec:"ov", kicker:"5.1 Protein Synthesis", text:"Why does the cell need a message (RNA) to carry the instructions to the ribosome?", opts:["The DNA stays safe in the nucleus while the RNA goes out to the cytoplasm", "The DNA is too small to read", "Ribosomes can only read proteins", "The nucleus does not contain DNA"], explain:"The DNA stays in the nucleus. A copy of the message (RNA) is sent out to the cytoplasm to direct protein synthesis."},
+  {sec:"ov", kicker:"5.1 DNA vs. RNA", text:"What does RNA stand for?", opts:["Ribonucleic acid", "Ribosomal nucleic acid", "Reverse nucleic acid", "Replicating nucleic acid"], explain:"RNA = ribonucleic acid."},
+  {sec:"ov", kicker:"5.1 DNA vs. RNA", text:"Which sugar is found in RNA?", opts:["Ribose", "Deoxyribose", "Glucose", "Fructose"], explain:"RNA has ribose. DNA has deoxyribose."},
+  {sec:"ov", kicker:"5.1 DNA vs. RNA", text:"Which nitrogen base is in RNA but NOT in DNA?", opts:["Uracil (U)", "Thymine (T)", "Cytosine (C)", "Guanine (G)"], explain:"RNA uses A, U, C, G. Uracil takes the place of thymine."},
+  {sec:"ov", kicker:"5.1 DNA vs. RNA", text:"Which is true of RNA?", opts:["It is usually a single strand", "It is always a double helix", "It contains thymine", "It contains deoxyribose"], explain:"RNA is normally a single strand. DNA is a double helix."},
+  {sec:"ov", kicker:"5.1 DNA vs. RNA", text:"An RNA nucleotide is made of:", opts:["A phosphate, a ribose sugar, and a nitrogen base", "A phosphate, a deoxyribose sugar, and a nitrogen base", "An amino acid and a sugar", "Two nitrogen bases and a phosphate"], explain:"Phosphate + ribose + a base (A, U, C, or G)."},
+  {sec:"ov", kicker:"5.1 Types of RNA", text:"Which type of RNA carries information from DNA to the ribosome?", opts:["mRNA", "tRNA", "rRNA", "DNA"], explain:"mRNA (messenger RNA) carries the instructions for assembling a protein."},
+  {sec:"ov", kicker:"5.1 Types of RNA", text:"Which type of RNA brings amino acids to the ribosome?", opts:["tRNA", "mRNA", "rRNA", "DNA polymerase"], explain:"tRNA (transfer RNA) transfers amino acids to the ribosome, following the mRNA instructions."},
+  {sec:"ov", kicker:"5.1 Types of RNA", text:"Which type of RNA makes up the ribosomes?", opts:["rRNA", "mRNA", "tRNA", "pre-mRNA"], explain:"rRNA (ribosomal RNA) is what ribosomes are made of."},
+  {sec:"ov", kicker:"5.1 DNA vs. RNA", text:"A scientist finds a nucleic acid with uracil and ribose. What is it?", opts:["RNA", "DNA", "A protein", "A fat"], explain:"Uracil and ribose both point to RNA."},
+  {sec:"tx", kicker:"5.1 Transcription", text:"Where does transcription take place in a eukaryotic cell?", opts:["In the nucleus", "At the ribosome", "In the cell membrane", "In the cytoplasm"], explain:"Transcription happens where the DNA is kept: the nucleus."},
+  {sec:"tx", kicker:"5.1 Transcription", text:"What does transcription make?", opts:["mRNA, using DNA as a template", "A protein, using mRNA", "A new DNA molecule", "tRNA from amino acids"], explain:"Transcription uses DNA as a template to make mRNA."},
+  {sec:"tx", kicker:"5.1 Transcription", text:"Which enzyme builds the mRNA during transcription?", opts:["RNA polymerase", "DNA polymerase", "Helicase", "Ligase"], explain:"RNA polymerase adds complementary RNA nucleotides along the template strand."},
+  {sec:"tx", kicker:"5.1 Transcription", text:"Where does RNA polymerase bind to begin transcription?", opts:["The promoter region", "The ribosome", "The poly-A tail", "The 5' cap"], explain:"RNA polymerase binds the promoter, and the DNA unzips to make the transcription bubble."},
+  {sec:"tx", kicker:"5.1 Transcription", text:"Which strand of DNA is copied into mRNA?", opts:["The template strand", "The ribosome strand", "Both strands at once", "The mRNA strand"], explain:"RNA polymerase moves along one strand, the template strand."},
+  {sec:"tx", kicker:"5.1 Transcription", text:"What happens when RNA polymerase reaches the end of the gene?", opts:["It detaches and the DNA strands rejoin", "It joins the ribosome", "It copies the other strand", "The DNA is broken down"], explain:"At termination, RNA polymerase detaches, the DNA rejoins, and the new mRNA is released."},
+  {sec:"tx", kicker:"5.1 pre-mRNA Editing", text:"Which parts of the pre-mRNA are cut out?", opts:["Introns", "Exons", "Codons", "The poly-A tail"], explain:"Introns are removed; exons are spliced together. (Introns stay \"in\" the nucleus; exons \"exit.\")"},
+  {sec:"tx", kicker:"5.1 pre-mRNA Editing", text:"Which parts of the pre-mRNA are kept and exit the nucleus?", opts:["Exons", "Introns", "Promoters", "Mutagens"], explain:"Exons are spliced together and leave the nucleus."},
+  {sec:"tx", kicker:"5.1 pre-mRNA Editing", text:"Which are the \"bumpers\" added to protect the mRNA from enzymes in the cytoplasm?", opts:["A 5' cap and a poly-A tail", "Introns and exons", "A promoter and a terminator", "Two ribosomes"], explain:"A cap (G) goes on the 5' end and a poly-A tail (AAAAA) on the 3' end."},
+  {sec:"tx", kicker:"5.1 pre-mRNA Editing", text:"Why do cells edit the pre-mRNA?", opts:["Different cells can make different proteins from the same gene", "To make the DNA double stranded", "To change the DNA sequence", "To turn mRNA into tRNA"], explain:"Cutting and joining different pieces lets different cells make different proteins from one gene."},
+  {sec:"tx", kicker:"5.1 Transcription", text:"A template strand of DNA reads <b>TAC GCT AAG CTT ACT</b>. What mRNA is made from it?", opts:["AUG CGA UUC GAA UGA", "UAC GCU AAG CUU ACU", "ATG CGA TTC GAA TGA", "AGU AAG CUU AGC GUA"], explain:"Pair each DNA base with its RNA partner: A→U, T→A, C→G, G→C. TAC GCT AAG CTT ACT → AUG CGA UUC GAA UGA."},
+  {sec:"tx", kicker:"5.1 Transcription", text:"A template strand of DNA reads <b>TAC TTG GGC CAT ATC</b>. What mRNA is made from it?", opts:["AUG AAC CCG GUA UAG", "UAC UUG GGC CAU AUC", "ATG AAC CCG GTA TAG", "GAU AUG GCC CAA GUA"], explain:"Pair each DNA base with its RNA partner: A→U, T→A, C→G, G→C. TAC TTG GGC CAT ATC → AUG AAC CCG GUA UAG."},
+  {sec:"tx", kicker:"5.1 Transcription", text:"A template strand of DNA reads <b>TAC AAA CCG TGG ATT</b>. What mRNA is made from it?", opts:["AUG UUU GGC ACC UAA", "UAC AAA CCG UGG AUU", "ATG TTT GGC ACC TAA", "AAU CCA CGG UUU GUA"], explain:"Pair each DNA base with its RNA partner: A→U, T→A, C→G, G→C. TAC AAA CCG TGG ATT → AUG UUU GGC ACC UAA."},
+  {sec:"tx", kicker:"5.1 Transcription", text:"In transcription, a template base T is paired with which mRNA base?", opts:["A", "U", "T", "G"], explain:"T pairs with A. (A on the template pairs with U in RNA.)"},
+  {sec:"tx", kicker:"5.1 Transcription", text:"In transcription, a template base A is paired with which mRNA base?", opts:["U", "T", "A", "C"], explain:"A on the template pairs with U, because RNA has no thymine."},
+  {sec:"tx", kicker:"5.1 Transcription", text:"A template strand has 15 bases. How many nucleotides are in the mRNA made from the whole strand?", opts:["15", "7", "30", "5"], explain:"One RNA nucleotide is added for each template base, so the mRNA is the same length: 15."},
+  {sec:"tl", kicker:"5.2 Translation", text:"What is the goal of translation?", opts:["To use the mRNA message to link amino acids into a protein", "To copy DNA", "To make mRNA from DNA", "To remove introns"], explain:"Translation uses mRNA to link amino acids together and build a protein."},
+  {sec:"tl", kicker:"5.2 Translation", text:"Where does translation happen?", opts:["At a ribosome in the cytoplasm", "In the nucleus", "In the nucleolus only", "In the cell wall"], explain:"The mRNA leaves the nucleus and is read by a ribosome in the cytoplasm."},
+  {sec:"tl", kicker:"5.2 Codons", text:"What is a codon?", opts:["A group of 3 mRNA bases that codes for one amino acid", "A group of 3 amino acids", "One DNA base", "A piece of tRNA"], explain:"Each codon is a triplet of mRNA bases."},
+  {sec:"tl", kicker:"5.2 Codons", text:"Which codon is the start codon and codes for methionine?", opts:["AUG", "UAA", "GCU", "UGA"], explain:"AUG codes for methionine and signals the start. (On the DNA template it is TAC.)"},
+  {sec:"tl", kicker:"5.2 Codons", text:"Which of these is a stop codon?", opts:["UAG", "AUG", "GGC", "CAU"], explain:"The stop codons are UAA, UAG and UGA. They do not code for an amino acid."},
+  {sec:"tl", kicker:"5.2 Codons", text:"A DNA template starts with TAC. What start codon does it give in the mRNA?", opts:["AUG", "UAC", "ATG", "CAU"], explain:"TAC pairs to AUG, the start codon."},
+  {sec:"tl", kicker:"5.2 Codon Wheel", text:"Using the codon wheel, which amino acid does the mRNA codon <b>GCU</b> code for?", opts:["Alanine", "Glycine", "Serine", "Lysine"], explain:"GCU codes for Alanine."},
+  {sec:"tl", kicker:"5.2 Codon Wheel", text:"Using the codon wheel, which amino acid does the mRNA codon <b>CAU</b> code for?", opts:["Histidine", "Glycine", "Serine", "Lysine"], explain:"CAU codes for Histidine."},
+  {sec:"tl", kicker:"5.2 Codon Wheel", text:"Using the codon wheel, which amino acid does the mRNA codon <b>AAA</b> code for?", opts:["Lysine", "Glycine", "Serine", "Histidine"], explain:"AAA codes for Lysine."},
+  {sec:"tl", kicker:"5.2 Translation", text:"Using the codon wheel, translate the mRNA <b>AUG GCU AAG UGA</b>. (Dashes show peptide bonds.)", opts:["Methionine-Alanine-Lysine-stop", "Methionine-Alanine-Lysine-Glycine", "Alanine-Lysine-stop", "stop-Lysine-Alanine-Methionine"], explain:"Read codon by codon: AUG = Methionine; GCU = Alanine; AAG = Lysine; UGA = Stop."},
+  {sec:"tl", kicker:"5.2 Translation", text:"Using the codon wheel, translate the mRNA <b>AUG UUC CAU GGG UAG</b>. (Dashes show peptide bonds.)", opts:["Methionine-Phenylalanine-Histidine-Glycine-stop", "Methionine-Phenylalanine-Histidine-Glycine-Glycine", "Phenylalanine-Histidine-Glycine-stop", "stop-Glycine-Histidine-Phenylalanine-Methionine"], explain:"Read codon by codon: AUG = Methionine; UUC = Phenylalanine; CAU = Histidine; GGG = Glycine; UAG = Stop."},
+  {sec:"tl", kicker:"5.2 Translation", text:"Using the codon wheel, translate the mRNA <b>AUG AAA CCC GUU UAA</b>. (Dashes show peptide bonds.)", opts:["Methionine-Lysine-Proline-Valine-stop", "Methionine-Lysine-Proline-Valine-Glycine", "Lysine-Proline-Valine-stop", "stop-Valine-Proline-Lysine-Methionine"], explain:"Read codon by codon: AUG = Methionine; AAA = Lysine; CCC = Proline; GUU = Valine; UAA = Stop."},
+  {sec:"tl", kicker:"5.1–5.2 DNA to Protein", text:"A template strand of DNA reads <b>TAC CGA GTT TGC ACT</b>. Transcribe it, then translate the mRNA. What polypeptide results?", opts:["Methionine-Alanine-Glutamine-Threonine-stop", "Tyrosine-Arginine-Valine-Cysteine-Threonine", "Alanine-Glutamine-Threonine-stop", "stop-Threonine-Glutamine-Alanine-Methionine"], explain:"Transcribe: AUG GCU CAA ACG UGA. Translate: Methionine-Alanine-Glutamine-Threonine-stop."},
+  {sec:"tl", kicker:"5.1–5.2 DNA to Protein", text:"A template strand of DNA reads <b>TAC ATG CTA GGA ATC</b>. Transcribe it, then translate the mRNA. What polypeptide results?", opts:["Methionine-Tyrosine-Aspartic acid-Proline-stop", "Tyrosine-Methionine-Leucine-Glycine-Isoleucine", "Tyrosine-Aspartic acid-Proline-stop", "stop-Proline-Aspartic acid-Tyrosine-Methionine"], explain:"Transcribe: AUG UAC GAU CCU UAG. Translate: Methionine-Tyrosine-Aspartic acid-Proline-stop."},
+  {sec:"tl", kicker:"5.1–5.2 DNA to Protein", text:"A template strand of DNA reads <b>TAC GGA TTC AAA ATT</b>. Transcribe it, then translate the mRNA. What polypeptide results?", opts:["Methionine-Proline-Lysine-Phenylalanine-stop", "Tyrosine-Glycine-Phenylalanine-Lysine-Isoleucine", "Proline-Lysine-Phenylalanine-stop", "stop-Phenylalanine-Lysine-Proline-Methionine"], explain:"Transcribe: AUG CCU AAG UUU UAA. Translate: Methionine-Proline-Lysine-Phenylalanine-stop."},
+  {sec:"tl", kicker:"5.2 Codons", text:"An mRNA has 18 nucleotides, including the stop codon. How many amino acids does it code for?", opts:["5", "6", "18", "3"], explain:"18 ÷ 3 = 6 codons. One is the stop codon, which has no amino acid, so 5 amino acids."},
+  {sec:"tl", kicker:"5.2 Codons", text:"A polypeptide has 7 amino acids. What is the minimum number of mRNA nucleotides that code for it (not counting the stop codon)?", opts:["21", "7", "14", "10"], explain:"Each amino acid needs one codon of 3 nucleotides: 7 × 3 = 21."},
+  {sec:"mut", kicker:"5.3 Mutations", text:"What is a mutation?", opts:["A permanent change in the DNA sequence", "A change in the number of ribosomes", "A temporary change in a protein", "Any change in cell size"], explain:"A mutation is a permanent change in the DNA sequence."},
+  {sec:"mut", kicker:"5.3 Mutations", text:"What is a mutagen?", opts:["An agent that causes a mutation", "A type of enzyme that fixes DNA", "A kind of tRNA", "A protein made from a mutation"], explain:"Radiation, chemicals and infections are examples of mutagens."},
+  {sec:"mut", kicker:"5.3 Mutations", text:"Many mutations are caused by:", opts:["Errors in DNA replication", "Normal transcription", "Cell growth in G1", "Making mRNA caps"], explain:"Errors made while DNA is copied can become mutations."},
+  {sec:"mut", kicker:"5.3 Types of Mutations", text:"A mutation changes one base into a different base. What type is it?", opts:["A point mutation (substitution)", "A frameshift insertion", "A frameshift deletion", "A chromosomal mutation"], explain:"Point mutations (substitutions) swap one base for another."},
+  {sec:"mut", kicker:"5.3 Types of Mutations", text:"Which two mutations are frameshift mutations?", opts:["Insertion and deletion", "Substitution and insertion", "Substitution and deletion", "Point and chromosomal"], explain:"Adding or removing a base shifts the reading frame."},
+  {sec:"mut", kicker:"5.3 Types of Mutations", text:"Which type of mutation affects a larger region of a chromosome and can change where genes are located?", opts:["Chromosomal mutation", "Point mutation", "Substitution", "Transcription error"], explain:"Chromosomal mutations change the structure of chromosomes."},
+  {sec:"mut", kicker:"5.3 Frameshift", text:"Why is a frameshift usually more harmful than a point mutation?", opts:["It changes every amino acid after the mutation", "It only changes the first amino acid", "It always creates a stop codon at the start", "It changes the DNA in every cell"], explain:"The reading frame shifts, so every codon after the change is read differently."},
+  {sec:"mut", kicker:"5.3 Point Mutations", text:"A point mutation usually affects:", opts:["Only one amino acid", "Every amino acid after it", "Every chromosome", "The ribosome"], explain:"Usually just one amino acid is changed, and sometimes none at all."},
+  {sec:"mut", kicker:"5.3 Point Mutations", text:"Which statement about point mutations is correct?", opts:["Sometimes the amino acid sequence does not change at all", "They always destroy the protein", "They always shift the reading frame", "They only happen in gametes"], explain:"Several codons can code for the same amino acid, so some substitutions change nothing."},
+  {sec:"mut", kicker:"5.3 Heredity", text:"Which mutations can be passed on to offspring?", opts:["Those in the sex cells (gametes)", "Those in any body (somatic) cell", "Those in skin cells only", "None of them"], explain:"To be inherited, a mutation must occur in the sex cells (gametes)."},
+  {sec:"mut", kicker:"5.3 Heredity", text:"A mutation happens in a skin cell during a person's lifetime. Will it be passed to their children?", opts:["No, it is a somatic mutation", "Yes, all mutations are inherited", "Yes, if it is a point mutation", "Only if it is a frameshift"], explain:"Somatic mutations happen during a lifetime and are not passed to offspring."},
+  {sec:"mut", kicker:"5.3 Point Mutations", text:"The template strand <b>TAC GCT AAG CTT ACT</b> codes for Met-Arg-Phe-Glu-stop. A point mutation changes it to <b>TAC GAT AAG CTT ACT</b>. How many amino acids in the protein change?", opts:["One (Arg becomes Leu)", "None", "Every amino acid after the first", "Three"], explain:"Only codon 2 changed (CGA to CUA), so only one amino acid changes: Arg becomes Leu. The rest of the protein is the same."},
+  {sec:"mut", kicker:"5.3 Point Mutations", text:"The template strand <b>TAC GCT AAG CTT ACT</b> is changed to <b>TAC GCC AAG CTT ACT</b>. What happens to the protein?", opts:["Nothing changes: CGA and CGG both code for arginine", "One amino acid changes", "The protein is cut short", "Every amino acid after the first changes"], explain:"The mRNA codon changes from CGA to CGG, and both code for arginine, so the amino acid sequence does not change at all."},
+  {sec:"mut", kicker:"5.3 Point Mutations", text:"A point mutation changes the template strand <b>TAC GCT AAG CTT ACT</b> to <b>TAC ACT AAG CTT ACT</b>. What is the effect on the protein?", opts:["It stops after the first amino acid (Met-stop)", "One amino acid is swapped", "No change", "It becomes longer"], explain:"The second mRNA codon becomes UGA, a stop codon, so the protein ends after methionine."},
+  {sec:"mut", kicker:"5.3 Frameshift", text:"A G is inserted into the template strand <b>TAC GCT AAG CTT ACT</b> right after the first triplet, giving <b>TAC GGC TAA GCT TAC T</b>. Which describes the result?", opts:["A frameshift: every amino acid after the first changes (Met-Pro-Ile-Arg-Met)", "A point mutation: one amino acid changes", "No change in the protein", "Only the stop codon is lost"], explain:"Inserting a base shifts the reading frame, so every codon after the insertion is read differently: Met-Pro-Ile-Arg-Met."},
+  {sec:"mut", kicker:"5.3 Frameshift", text:"The first base after the first triplet is deleted from the template strand <b>TAC GCT AAG CTT ACT</b>, giving <b>TAC CTA AGC TTA CT</b>. What results?", opts:["A frameshift: the protein becomes Met-Asp-Ser-Asn", "A point mutation: only one amino acid changes", "The same protein, Met-Arg-Phe-Glu", "A protein with extra amino acids and a stop"], explain:"Deleting a base shifts the reading frame, so every codon after it changes: Met-Asp-Ser-Asn."},
+  {sec:"mut", kicker:"5.3 Frameshift", text:"Which sentence shows what a frameshift does? (Original: THE RED FOX SAW THE HEN)", opts:["THE EDF OXS AWT HEH EN", "THE RAD FOX SAW THE HEN", "THE RED FOX SAW THE HEN", "THE RED FOX SAW THE HAT"], explain:"Removing one letter shifts every 3-letter group after it: THE EDF OXS AWT HEH EN. The others change only one word, which is like a point mutation."}
+];
+var SECS=[["all", "All of Unit 5"], ["ov", "5.1 Overview, DNA vs. RNA"], ["tx", "5.1 Transcription"], ["tl", "5.2 Translation & Codons"], ["mut", "5.3 Mutations"]];
+
+
+/* ---- quiz engine: per-lesson picker + answer order shuffled on every render ---- */
+var Q = ALLQ.slice(), idx = 0, score = 0, answered = false, missed = [], shown = [];
+
+function render(){
+  var q = Q[idx];
+  document.getElementById('qNum').textContent = idx+1;
+  document.getElementById('qTotal').textContent = Q.length;
+  document.getElementById('scoreLive').textContent = 'Score: '+score;
+  document.getElementById('progressFill').style.width = Math.round((idx/Q.length)*100)+'%';
+  document.getElementById('qKicker').textContent = q.kicker;
+  document.getElementById('qText').innerHTML = q.text;
+  var dWrap = document.getElementById('diagramWrap');
+  if(q.plot){ dWrap.style.display='block'; dWrap.innerHTML = gridPlot(q.plot); }
+  else if(q.diagram && DIAGQ[q.diagram]){ dWrap.style.display='block'; dWrap.innerHTML = DIAGQ[q.diagram](); }
+  else { dWrap.style.display='none'; dWrap.innerHTML=''; }
+  var optsWrap = document.getElementById('optsWrap');
+  optsWrap.innerHTML='';
+  var letters=['A','B','C','D'];
+  shown = q.opts.map(function(_,k){return k;});
+  for(var k=shown.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=shown[k]; shown[k]=shown[j]; shown[j]=t; }
+  shown.forEach(function(orig, i){
+    var b = document.createElement('button');
+    b.className='opt';
+    b.innerHTML = '<span class="letter">'+letters[i]+'</span><span>'+q.opts[orig]+'</span>';
+    b.addEventListener('click', function(){ selectAnswer(orig); });
+    optsWrap.appendChild(b);
+  });
+  document.getElementById('explain').classList.remove('show');
+  document.getElementById('explain').textContent='';
+  document.getElementById('btnNext').disabled = true;
+  answered = false;
+}
+
+function selectAnswer(i){
+  if(answered) return;
+  answered = true;
+  var q = Q[idx];
+  document.querySelectorAll('.opt').forEach(function(el,pos){
+    var i2 = shown[pos];
+    el.classList.add('locked');
+    if(i2===0) el.classList.add('correct');
+    else if(i2===i) el.classList.add('incorrect');
+    else el.classList.add('dim');
+  });
+  if(i===0) score++; else missed.push(q);
+  document.getElementById('scoreLive').textContent = 'Score: '+score;
+  var ex = document.getElementById('explain');
+  ex.innerHTML = '<b>'+(i===0?'Correct. ':'Not quite. ')+'</b>'+q.explain;
+  ex.classList.add('show');
+  document.getElementById('btnNext').disabled = false;
+}
+
+function nextQuestion(){ if(idx < Q.length-1){ idx++; render(); } else { showResults(); } }
+
+function showResults(){
+  document.getElementById('quizArea').style.display='none';
+  document.getElementById('resultsArea').style.display='block';
+  document.getElementById('finalScore').textContent = score+' / '+Q.length;
+  var pct = Math.round((score/Q.length)*100), msg;
+  if(pct===100) msg = 'Perfect score — locked in.';
+  else if(pct>=80) msg = 'Strong work. Review the missed ones below and you\'ve got it.';
+  else if(pct>=60) msg = 'Good start — a few gaps to close. Check the missed questions below.';
+  else msg = 'Worth another pass through the flashcards before the next round.';
+  document.getElementById('finalMsg').textContent = msg+' ('+pct+'%)';
+  var list = document.getElementById('missedList'); list.innerHTML='';
+  if(missed.length===0){ var li=document.createElement('li'); li.textContent='No missed questions — nice.'; list.appendChild(li); }
+  else missed.forEach(function(q){ var li=document.createElement('li'); li.innerHTML='<b>'+q.text+'</b>Correct answer: '+q.opts[0]; list.appendChild(li); });
+}
+
+var currentSec = 'all';
+function startSec(k){
+  currentSec = k;
+  Q = k==='all' ? ALLQ.slice() : ALLQ.filter(function(x){return x.sec===k;});
+  idx=0; score=0; missed=[]; answered=false;
+  document.getElementById('resultsArea').style.display='none';
+  document.getElementById('quizArea').style.display='block';
+  var label=SECS.filter(function(s){return s[0]===k;})[0][1];
+  document.getElementById('heroSub').textContent = Q.length+' questions · '+label+'. Pick a lesson below or take the whole unit. Answer order shuffles every time.';
+  Array.prototype.forEach.call(document.getElementById('secPicker').children,function(b){b.classList.toggle('active',b.dataset.k===k);});
+  render();
+}
+document.getElementById('btnNext').addEventListener('click', nextQuestion);
+document.getElementById('btnRetake').addEventListener('click', function(){ startSec(currentSec); });
+(function(){ var p=document.getElementById('secPicker');
+  SECS.forEach(function(s){ var b=document.createElement('button'); b.textContent=s[1]; b.dataset.k=s[0]; b.onclick=function(){startSec(s[0]);}; p.appendChild(b); });
+})();
+startSec('all');
+</script>
+</body>
+</html>

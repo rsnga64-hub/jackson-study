@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5: Gene Expression</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF7;
+    --grid-line: rgba(28,43,74,0.055);
+    --ink: #1C2B4A;
+    --text: #2B3648;
+    --text-soft: #64707F;
+    --blue: #2E86AB;
+    --blue-soft: #E9F3F8;
+    --amber: #D98A2B;
+    --amber-soft: #FCF1DE;
+    --coral: #D65A5A;
+    --coral-soft: #FBEBEB;
+    --teal: #2C9C82;
+    --teal-soft: #E6F5F0;
+    --violet: #7C5CBF;
+    --violet-soft: #EFE9F8;
+    --card-bg: #FFFFFF;
+    --border: #E4E0D4;
+      --gray: #94A0AD;
+    --gray-line: #CBD3DC;
+}
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--ink);
+  }
+
+  a { color: inherit; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; }
+  .back-link:hover { color: var(--blue); }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: var(--ink);
+    border-radius: 18px;
+    padding: 28px 30px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-text h1 {
+    color: #fff;
+    font-size: 1.9rem;
+    margin: 0 0 6px;
+    line-height: 1.15;
+  }
+  .hero-text p {
+    margin: 0;
+    color: #C8D3E0;
+    font-size: 0.98rem;
+    max-width: 48ch;
+  }
+  .hero svg { flex-shrink: 0; }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 26px 0 20px;
+  }
+  .tab-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.86rem;
+    border: 1.5px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-soft);
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: transform 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .tab-btn:hover { transform: translateY(-1px); }
+  .tab-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .tab-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* ---------- Panels ---------- */
+  .panel { display: none; animation: fade .18s ease; }
+  .panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .section-title {
+    font-size: 1.3rem;
+    margin: 0 0 4px;
+  }
+  .section-sub {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    margin: 0 0 18px;
+  }
+
+  /* ---------- Callout boxes ---------- */
+  .box {
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 14px 0;
+    border-left: 4px solid transparent;
+  }
+  .box h4 {
+    margin: 0 0 6px;
+    font-size: 0.98rem;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .box p, .box ul { margin: 0; font-size: 0.93rem; line-height: 1.55; }
+  .box ul { padding-left: 20px; }
+  .box ul li { margin: 4px 0; }
+
+  .box.theorem { background: var(--blue-soft); border-color: var(--blue); }
+  .box.theorem h4 { color: var(--blue); }
+  .box.postulate { background: var(--teal-soft); border-color: var(--teal); }
+  .box.postulate h4 { color: var(--teal); }
+  .box.watch { background: var(--coral-soft); border-color: var(--coral); }
+  .box.watch h4 { color: var(--coral); }
+  .box.tip { background: var(--amber-soft); border-color: var(--amber); }
+  .box.tip h4 { color: var(--amber); }
+
+  /* ---------- Definition grid ---------- */
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .def-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .def-card .term {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .def-card .desc { font-size: 0.85rem; color: var(--text-soft); }
+
+  .proof-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink);
+    margin: 18px 0 8px;
+  }
+
+  /* ---------- Numeric example (reused here for worked facts) ---------- */
+  .numex {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    font-size: 0.9rem;
+  }
+  .numex .setup { color: var(--text-soft); margin-bottom: 6px; }
+  .numex .steps { font-family: 'Space Grotesk', sans-serif; color: var(--ink); line-height: 1.7; }
+
+  /* ---------- Diagram wrapper ---------- */
+  .diagram-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 14px auto 4px;
+    max-width: 440px;
+  }
+  .diagram-wrap svg { display: block; width: 100%; height: auto; }
+  .diagram-caption {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin: 0 0 16px;
+  }
+
+  /* ---------- Footer: reasons bank + checklist ---------- */
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 16px;
+    margin-top: 34px;
+  }
+  @media (max-width: 700px) { .foot-grid { grid-template-columns: 1fr; } }
+
+  .foot-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .foot-card h3 { font-size: 1rem; margin: 0 0 10px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 0.78rem;
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-weight: 600;
+  }
+  .checklist { list-style: none; margin: 0; padding: 0; font-size: 0.87rem; }
+  .checklist li {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checkmark {
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    margin-top: 1px;
+  }
+
+  .codons { width: 100%; border-collapse: collapse; font-size: 0.74rem; margin: 10px 0 14px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .codons th, .codons td { border: 1px solid var(--border); padding: 4px 5px; text-align: center; }
+  .codons thead th { background: var(--ink); color: #fff; font-family: 'Space Grotesk', sans-serif; }
+  .codons td b { font-family: 'Space Grotesk', sans-serif; color: var(--ink); margin-right: 2px; }
+  .codons td.stop { background: var(--coral-soft); }
+  .codons td.start { background: var(--teal-soft); }
+  .codons tbody th { background: var(--blue-soft); color: var(--ink); }
+  .codons.cmp { font-size: 0.86rem; }
+  .codons.cmp td, .codons.cmp th { text-align: left; padding: 7px 9px; }
+  @media (max-width: 560px) { .codons { font-size: 0.62rem; } .codons th, .codons td { padding: 3px 2px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="biology.html">&larr; Back to Biology</a>
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Unit 5 &mdash; Gene Expression</h1>
+      <p>Lessons 5.1&ndash;5.3: DNA vs. RNA, transcription, translation and the codon table, and mutations.</p>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="panels"></div>
+  <div class="foot-grid">
+    <div class="foot-card">
+      <h3>Term bank</h3>
+      <div class="chip-row"><span class="chip">Protein synthesis</span><span class="chip">Transcription</span><span class="chip">Translation</span><span class="chip">RNA</span><span class="chip">Ribose</span><span class="chip">Uracil</span><span class="chip">mRNA</span><span class="chip">tRNA</span><span class="chip">rRNA</span><span class="chip">RNA polymerase</span><span class="chip">Promoter</span><span class="chip">Template strand</span><span class="chip">Introns</span><span class="chip">Exons</span><span class="chip">5' cap</span><span class="chip">Poly-A tail</span><span class="chip">Codon</span><span class="chip">Start codon (AUG)</span><span class="chip">Stop codons</span><span class="chip">Polypeptide</span><span class="chip">Mutation</span><span class="chip">Mutagen</span><span class="chip">Point mutation</span><span class="chip">Frameshift</span><span class="chip">Insertion</span><span class="chip">Deletion</span><span class="chip">Chromosomal mutation</span><span class="chip">Somatic</span><span class="chip">Gametic</span></div>
+    </div>
+    <div class="foot-card">
+      <h3>Before you answer</h3>
+      <ul class="checklist"><li><span class="checkmark">✓</span><span><b>Transcription</b> happens in the nucleus and makes mRNA. <b>Translation</b> happens at the ribosome and makes protein.</span></li><li><span class="checkmark">✓</span><span><b>Pairing:</b> A &rarr; U, T &rarr; A, C &rarr; G, G &rarr; C. RNA has no thymine.</span></li><li><span class="checkmark">✓</span><span><b>Codons are triplets.</b> Start with AUG (TAC on the DNA template) and stop at UAA, UAG or UGA.</span></li><li><span class="checkmark">✓</span><span><b>Frameshift</b> (insertion or deletion) changes everything after it; a <b>point mutation</b> usually changes one amino acid, or none.</span></li><li><span class="checkmark">✓</span><span><b>Only gametic mutations</b> can be inherited.</span></li></ul>
+    </div>
+  </div>
+</div>
+<script>
+function svg(inner, vb, h) { return '<svg viewBox="'+vb+'" width="100%" height="'+(h||180)+'" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>'; }
+function lineEl(x1,y1,x2,y2,color,w,dash){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="5 4"':'')+'/>'; }
+function dot(x,y,color,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'" fill="'+(color||'var(--ink)')+'"/>'; }
+function txt(x,y,s,color,size,weight,anchor){ return '<text x="'+x+'" y="'+y+'" fill="'+(color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="'+(size||13)+'" font-weight="'+(weight||700)+'" text-anchor="'+(anchor||'middle')+'">'+s+'</text>'; }
+function poly(pts,color,w,fill){ return '<polygon points="'+pts+'" fill="'+(fill||'none')+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linejoin="round"/>'; }
+function ellipseEl(cx,cy,rx,ry,fill,stroke,w){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function circleEl(cx,cy,r,fill,stroke,w){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function rectEl(x,y,w,h,rx,fill,stroke,sw){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(sw||2.5)+'"/>'; }
+function pathEl(d,stroke,w,fill,dash){ return '<path d="'+d+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="4 3"':'')+'/>'; }
+function wavy(x1,y1,x2,y2,amp,cycles,color,w){
+  var n=28, pts=[];
+  var dx=x2-x1, dy=y2-y1, len=Math.sqrt(dx*dx+dy*dy)||1;
+  var ux=dx/len, uy=dy/len, px=-uy, py=ux;
+  for(var i=0;i<=n;i++){
+    var t=i/n;
+    var bx=x1+dx*t, by=y1+dy*t;
+    var off=Math.sin(t*Math.PI*2*cycles)*amp;
+    pts.push((bx+px*off).toFixed(1)+','+(by+py*off).toFixed(1));
+  }
+  return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round"/>';
+}
+/* ---- Coordinate grid with several figures (original helper for Unit 4) ----
+   opts: {min,max,h, shapes:[{pts,labels,color,dash}], lines:[{a:[x,y],b:[x,y],color,label}], points:[{p,label,color}]} */
+function gridPlot(opts){
+  var min=(opts.min!==undefined)?opts.min:-7, max=(opts.max!==undefined)?opts.max:7;
+  var u=16, pad=16, n=max-min, size=n*u+pad*2;
+  function X(x){ return pad+(x-min)*u; } function Y(y){ return pad+(max-y)*u; }
+  var s='';
+  for(var i=min;i<=max;i++){
+    s+='<line x1="'+X(i)+'" y1="'+Y(min)+'" x2="'+X(i)+'" y2="'+Y(max)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(i)+'" x2="'+X(max)+'" y2="'+Y(i)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+  }
+  if(min<0&&max>0){
+    s+='<line x1="'+X(0)+'" y1="'+Y(min)+'" x2="'+X(0)+'" y2="'+Y(max)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(0)+'" x2="'+X(max)+'" y2="'+Y(0)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+  }
+  (opts.lines||[]).forEach(function(L){
+    s+='<line x1="'+X(L.a[0])+'" y1="'+Y(L.a[1])+'" x2="'+X(L.b[0])+'" y2="'+Y(L.b[1])+'" stroke="'+(L.color||'var(--violet)')+'" stroke-width="2" stroke-dasharray="6 4"/>';
+    if(L.label) s+='<text x="'+(X(L.b[0])+(L.dx||-4))+'" y="'+(Y(L.b[1])+(L.dy||12))+'" fill="'+(L.color||'var(--violet)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" text-anchor="end">'+L.label+'</text>';
+  });
+  (opts.shapes||[]).forEach(function(sh){
+    var col=sh.color||'var(--blue)';
+    var ptsStr=sh.pts.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ');
+    s+=(sh.pts.length>2?'<polygon points="'+ptsStr+'" fill="'+(sh.fill||'none')+'" fill-opacity="0.18"':'<polyline points="'+ptsStr+'" fill="none"')+' stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"'+(sh.dash?' stroke-dasharray="6 4"':'')+'/>';
+    var cx=0,cy=0; sh.pts.forEach(function(p){cx+=p[0];cy+=p[1];}); cx/=sh.pts.length; cy/=sh.pts.length;
+    sh.pts.forEach(function(p,i){
+      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3.4" fill="'+col+'"/>';
+      if(sh.labels&&sh.labels[i]){
+        var dx=p[0]-cx, dy=p[1]-cy, L=Math.sqrt(dx*dx+dy*dy)||1;
+        s+='<text x="'+(X(p[0])+dx/L*13)+'" y="'+(Y(p[1])-dy/L*13+5)+'" fill="'+col+'" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">'+sh.labels[i]+'</text>';
+      }
+    });
+  });
+  (opts.points||[]).forEach(function(P){
+    s+='<circle cx="'+X(P.p[0])+'" cy="'+Y(P.p[1])+'" r="4" fill="'+(P.color||'var(--ink)')+'"/>';
+    if(P.label) s+='<text x="'+(X(P.p[0])+8)+'" y="'+(Y(P.p[1])-7)+'" fill="'+(P.color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">'+P.label+'</text>';
+  });
+  return '<svg viewBox="0 0 '+size+' '+size+'" width="100%" height="'+(opts.h||230)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+}
+
+function arrowTo(x1,y1,x2,y2,color,w){
+  var dx=x2-x1, dy=y2-y1, L=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/L, uy=dy/L, px=-uy, py=ux, h=9;
+  var bx=x2-ux*h, by=y2-uy*h;
+  return lineEl(x1,y1,bx,by,color,w||2.5) + poly(x2+','+y2+' '+(bx+px*5)+','+(by+py*5)+' '+(bx-px*5)+','+(by-py*5),color,1.5,color);
+}
+function hexagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<6;i++){ var a=Math.PI/3*i+Math.PI/6; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function pentagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<5;i++){ var a=-Math.PI/2+2*Math.PI/5*i; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function phos(x,y){ return circleEl(x,y,13,'var(--amber-soft)','var(--amber)',2.2) + txt(x,y+4,'P','var(--amber)',11,700); }
+function carbons(x,y,n,color){ var s=''; for(var i=0;i<n;i++) s+=circleEl(x+i*13,y,5.5,'var(--card-bg)',color||'var(--ink)',1.6); return s; }
+
+
+function xmark(x,y,c,s){ s=s||6; return lineEl(x-s,y-s*1.1,x+s,y+s*1.1,c||'var(--blue)',3)+lineEl(x+s,y-s*1.1,x-s,y+s*1.1,c||'var(--blue)',3); }
+function sect(cx,cy,r,a1,a2,fill,stroke){
+  function p(a){ var t=a*Math.PI/180; return (cx+r*Math.sin(t)).toFixed(1)+','+(cy-r*Math.cos(t)).toFixed(1); }
+  var large=(a2-a1)>180?1:0;
+  return '<path d="M'+cx+','+cy+' L'+p(a1)+' A'+r+','+r+' 0 '+large+' 1 '+p(a2)+' Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2" stroke-linejoin="round"/>';
+}
+function polar(cx,cy,r,a){ var t=a*Math.PI/180; return [cx+r*Math.sin(t), cy-r*Math.cos(t)]; }
+
+/* binary fission */
+
+function diagDogma(){
+  var i = rectEl(14,40,92,44,10,'var(--blue-soft)','var(--blue)',2.2) + txt(60,67,'DNA','var(--blue)',15,700)
+    + rectEl(164,40,92,44,10,'var(--amber-soft)','var(--amber)',2.2) + txt(210,67,'mRNA','var(--amber)',15,700)
+    + rectEl(314,40,92,44,10,'var(--teal-soft)','var(--teal)',2.2) + txt(360,67,'protein','var(--teal)',15,700)
+    + arrowTo(108,62,162,62,'var(--ink)',2.5) + arrowTo(258,62,312,62,'var(--ink)',2.5)
+    + txt(135,50,'transcription','var(--ink)',9.5,700) + txt(285,50,'translation','var(--ink)',9.5,700)
+    + txt(135,100,'nucleus','var(--text-soft)',9.5,600) + txt(285,100,'ribosome (cytoplasm)','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 120',140);
+}
+function diagTx(){
+  var t='TACGCT', m='AUGCGA', i='', x0=70, dx=34;
+  i += txt(30,36,'DNA','var(--blue)',10,700) + txt(30,48,'template','var(--blue)',8.5,600);
+  i += txt(30,106,'mRNA','var(--amber)',10,700);
+  for(var k=0;k<6;k++){
+    var x=x0+k*dx;
+    i += rectEl(x-13,26,26,26,5,'var(--blue-soft)','var(--blue)',1.8) + txt(x,44,t[k],'var(--blue)',14,700);
+    i += lineEl(x,53,x,78,'var(--gray-line)',1.6,true);
+    i += rectEl(x-13,80,26,26,5,'var(--amber-soft)','var(--amber)',1.8) + txt(x,98,m[k],'var(--amber)',14,700);
+  }
+  i += ellipseEl(x0+5*dx+46,66,34,30,'none','var(--coral)',2) + txt(x0+5*dx+46,63,'RNA','var(--coral)',9,700) + txt(x0+5*dx+46,74,'polymerase','var(--coral)',9,700);
+  i += txt(180,128,'A pairs with U, T with A, C with G, G with C','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 136',150);
+}
+function diagFrame(){
+  var a=['THE','RED','FOX','SAW'], b=['THE','EDF','OXS','AWT'], i='';
+  i += txt(20,30,'original','var(--text-soft)',9.5,700,'start') + txt(20,86,'delete the R','var(--coral)',9.5,700,'start');
+  for(var k=0;k<4;k++){
+    var x=118+k*70;
+    i += rectEl(x-30,14,60,26,6,'var(--teal-soft)','var(--teal)',1.8) + txt(x,32,a[k],'var(--ink)',14,700);
+    i += rectEl(x-30,70,60,26,6,(k===0?'var(--teal-soft)':'var(--coral-soft)'),(k===0?'var(--teal)':'var(--coral)'),1.8) + txt(x,88,b[k],'var(--ink)',14,700);
+  }
+  i += txt(210,124,'every group of 3 after the change is different','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 134',148);
+}
+
+var DIAGRAMS = {dogma:diagDogma, tx:diagTx, frame:diagFrame};
+
+const sections = [
+  {
+    "id": "c1",
+    "label": "5.1 Big Picture",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 12h6M14 12h6M10 8l4 4-4 4\"/></svg>",
+    "title": "Protein synthesis: the big picture",
+    "sub": "Lesson 5.1: how the instructions in DNA become proteins.",
+    "body": "<div class=\"box postulate\"><h4>What protein synthesis is</h4><p>Using the <b>genetic information in DNA to make proteins</b>. DNA has the instructions for the order of amino acids, and the proteins made decide the traits of an organism.</p></div><div class=\"proof-label\">The two steps</div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Transcription</span><span class=\"desc\">DNA is used as a <b>template</b> to make <b>mRNA</b>. Happens in the nucleus.</span></div><div class=\"def-card\"><span class=\"term\">Translation</span><span class=\"desc\">The mRNA is used to <b>link amino acids</b> into a protein. Happens at a ribosome.</span></div></div><div class=\"diagram-wrap\" data-diagram=\"dogma\"></div><p class=\"diagram-caption\">DNA &rarr; mRNA &rarr; protein</p><div class=\"box tip\"><h4>Why RNA?</h4><p>The DNA is kept safe in the <b>nucleus</b>. A message (RNA) is sent out to the <b>cytoplasm</b> to direct the building of the protein.</p></div>"
+  },
+  {
+    "id": "c2",
+    "label": "5.1 DNA vs. RNA",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 3c0 6 10 6 10 12M17 3c0 6-10 6-10 12M9 8h6\"/></svg>",
+    "title": "DNA vs. RNA",
+    "sub": "Lesson 5.1: how RNA differs from DNA, and the three types of RNA.",
+    "body": "<div class=\"box postulate\"><h4>RNA at a glance</h4><ul><li><b>R</b>ibo<b>n</b>ucleic <b>a</b>cid.</li><li>An RNA nucleotide is <b>phosphate + ribose sugar + nitrogen base</b>.</li><li>The bases are <b>A, U, C, G</b>: uracil replaces thymine.</li></ul></div><div class=\"proof-label\">Comparing DNA and RNA</div><table class=\"codons cmp\"><thead><tr><th></th><th>DNA</th><th>RNA</th></tr></thead><tbody><tr><th>Strands</th><td>Double strand (double helix)</td><td>Single strand</td></tr><tr><th>Sugar</th><td>Deoxyribose</td><td>Ribose</td></tr><tr><th>Bases</th><td>A, T, C, G</td><td>A, U, C, G</td></tr><tr><th>Where</th><td>Stays in the nucleus</td><td>Can leave the nucleus to the cytoplasm</td></tr></tbody></table><div class=\"proof-label\">Three types of RNA</div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">mRNA</span><span class=\"desc\"><b>Messenger.</b> Carries information from DNA to the ribosome: the instructions for assembling amino acids.</span></div><div class=\"def-card\"><span class=\"term\">tRNA</span><span class=\"desc\"><b>Transfer.</b> Transfers amino acids to the ribosome, following the instructions from the mRNA.</span></div><div class=\"def-card\"><span class=\"term\">rRNA</span><span class=\"desc\"><b>Ribosomal.</b> Makes up the ribosomes.</span></div></div><div class=\"box tip\"><h4>Where the table comes from</h4><p>The slides give the RNA nucleotide, the bases and the three types. The strand count and the location are standard facts that match the note guide's \"Comparing DNA and RNA\" table; the note guide was blank when posted.</p></div>"
+  },
+  {
+    "id": "c3",
+    "label": "5.1 Transcription",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 8h16M4 16h16M8 4v4M16 16v4\"/></svg>",
+    "title": "Transcription: DNA to RNA",
+    "sub": "Lesson 5.1: how the cell makes mRNA in the nucleus.",
+    "body": "<div class=\"box postulate\"><h4>Steps of transcription</h4><ol><li><b>RNA polymerase</b> binds the <b>promoter</b>. The DNA unzips, making a transcription bubble.</li><li>RNA polymerase moves along the <b>template strand</b> and adds complementary RNA nucleotides, forming mRNA.</li><li>RNA polymerase detaches and the DNA strands rejoin.</li><li>A single strand of <b>mRNA</b> has been made.</li><li><b>Introns</b> are removed and <b>exons</b> are put together.</li><li>The mRNA leaves the nucleus for the cytoplasm, and translation begins.</li></ol></div><div class=\"proof-label\">Base pairing in transcription</div><div class=\"diagram-wrap\" data-diagram=\"tx\"></div><p class=\"diagram-caption\">Template TAC GCT gives mRNA AUG CGA.</p><div class=\"box theorem\"><h4>The pairing rule</h4><p>DNA template base &rarr; RNA base: <b>A &rarr; U</b>, <b>T &rarr; A</b>, <b>C &rarr; G</b>, <b>G &rarr; C</b>. There is no T in RNA.</p></div><div class=\"numex\"><div class=\"setup\">Worked example (original numbers): the template strand reads <b>TAC GCT AAG CTT ACT</b>.</div><div class=\"steps\">TAC &rarr; AUG<br>GCT &rarr; CGA<br>AAG &rarr; UUC<br>CTT &rarr; GAA<br>ACT &rarr; UGA<br>mRNA: <b>AUG CGA UUC GAA UGA</b></div></div><div class=\"proof-label\">pre-mRNA editing</div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Introns</span><span class=\"desc\">Cut out of the pre-mRNA. They stay <b>in</b> the nucleus.</span></div><div class=\"def-card\"><span class=\"term\">Exons</span><span class=\"desc\">Spliced together. They <b>exit</b> the nucleus.</span></div><div class=\"def-card\"><span class=\"term\">5' cap</span><span class=\"desc\">A G added to the 5' end to protect the mRNA.</span></div><div class=\"def-card\"><span class=\"term\">Poly-A tail</span><span class=\"desc\">AAAAA added to the 3' end to protect the mRNA.</span></div></div><div class=\"box tip\"><h4>Why edit?</h4><p>Different cells can make <b>different proteins from the same gene</b> by cutting and joining different pieces.</p></div>"
+  },
+  {
+    "id": "c4",
+    "label": "5.2 Translation & Codons",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3v18M3 12h18\"/></svg>",
+    "title": "Translation and the codon wheel",
+    "sub": "Lesson 5.2 (from the note guide and the Breaking the Code practice): reading mRNA codons to build a protein.",
+    "body": "<div class=\"box postulate\"><h4>Translation</h4><p>The goal of translation is to use the mRNA message to <b>link amino acids</b> together and build a <b>protein</b> at the ribosome. tRNA brings the amino acids; rRNA makes up the ribosome.</p></div><div class=\"proof-label\">Codons</div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Codon</span><span class=\"desc\">A group of <b>3 mRNA bases</b> that codes for <b>one amino acid</b>.</span></div><div class=\"def-card\"><span class=\"term\">Start codon</span><span class=\"desc\"><b>AUG</b> = methionine. On the DNA template it shows up as <b>TAC</b>.</span></div><div class=\"def-card\"><span class=\"term\">Stop codons</span><span class=\"desc\"><b>UAA, UAG, UGA</b>. They end the protein and code for no amino acid.</span></div><div class=\"def-card\"><span class=\"term\">Polypeptide</span><span class=\"desc\">A chain of amino acids. Write it with <b>dashes</b> for the peptide bonds.</span></div></div><div class=\"proof-label\">The codon table (same information as the class codon wheel)</div><table class=\"codons\"><thead><tr><th>1st</th><th>2nd: U</th><th>2nd: C</th><th>2nd: A</th><th>2nd: G</th><th>3rd</th></tr></thead><tbody><tr><th rowspan=\"4\">U</th><td><b>UUU</b> Phenylalanine</td><td><b>UCU</b> Serine</td><td><b>UAU</b> Tyrosine</td><td><b>UGU</b> Cysteine</td><th>U</th></tr><tr><td><b>UUC</b> Phenylalanine</td><td><b>UCC</b> Serine</td><td><b>UAC</b> Tyrosine</td><td><b>UGC</b> Cysteine</td><th>C</th></tr><tr><td><b>UUA</b> Leucine</td><td><b>UCA</b> Serine</td><td class=\"stop\"><b>UAA</b> Stop</td><td class=\"stop\"><b>UGA</b> Stop</td><th>A</th></tr><tr><td><b>UUG</b> Leucine</td><td><b>UCG</b> Serine</td><td class=\"stop\"><b>UAG</b> Stop</td><td><b>UGG</b> Tryptophan</td><th>G</th></tr><tr><th rowspan=\"4\">C</th><td><b>CUU</b> Leucine</td><td><b>CCU</b> Proline</td><td><b>CAU</b> Histidine</td><td><b>CGU</b> Arginine</td><th>U</th></tr><tr><td><b>CUC</b> Leucine</td><td><b>CCC</b> Proline</td><td><b>CAC</b> Histidine</td><td><b>CGC</b> Arginine</td><th>C</th></tr><tr><td><b>CUA</b> Leucine</td><td><b>CCA</b> Proline</td><td><b>CAA</b> Glutamine</td><td><b>CGA</b> Arginine</td><th>A</th></tr><tr><td><b>CUG</b> Leucine</td><td><b>CCG</b> Proline</td><td><b>CAG</b> Glutamine</td><td><b>CGG</b> Arginine</td><th>G</th></tr><tr><th rowspan=\"4\">A</th><td><b>AUU</b> Isoleucine</td><td><b>ACU</b> Threonine</td><td><b>AAU</b> Asparagine</td><td><b>AGU</b> Serine</td><th>U</th></tr><tr><td><b>AUC</b> Isoleucine</td><td><b>ACC</b> Threonine</td><td><b>AAC</b> Asparagine</td><td><b>AGC</b> Serine</td><th>C</th></tr><tr><td><b>AUA</b> Isoleucine</td><td><b>ACA</b> Threonine</td><td><b>AAA</b> Lysine</td><td><b>AGA</b> Arginine</td><th>A</th></tr><tr><td class=\"start\"><b>AUG</b> Methionine</td><td><b>ACG</b> Threonine</td><td><b>AAG</b> Lysine</td><td><b>AGG</b> Arginine</td><th>G</th></tr><tr><th rowspan=\"4\">G</th><td><b>GUU</b> Valine</td><td><b>GCU</b> Alanine</td><td><b>GAU</b> Aspartic acid</td><td><b>GGU</b> Glycine</td><th>U</th></tr><tr><td><b>GUC</b> Valine</td><td><b>GCC</b> Alanine</td><td><b>GAC</b> Aspartic acid</td><td><b>GGC</b> Glycine</td><th>C</th></tr><tr><td><b>GUA</b> Valine</td><td><b>GCA</b> Alanine</td><td><b>GAA</b> Glutamic acid</td><td><b>GGA</b> Glycine</td><th>A</th></tr><tr><td><b>GUG</b> Valine</td><td><b>GCG</b> Alanine</td><td><b>GAG</b> Glutamic acid</td><td><b>GGG</b> Glycine</td><th>G</th></tr></tbody></table><div class=\"numex\"><div class=\"setup\">Worked example (original numbers): translate the mRNA <b>AUG CGA UUC GAA UGA</b>.</div><div class=\"steps\">AUG &rarr; Methionine<br>CGA &rarr; Arginine<br>UUC &rarr; Phenylalanine<br>GAA &rarr; Glutamic acid<br>UGA &rarr; stop<br>Polypeptide: <b>Methionine-Arginine-Phenylalanine-Glutamic acid-stop</b></div></div><div class=\"numex\"><div class=\"setup\">From DNA to protein (original numbers): the template strand reads <b>TAC CGA GTT TGC ACT</b>.</div><div class=\"steps\">mRNA: AUG GCU CAA ACG UGA<br>Protein: <b>Methionine-Alanine-Glutamine-Threonine-stop</b></div></div><div class=\"box watch\"><h4>Not covered yet</h4><p>The detailed steps of translation (tRNA anticodons, the ribosome sites) have no notes posted yet, so they are not on this page. This tab will be reworked when the 5.2 notes arrive.</p></div>"
+  },
+  {
+    "id": "c5",
+    "label": "5.3 Mutations",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18v.5\"/></svg>",
+    "title": "Mutations",
+    "sub": "Lesson 5.3: permanent changes in the DNA sequence.",
+    "body": "<div class=\"box postulate\"><h4>What a mutation is</h4><p>A <b>permanent change in the DNA sequence</b>. Many are caused by <b>errors in DNA replication</b>. A <b>mutagen</b> is an agent that causes a mutation: radiation, chemicals, infections.</p></div><div class=\"proof-label\">Types of mutations</div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Point mutation (substitution)</span><span class=\"desc\">One base is changed to a different base. Usually affects <b>one</b> amino acid, and sometimes none.</span></div><div class=\"def-card\"><span class=\"term\">Insertion</span><span class=\"desc\">One base is <b>added</b>: a frameshift.</span></div><div class=\"def-card\"><span class=\"term\">Deletion</span><span class=\"desc\">One base is <b>removed</b>: a frameshift.</span></div><div class=\"def-card\"><span class=\"term\">Chromosomal mutation</span><span class=\"desc\">Changes the structure of chromosomes and can change the location of genes.</span></div></div><div class=\"proof-label\">Why frameshifts are so harmful</div><div class=\"diagram-wrap\" data-diagram=\"frame\"></div><p class=\"diagram-caption\">Read in groups of 3, one deleted letter changes every group after it.</p><div class=\"numex\"><div class=\"setup\">Original example. The template TAC GCT AAG CTT ACT gives Met-Arg-Phe-Glu-stop.</div><div class=\"steps\">Point mutation, TAC <b>GAT</b> AAG...: Arg is replaced, protein: Met-<b>Leu</b>-Phe-Glu-stop.<br>Deletion of one base after TAC: protein becomes <b>Met-Asp-Ser-Asn</b>.<br>Insertion of a G after TAC: protein becomes <b>Met-Pro-Ile-Arg-Met</b>.</div></div><div class=\"proof-label\">Mutations and heredity</div><div class=\"def-grid\"><div class=\"def-card\"><span class=\"term\">Somatic</span><span class=\"desc\">Happens in a body cell during a lifetime. <b>Not</b> passed to offspring.</span></div><div class=\"def-card\"><span class=\"term\">Gametic</span><span class=\"desc\">Happens in the sex cells (gametes). The <b>only</b> mutations that can be inherited.</span></div></div>"
+  }
+];
+
+const tabsEl = document.getElementById('tabs');
+const panelsEl = document.getElementById('panels');
+sections.forEach((s, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (i === 0 ? ' active' : '');
+  btn.innerHTML = s.icon + '<span>' + s.label + '</span>';
+  btn.onclick = () => selectTab(s.id);
+  btn.dataset.id = s.id;
+  tabsEl.appendChild(btn);
+  const panel = document.createElement('div');
+  panel.className = 'panel' + (i === 0 ? ' active' : '');
+  panel.id = s.id;
+  panel.innerHTML = '<h2 class="section-title">' + s.title + '</h2><p class="section-sub">' + s.sub + '</p>' + s.body;
+  panelsEl.appendChild(panel);
+});
+document.querySelectorAll('[data-diagram]').forEach(function(el){ var fn = DIAGRAMS[el.dataset.diagram]; if (fn) el.innerHTML = fn(); });
+function selectTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.id === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  window.scrollTo({top: document.getElementById('tabs').offsetTop - 10, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
