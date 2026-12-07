@@ -47,7 +47,7 @@ A static study site: study guide + flashcards + self-graded quiz per unit, organ
 - **Copyright:** use ORIGINAL numbers/coordinates in quizzes, worked examples, and practice problems that test the same skills — don't reproduce worksheet problems. Some handouts are third-party commercial material (check for a copyright line); never copy those onto this site.
 - Answer keys sometimes contain arithmetic slips. Verify every computed answer with a script; never copy key values blindly.
 - Printable practice tests and answer keys are kept private and are **never** committed to this repo.
-- Draft everything first, get the site owner's explicit approval, **then** push.
+- **Standing approval (Randy, Dec 7 2026):** Claude may push site updates to `main` without asking, once every page passes the headless-browser tests below (including the unattended Monday Canvas check). Still draft and test first; if tests fail or the push is denied, save a draft and report instead.
 
 Source materials are kept outside this repo and are never committed to it.
 
