@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midterm Gap Guide: Biology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF7;
+    --grid-line: rgba(28,43,74,0.055);
+    --ink: #1C2B4A;
+    --text: #2B3648;
+    --text-soft: #64707F;
+    --blue: #2E86AB;
+    --blue-soft: #E9F3F8;
+    --amber: #D98A2B;
+    --amber-soft: #FCF1DE;
+    --coral: #D65A5A;
+    --coral-soft: #FBEBEB;
+    --teal: #2C9C82;
+    --teal-soft: #E6F5F0;
+    --violet: #7C5CBF;
+    --violet-soft: #EFE9F8;
+    --card-bg: #FFFFFF;
+    --border: #E4E0D4;
+      --gray: #94A0AD;
+    --gray-line: #CBD3DC;
+}
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--ink);
+  }
+
+  a { color: inherit; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; }
+  .back-link:hover { color: var(--blue); }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: var(--ink);
+    border-radius: 18px;
+    padding: 28px 30px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-text h1 {
+    color: #fff;
+    font-size: 1.9rem;
+    margin: 0 0 6px;
+    line-height: 1.15;
+  }
+  .hero-text p {
+    margin: 0;
+    color: #C8D3E0;
+    font-size: 0.98rem;
+    max-width: 48ch;
+  }
+  .hero svg { flex-shrink: 0; }
+
+  /* ---------- Tabs ---------- */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 26px 0 20px;
+  }
+  .tab-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.86rem;
+    border: 1.5px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text-soft);
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: transform 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .tab-btn:hover { transform: translateY(-1px); }
+  .tab-btn.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .tab-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* ---------- Panels ---------- */
+  .panel { display: none; animation: fade .18s ease; }
+  .panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .section-title {
+    font-size: 1.3rem;
+    margin: 0 0 4px;
+  }
+  .section-sub {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    margin: 0 0 18px;
+  }
+
+  /* ---------- Callout boxes ---------- */
+  .box {
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 14px 0;
+    border-left: 4px solid transparent;
+  }
+  .box h4 {
+    margin: 0 0 6px;
+    font-size: 0.98rem;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .box p, .box ul { margin: 0; font-size: 0.93rem; line-height: 1.55; }
+  .box ul { padding-left: 20px; }
+  .box ul li { margin: 4px 0; }
+
+  .box.theorem { background: var(--blue-soft); border-color: var(--blue); }
+  .box.theorem h4 { color: var(--blue); }
+  .box.postulate { background: var(--teal-soft); border-color: var(--teal); }
+  .box.postulate h4 { color: var(--teal); }
+  .box.watch { background: var(--coral-soft); border-color: var(--coral); }
+  .box.watch h4 { color: var(--coral); }
+  .box.tip { background: var(--amber-soft); border-color: var(--amber); }
+  .box.tip h4 { color: var(--amber); }
+
+  /* ---------- Definition grid ---------- */
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .def-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .def-card .term {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .def-card .desc { font-size: 0.85rem; color: var(--text-soft); }
+
+  .proof-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink);
+    margin: 18px 0 8px;
+  }
+
+  /* ---------- Numeric example (reused here for worked facts) ---------- */
+  .numex {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    font-size: 0.9rem;
+  }
+  .numex .setup { color: var(--text-soft); margin-bottom: 6px; }
+  .numex .steps { font-family: 'Space Grotesk', sans-serif; color: var(--ink); line-height: 1.7; }
+
+  /* ---------- Diagram wrapper ---------- */
+  .diagram-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 14px auto 4px;
+    max-width: 440px;
+  }
+  .diagram-wrap svg { display: block; width: 100%; height: auto; }
+  .diagram-caption {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin: 0 0 16px;
+  }
+
+  /* ---------- Footer: reasons bank + checklist ---------- */
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 16px;
+    margin-top: 34px;
+  }
+  @media (max-width: 700px) { .foot-grid { grid-template-columns: 1fr; } }
+
+  .foot-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .foot-card h3 { font-size: 1rem; margin: 0 0 10px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 0.78rem;
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-weight: 600;
+  }
+  .checklist { list-style: none; margin: 0; padding: 0; font-size: 0.87rem; }
+  .checklist li {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checkmark {
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    margin-top: 1px;
+  }
+
+  .codons { width: 100%; border-collapse: collapse; font-size: 0.74rem; margin: 10px 0 14px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .codons th, .codons td { border: 1px solid var(--border); padding: 4px 5px; text-align: center; }
+  .codons thead th { background: var(--ink); color: #fff; font-family: 'Space Grotesk', sans-serif; }
+  .codons td b { font-family: 'Space Grotesk', sans-serif; color: var(--ink); margin-right: 2px; }
+  .codons td.stop { background: var(--coral-soft); }
+  .codons td.start { background: var(--teal-soft); }
+  .codons tbody th { background: var(--blue-soft); color: var(--ink); }
+  .codons.cmp { font-size: 0.86rem; }
+  .codons.cmp td, .codons.cmp th { text-align: left; padding: 7px 9px; }
+  @media (max-width: 560px) { .codons { font-size: 0.62rem; } .codons th, .codons td { padding: 3px 2px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="biology.html">&larr; Back to Biology</a>
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Midterm Gap Guide</h1>
+      <p>Units 1&ndash;5: the skills the teacher's midterm blueprint names that go beyond vocabulary. Use it with the unit guides.</p>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="panels"></div>
+  <div class="foot-grid"><div class="foot-card"><h3>Term bank</h3><div class="chip-row"><span class="chip">Competitive</span><span class="chip">Noncompetitive</span><span class="chip">Denature</span><span class="chip">Exergonic</span><span class="chip">Na+/K+ pump</span><span class="chip">Isotonic</span><span class="chip">S:V ratio</span><span class="chip">Carotenoid</span><span class="chip">Okazaki fragment</span><span class="chip">Chargaff</span><span class="chip">p53</span><span class="chip">Intron</span><span class="chip">Exon</span><span class="chip">Frameshift</span></div></div><div class="foot-card"><h3>Before you answer</h3><ul class="checklist"><li><span class="checkmark">✓</span><span>On <b>select TWO</b>, check every option. Exactly two are right.</span></li><li><span class="checkmark">✓</span><span>Read the table or graph first, and say what it shows.</span></li><li><span class="checkmark">✓</span><span>For &ldquo;what if&rdquo; questions, trace the process and find where it breaks.</span></li><li><span class="checkmark">✓</span><span>Keep numbers with units, and check that percentages add to 100.</span></li></ul></div></div>
+</div>
+<script>
+function svg(inner, vb, h) { return '<svg viewBox="'+vb+'" width="100%" height="'+(h||180)+'" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>'; }
+function lineEl(x1,y1,x2,y2,color,w,dash){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="5 4"':'')+'/>'; }
+function dot(x,y,color,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'" fill="'+(color||'var(--ink)')+'"/>'; }
+function txt(x,y,s,color,size,weight,anchor){ return '<text x="'+x+'" y="'+y+'" fill="'+(color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="'+(size||13)+'" font-weight="'+(weight||700)+'" text-anchor="'+(anchor||'middle')+'">'+s+'</text>'; }
+function poly(pts,color,w,fill){ return '<polygon points="'+pts+'" fill="'+(fill||'none')+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linejoin="round"/>'; }
+function ellipseEl(cx,cy,rx,ry,fill,stroke,w){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function circleEl(cx,cy,r,fill,stroke,w){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function rectEl(x,y,w,h,rx,fill,stroke,sw){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(sw||2.5)+'"/>'; }
+function pathEl(d,stroke,w,fill,dash){ return '<path d="'+d+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="4 3"':'')+'/>'; }
+function wavy(x1,y1,x2,y2,amp,cycles,color,w){
+  var n=28, pts=[];
+  var dx=x2-x1, dy=y2-y1, len=Math.sqrt(dx*dx+dy*dy)||1;
+  var ux=dx/len, uy=dy/len, px=-uy, py=ux;
+  for(var i=0;i<=n;i++){
+    var t=i/n;
+    var bx=x1+dx*t, by=y1+dy*t;
+    var off=Math.sin(t*Math.PI*2*cycles)*amp;
+    pts.push((bx+px*off).toFixed(1)+','+(by+py*off).toFixed(1));
+  }
+  return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round"/>';
+}
+/* ---- Coordinate grid with several figures (original helper for Unit 4) ----
+   opts: {min,max,h, shapes:[{pts,labels,color,dash}], lines:[{a:[x,y],b:[x,y],color,label}], points:[{p,label,color}]} */
+function gridPlot(opts){
+  var min=(opts.min!==undefined)?opts.min:-7, max=(opts.max!==undefined)?opts.max:7;
+  var u=16, pad=16, n=max-min, size=n*u+pad*2;
+  function X(x){ return pad+(x-min)*u; } function Y(y){ return pad+(max-y)*u; }
+  var s='';
+  for(var i=min;i<=max;i++){
+    s+='<line x1="'+X(i)+'" y1="'+Y(min)+'" x2="'+X(i)+'" y2="'+Y(max)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(i)+'" x2="'+X(max)+'" y2="'+Y(i)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+  }
+  if(min<0&&max>0){
+    s+='<line x1="'+X(0)+'" y1="'+Y(min)+'" x2="'+X(0)+'" y2="'+Y(max)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(0)+'" x2="'+X(max)+'" y2="'+Y(0)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+  }
+  (opts.lines||[]).forEach(function(L){
+    s+='<line x1="'+X(L.a[0])+'" y1="'+Y(L.a[1])+'" x2="'+X(L.b[0])+'" y2="'+Y(L.b[1])+'" stroke="'+(L.color||'var(--violet)')+'" stroke-width="2" stroke-dasharray="6 4"/>';
+    if(L.label) s+='<text x="'+(X(L.b[0])+(L.dx||-4))+'" y="'+(Y(L.b[1])+(L.dy||12))+'" fill="'+(L.color||'var(--violet)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" text-anchor="end">'+L.label+'</text>';
+  });
+  (opts.shapes||[]).forEach(function(sh){
+    var col=sh.color||'var(--blue)';
+    var ptsStr=sh.pts.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ');
+    s+=(sh.pts.length>2?'<polygon points="'+ptsStr+'" fill="'+(sh.fill||'none')+'" fill-opacity="0.18"':'<polyline points="'+ptsStr+'" fill="none"')+' stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"'+(sh.dash?' stroke-dasharray="6 4"':'')+'/>';
+    var cx=0,cy=0; sh.pts.forEach(function(p){cx+=p[0];cy+=p[1];}); cx/=sh.pts.length; cy/=sh.pts.length;
+    sh.pts.forEach(function(p,i){
+      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3.4" fill="'+col+'"/>';
+      if(sh.labels&&sh.labels[i]){
+        var dx=p[0]-cx, dy=p[1]-cy, L=Math.sqrt(dx*dx+dy*dy)||1;
+        s+='<text x="'+(X(p[0])+dx/L*13)+'" y="'+(Y(p[1])-dy/L*13+5)+'" fill="'+col+'" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">'+sh.labels[i]+'</text>';
+      }
+    });
+  });
+  (opts.points||[]).forEach(function(P){
+    s+='<circle cx="'+X(P.p[0])+'" cy="'+Y(P.p[1])+'" r="4" fill="'+(P.color||'var(--ink)')+'"/>';
+    if(P.label) s+='<text x="'+(X(P.p[0])+8)+'" y="'+(Y(P.p[1])-7)+'" fill="'+(P.color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">'+P.label+'</text>';
+  });
+  return '<svg viewBox="0 0 '+size+' '+size+'" width="100%" height="'+(opts.h||230)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+}
+
+function arrowTo(x1,y1,x2,y2,color,w){
+  var dx=x2-x1, dy=y2-y1, L=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/L, uy=dy/L, px=-uy, py=ux, h=9;
+  var bx=x2-ux*h, by=y2-uy*h;
+  return lineEl(x1,y1,bx,by,color,w||2.5) + poly(x2+','+y2+' '+(bx+px*5)+','+(by+py*5)+' '+(bx-px*5)+','+(by-py*5),color,1.5,color);
+}
+function hexagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<6;i++){ var a=Math.PI/3*i+Math.PI/6; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function pentagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<5;i++){ var a=-Math.PI/2+2*Math.PI/5*i; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function phos(x,y){ return circleEl(x,y,13,'var(--amber-soft)','var(--amber)',2.2) + txt(x,y+4,'P','var(--amber)',11,700); }
+function carbons(x,y,n,color){ var s=''; for(var i=0;i<n;i++) s+=circleEl(x+i*13,y,5.5,'var(--card-bg)',color||'var(--ink)',1.6); return s; }
+
+
+function xmark(x,y,c,s){ s=s||6; return lineEl(x-s,y-s*1.1,x+s,y+s*1.1,c||'var(--blue)',3)+lineEl(x+s,y-s*1.1,x-s,y+s*1.1,c||'var(--blue)',3); }
+function sect(cx,cy,r,a1,a2,fill,stroke){
+  function p(a){ var t=a*Math.PI/180; return (cx+r*Math.sin(t)).toFixed(1)+','+(cy-r*Math.cos(t)).toFixed(1); }
+  var large=(a2-a1)>180?1:0;
+  return '<path d="M'+cx+','+cy+' L'+p(a1)+' A'+r+','+r+' 0 '+large+' 1 '+p(a2)+' Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2" stroke-linejoin="round"/>';
+}
+function polar(cx,cy,r,a){ var t=a*Math.PI/180; return [cx+r*Math.sin(t), cy-r*Math.cos(t)]; }
+
+/* binary fission */
+
+function diagDogma(){
+  var i = rectEl(14,40,92,44,10,'var(--blue-soft)','var(--blue)',2.2) + txt(60,67,'DNA','var(--blue)',15,700)
+    + rectEl(164,40,92,44,10,'var(--amber-soft)','var(--amber)',2.2) + txt(210,67,'mRNA','var(--amber)',15,700)
+    + rectEl(314,40,92,44,10,'var(--teal-soft)','var(--teal)',2.2) + txt(360,67,'protein','var(--teal)',15,700)
+    + arrowTo(108,62,162,62,'var(--ink)',2.5) + arrowTo(258,62,312,62,'var(--ink)',2.5)
+    + txt(135,50,'transcription','var(--ink)',9.5,700) + txt(285,50,'translation','var(--ink)',9.5,700)
+    + txt(135,100,'nucleus','var(--text-soft)',9.5,600) + txt(285,100,'ribosome (cytoplasm)','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 120',140);
+}
+function diagTx(){
+  var t='TACGCT', m='AUGCGA', i='', x0=70, dx=34;
+  i += txt(30,36,'DNA','var(--blue)',10,700) + txt(30,48,'template','var(--blue)',8.5,600);
+  i += txt(30,106,'mRNA','var(--amber)',10,700);
+  for(var k=0;k<6;k++){
+    var x=x0+k*dx;
+    i += rectEl(x-13,26,26,26,5,'var(--blue-soft)','var(--blue)',1.8) + txt(x,44,t[k],'var(--blue)',14,700);
+    i += lineEl(x,53,x,78,'var(--gray-line)',1.6,true);
+    i += rectEl(x-13,80,26,26,5,'var(--amber-soft)','var(--amber)',1.8) + txt(x,98,m[k],'var(--amber)',14,700);
+  }
+  i += ellipseEl(x0+5*dx+46,66,34,30,'none','var(--coral)',2) + txt(x0+5*dx+46,63,'RNA','var(--coral)',9,700) + txt(x0+5*dx+46,74,'polymerase','var(--coral)',9,700);
+  i += txt(180,128,'A pairs with U, T with A, C with G, G with C','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 136',150);
+}
+function diagFrame(){
+  var a=['THE','RED','FOX','SAW'], b=['THE','EDF','OXS','AWT'], i='';
+  i += txt(20,30,'original','var(--text-soft)',9.5,700,'start') + txt(20,86,'delete the R','var(--coral)',9.5,700,'start');
+  for(var k=0;k<4;k++){
+    var x=118+k*70;
+    i += rectEl(x-30,14,60,26,6,'var(--teal-soft)','var(--teal)',1.8) + txt(x,32,a[k],'var(--ink)',14,700);
+    i += rectEl(x-30,70,60,26,6,(k===0?'var(--teal-soft)':'var(--coral-soft)'),(k===0?'var(--teal)':'var(--coral)'),1.8) + txt(x,88,b[k],'var(--ink)',14,700);
+  }
+  i += txt(210,124,'every group of 3 after the change is different','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 134',148);
+}
+
+var DIAGRAMS = {dogma:diagDogma, tx:diagTx, frame:diagFrame};
+
+const sections = [
+  {
+    "id": "m0",
+    "label": "How the midterm is built",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16v14H4z\"/><path d=\"M8 9h8M8 13h5\"/></svg>",
+    "title": "How the midterm is built",
+    "sub": "From the teacher's Honors Biology Midterm Blueprint (Canvas, Midterm Review page).",
+    "body": "<div class=\"box theorem\"><h4>The test at a glance</h4><ul><li><b>60 questions</b>, 12 from each of Units 1&ndash;5 (20% each).</li><li><b>Difficulty:</b> about 10% recall (DOK 1), <b>55% skills and concepts (DOK 2)</b>, <b>35% strategic thinking (DOK 3)</b>.</li><li><b>Formats:</b> 80&ndash;85% multiple choice, select TWO, or two-part (Part A / Part B). 15&ndash;20% drag-and-drop or dropdown items.</li><li>Most questions start from a <b>scenario, model, graph or table</b> and ask you to apply what you know.</li></ul></div><div class=\"box tip\"><h4>How to study for it</h4><ul><li>Practice the formats: on <b>select TWO</b> items, test every option, because two are correct.</li><li>For graphs and tables, say what the data shows first, then pick the answer that the data supports.</li><li>For &ldquo;predict what happens if&hellip;&rdquo; questions, trace the process step by step and find where the change breaks it.</li><li>Use the Midterm Practice quiz, then go back to each unit's guide for anything you miss.</li></ul></div><div class=\"box watch\"><h4>What these pages add</h4><p>The unit guides already cover most of the content. The next tabs fill the gaps the blueprint names: skills that need reasoning, not just vocabulary. Standard definitions are used where the class notes did not spell something out.</p></div>"
+  },
+  {
+    "id": "m1",
+    "label": "Unit 1 gaps",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16v14H4z\"/><path d=\"M8 9h8M8 13h5\"/></svg>",
+    "title": "Unit 1 &mdash; Biochemistry: skills to add",
+    "sub": "Blueprint items 1&ndash;12: inhibition, protein structure, fats, energy and enzyme models.",
+    "body": "<div class=\"box postulate\"><h4>Enzyme inhibition</h4><p>An <b>inhibitor</b> lowers an enzyme's activity.</p><ul><li><b>Competitive inhibitor:</b> has a shape like the substrate and fits the <b>active site</b>. It competes with the substrate, so adding <b>more substrate</b> can overcome it.</li><li><b>Noncompetitive inhibitor:</b> binds a <b>different site</b> and changes the enzyme's shape, so the active site no longer fits the substrate. More substrate does <b>not</b> fully fix it.</li><li><b>Cofactors</b> (metal ions) and <b>coenzymes</b> (organic molecules, often from vitamins) are helpers that some enzymes need to work.</li></ul></div><div class=\"box theorem\"><h4>Protein structure: which bonds hold which level</h4><ul><li><b>Primary:</b> the amino acid sequence, held by <b>peptide bonds</b>.</li><li><b>Secondary:</b> helices and sheets, held by <b>hydrogen bonds</b>.</li><li><b>Tertiary:</b> the 3-D fold, held by interactions between <b>R groups</b>.</li><li><b>Quaternary:</b> more than one chain together.</li></ul><p>Heat or a pH change breaks the folding bonds (<b>denaturation</b>), so the shape and the function are lost. The peptide bonds and the sequence stay intact.</p></div><div class=\"def-grid\"><div class=\"def-card\"><div class=\"term\">Saturated fatty acid</div><div class=\"desc\">No C=C double bonds. Straight chains pack tightly, so it is usually solid at room temperature.</div></div><div class=\"def-card\"><div class=\"term\">Unsaturated fatty acid</div><div class=\"desc\">One or more C=C double bonds make kinks, so it is usually liquid at room temperature.</div></div><div class=\"def-card\"><div class=\"term\">Plant vs. animal polysaccharides</div><div class=\"desc\">Plants: starch (storage) and cellulose (cell walls). Animals: glycogen (storage in liver and muscle).</div></div><div class=\"def-card\"><div class=\"term\">Fats vs. carbohydrates</div><div class=\"desc\">Fats have more C&ndash;H bonds per gram, so they store more energy for the long term. Carbohydrates give quick energy.</div></div></div><div class=\"box tip\"><h4>Energy diagrams</h4><p>On a reaction graph, the <b>peak</b> is the activation energy. An <b>enzyme lowers the peak</b> but does not change where the reactants and products sit. If the products are lower than the reactants, the reaction is <b>exergonic</b> (releases energy). If they are higher, it is <b>endergonic</b> (needs energy).</p></div><div class=\"box watch\"><h4>Nutrition labels</h4><p>Match the macromolecule to its job: <b>carbohydrates</b> (sugars) give quick energy, <b>lipids</b> store long-term energy, <b>proteins</b> build and repair tissue. Look at the grams of each and ask what the person needs.</p></div>"
+  },
+  {
+    "id": "m2",
+    "label": "Unit 2 gaps",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16v14H4z\"/><path d=\"M8 9h8M8 13h5\"/></svg>",
+    "title": "Unit 2 &mdash; Cellular Processes: skills to add",
+    "sub": "Blueprint items 13&ndash;24: the sodium-potassium pump, osmosis experiments, surface area to volume, and the protein path.",
+    "body": "<div class=\"box postulate\"><h4>The Na<sup>+</sup>/K<sup>+</sup> pump (active transport)</h4><p>The pump uses <b>ATP</b> to move <b>3 Na<sup>+</sup> out</b> and <b>2 K<sup>+</sup> in</b>, against their concentration gradients. If ATP is not available, the pump stops and the ions drift down their gradients: Na<sup>+</sup> leaks in and K<sup>+</sup> leaks out.</p></div><div class=\"box theorem\"><h4>Reading an osmosis experiment</h4><ul><li>Water moves toward the side with <b>more dissolved solute</b> (the hypertonic side).</li><li>If the mass or volume <b>increases</b>, water moved in, so the outside solution was <b>hypotonic</b>.</li><li>If it <b>decreases</b>, water moved out, so the outside solution was <b>hypertonic</b>.</li><li><b>No change</b> means the solutions are about <b>isotonic</b>. In a potato or dialysis-bag experiment, the concentration where the mass does not change estimates the inside concentration.</li><li>In dialysis tubing, find out what can pass through. If the solute cannot pass, then only water moves.</li></ul></div><div class=\"box tip\"><h4>Surface area to volume (S:V)</h4><p>For a cube: <b>surface area = 6 &times; side&sup2;</b> and <b>volume = side&sup3;</b>. Divide to get the ratio. Example: a 2 cm cube has SA 24 and V 8, so S:V = 3. A 4 cm cube has SA 96 and V 64, so S:V = 1.5. A <b>lower</b> ratio means diffusion cannot supply the whole volume as quickly, which limits cell size.</p></div><div class=\"def-grid\"><div class=\"def-card\"><div class=\"term\">Protein path</div><div class=\"desc\">Ribosome on rough ER &rarr; vesicle &rarr; Golgi apparatus &rarr; vesicle &rarr; cell membrane (exocytosis). Mitochondria supply the ATP.</div></div><div class=\"def-card\"><div class=\"term\">Active transport</div><div class=\"desc\">Needs ATP: protein pumps, endocytosis (phagocytosis, pinocytosis, receptor-mediated), exocytosis.</div></div><div class=\"def-card\"><div class=\"term\">Passive transport</div><div class=\"desc\">No ATP: simple diffusion, facilitated diffusion (transport protein), osmosis (water).</div></div><div class=\"def-card\"><div class=\"term\">Endosymbiotic theory</div><div class=\"desc\">Mitochondria and chloroplasts were once free-living prokaryotes. Evidence: own circular DNA, own ribosomes, divide by themselves.</div></div></div>"
+  },
+  {
+    "id": "m3",
+    "label": "Unit 3 gaps",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16v14H4z\"/><path d=\"M8 9h8M8 13h5\"/></svg>",
+    "title": "Unit 3 &mdash; Energetics: skills to add",
+    "sub": "Blueprint items 25&ndash;36: reading data and predicting what happens when a step fails.",
+    "body": "<div class=\"box postulate\"><h4>Pigments and absorption</h4><p>A pigment looks the color it <b>reflects</b>. <b>Chlorophyll a</b> absorbs mainly violet-blue and red, and reflects green. <b>Carotenoids</b> absorb blue-green and show yellow and orange when the chlorophyll breaks down in autumn. Less absorption of a color means less light energy captured at that color.</p></div><div class=\"box theorem\"><h4>Reading an indicator experiment (BTB)</h4><p>Bromothymol blue turns <b>yellow</b> when CO<sub>2</sub> goes <b>up</b> and <b>blue</b> when CO<sub>2</sub> goes <b>down</b>. In the light, a plant does both processes, and photosynthesis can use more CO<sub>2</sub> than respiration makes. In the dark, only cellular respiration adds CO<sub>2</sub>.</p></div><div class=\"box tip\"><h4>&ldquo;What if an enzyme fails?&rdquo;</h4><p>Follow the chain. A Krebs cycle enzyme fails &rarr; less NADH and FADH<sub>2</sub> &rarr; fewer electrons reach the electron transport chain &rarr; weaker H<sup>+</sup> gradient &rarr; less ATP from ATP synthase. If ATP synthase itself fails, H<sup>+</sup> builds up and little ATP is made.</p></div><div class=\"box watch\"><h4>Temperature and respiration rate</h4><p>The rate rises with temperature until the enzymes' optimum, then <b>falls</b> because the enzymes denature. Cold slows enzymes down. It does not denature them.</p></div>"
+  },
+  {
+    "id": "m4",
+    "label": "Unit 4 gaps",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16v14H4z\"/><path d=\"M8 9h8M8 13h5\"/></svg>",
+    "title": "Unit 4 &mdash; Cell Division &amp; DNA: skills to add",
+    "sub": "Blueprint items 37&ndash;48: leading vs. lagging strands, Chargaff calculations, checkpoints and interphase time.",
+    "body": "<div class=\"box postulate\"><h4>Leading vs. lagging strand</h4><p><b>DNA polymerase can only add nucleotides in the 5&prime; to 3&prime; direction.</b> The two template strands run in opposite directions, so:</p><ul><li><b>Leading strand:</b> the new strand is built <b>continuously</b>, toward the replication fork.</li><li><b>Lagging strand:</b> the new strand is built in short pieces called <b>Okazaki fragments</b>, away from the fork, and <b>DNA ligase</b> joins the pieces.</li></ul></div><div class=\"box theorem\"><h4>Enzymes in order</h4><p><b>Topoisomerase</b> relieves supercoiling ahead of the fork &rarr; <b>helicase</b> unzips the DNA &rarr; <b>DNA polymerase</b> adds nucleotides &rarr; <b>ligase</b> joins the fragments. The teacher's review worksheet also shows <b>primase</b>, which makes a short <b>RNA primer</b> that gives DNA polymerase a place to start, and single-strand binding proteins that keep the strands apart. These two are on the review figure but not in the lesson goals.</p></div><div class=\"box tip\"><h4>Calculation skills</h4><ul><li><b>Chargaff's rule:</b> A = T and G = C. Example: 23% A means 23% T, and the other 54% splits evenly, so G = C = 27%.</li><li><b>Time in interphase:</b> the fraction of cells in a stage is the fraction of time. 168 of 200 cells in interphase is 84%, so about 17 of a 20-hour cycle.</li></ul></div><div class=\"box watch\"><h4>Checkpoints, p53 and cancer</h4><p>The <b>G1 checkpoint</b> (p53 and cyclins) checks for damaged DNA before replication. The <b>G2 checkpoint</b> checks the copy before mitosis. If p53 does not work, a cell with damaged DNA can keep dividing, mutations pile up, and tumors can form. Plant cells split with a <b>cell plate</b>; animal cells pinch with a <b>cleavage furrow</b>.</p></div>"
+  },
+  {
+    "id": "m5",
+    "label": "Unit 5 gaps",
+    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 5h16v14H4z\"/><path d=\"M8 9h8M8 13h5\"/></svg>",
+    "title": "Unit 5 &mdash; Gene Expression: skills to add",
+    "sub": "Blueprint items 49&ndash;60: mRNA processing, ribosome sites, RNA types, and predicting what a change in DNA does.",
+    "body": "<div class=\"box postulate\"><h4>mRNA processing (eukaryotes, in the nucleus)</h4><ul><li><b>Splicing:</b> introns (noncoding) are cut out and exons (coding) are joined.</li><li>A <b>5&prime; cap</b> and a <b>poly-A tail</b> are added.</li></ul><p>These protect the mRNA and help it work in translation. The finished mRNA then leaves through a nuclear pore for the ribosome.</p></div><div class=\"def-grid\"><div class=\"def-card\"><div class=\"term\">A site</div><div class=\"desc\">A new tRNA carrying an amino acid enters here.</div></div><div class=\"def-card\"><div class=\"term\">P site</div><div class=\"desc\">Holds the tRNA with the growing chain.</div></div><div class=\"def-card\"><div class=\"term\">E site</div><div class=\"desc\">The empty tRNA exits here.</div></div><div class=\"def-card\"><div class=\"term\">mRNA / rRNA / tRNA</div><div class=\"desc\">Message / part of the ribosome / brings amino acids.</div></div></div><div class=\"box theorem\"><h4>Predicting what a mutation does</h4><ul><li><b>Substitution:</b> one base changes. The amino acid may change, may become a <b>stop codon</b> (shorter protein), or may stay the same (<b>silent</b>).</li><li><b>Insertion or deletion</b> of 1 or 2 bases: <b>frameshift</b>. Every codon after the change is read differently.</li><li>A mutation in the <b>promoter</b> can lower how much mRNA is made, so less protein is made.</li></ul></div><div class=\"box tip\"><h4>Transcribe, then translate</h4><p>Template DNA 3&prime;-TAC GAA CCC TTT ACT-5&prime; &rarr; mRNA 5&prime;-AUG CUU GGG AAA UGA-3&prime; &rarr; Met &ndash; Leu &ndash; Gly &ndash; Lys &ndash; stop. Pair the bases first (A&ndash;U, T&ndash;A, C&ndash;G), then read the mRNA codons in threes.</p></div>"
+  }
+];
+
+const tabsEl = document.getElementById('tabs');
+const panelsEl = document.getElementById('panels');
+sections.forEach((s, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (i === 0 ? ' active' : '');
+  btn.innerHTML = s.icon + '<span>' + s.label + '</span>';
+  btn.onclick = () => selectTab(s.id);
+  btn.dataset.id = s.id;
+  tabsEl.appendChild(btn);
+  const panel = document.createElement('div');
+  panel.className = 'panel' + (i === 0 ? ' active' : '');
+  panel.id = s.id;
+  panel.innerHTML = '<h2 class="section-title">' + s.title + '</h2><p class="section-sub">' + s.sub + '</p>' + s.body;
+  panelsEl.appendChild(panel);
+});
+document.querySelectorAll('[data-diagram]').forEach(function(el){ var fn = DIAGRAMS[el.dataset.diagram]; if (fn) el.innerHTML = fn(); });
+function selectTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.id === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  window.scrollTo({top: document.getElementById('tabs').offsetTop - 10, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>

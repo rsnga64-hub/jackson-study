@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midterm Practice: Biology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF7;
+    --grid-line: rgba(28,43,74,0.055);
+    --ink: #1C2B4A;
+    --text: #2B3648;
+    --text-soft: #64707F;
+    --blue: #2E86AB;
+    --blue-soft: #E9F3F8;
+    --amber: #D98A2B;
+    --amber-soft: #FCF1DE;
+    --coral: #D65A5A;
+    --coral-soft: #FBEBEB;
+    --teal: #2C9C82;
+    --teal-soft: #E6F5F0;
+    --violet: #7C5CBF;
+    --violet-soft: #EFE9F8;
+    --card-bg: #FFFFFF;
+    --border: #E4E0D4;
+    --gray: #94A0AD;
+    --gray-line: #CBD3DC;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; color: var(--ink); }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 80px; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; }
+  .back-link:hover { color: var(--blue); }
+
+  .hero { background: var(--ink); border-radius: 18px; padding: 26px 28px; color: #fff; margin-bottom: 22px; }
+  .hero h1 { color: #fff; font-size: 1.7rem; margin: 0 0 6px; }
+  .hero p { margin: 0; color: #C8D3E0; font-size: 0.96rem; max-width: 52ch; }
+
+  .statline { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-soft); margin-bottom: 8px; }
+  .statline b { color: var(--ink); }
+  .progress-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+  .progress-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.25s ease; }
+
+  .qcard {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px;
+    padding: 26px 28px; box-shadow: 0 4px 18px rgba(28,43,74,0.06);
+  }
+  .qkicker { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--blue); margin: 0 0 8px; }
+  .qtext { font-size: 1.1rem; font-weight: 700; color: var(--ink); line-height: 1.35; margin: 0 0 16px; }
+  .diagram-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 6px; margin-bottom: 18px; }
+  .diagram-wrap svg { display: block; width: 100%; height: auto; max-height: 270px; }
+
+  .opt {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; text-align: left; font-family: 'Inter', sans-serif; font-size: 0.96rem; font-weight: 600;
+    color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 10px; cursor: pointer; transition: all 0.15s ease;
+  }
+  .opt:hover:not(.locked) { border-color: var(--blue); background: var(--blue-soft); }
+  .opt .letter {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px; border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; color: var(--text-soft);
+  }
+  .opt.correct { border-color: var(--teal); background: var(--teal-soft); }
+  .opt.correct .letter { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .opt.incorrect { border-color: var(--coral); background: var(--coral-soft); }
+  .opt.incorrect .letter { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .opt.locked { cursor: default; }
+  .opt.dim { opacity: 0.55; }
+
+  .explain {
+    display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+    background: var(--blue-soft); color: var(--ink); font-size: 0.9rem; line-height: 1.45;
+  }
+  .explain.show { display: block; }
+  .explain b { color: var(--blue); }
+
+  .qcontrols { display: flex; justify-content: flex-end; margin-top: 18px; }
+  .btn {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.92rem;
+    border: 1px solid var(--ink); background: var(--ink); color: #fff;
+    border-radius: 10px; padding: 11px 20px; cursor: pointer; transition: opacity 0.15s ease;
+  }
+  .btn:hover { opacity: 0.88; }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+  .btn.ghost { background: var(--card-bg); color: var(--ink); }
+
+  /* results screen */
+  .results { text-align: center; }
+  .score-big { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 3rem; color: var(--ink); margin: 6px 0; }
+  .score-msg { font-size: 1rem; color: var(--text-soft); margin-bottom: 22px; }
+  .missed-list { text-align: left; margin: 20px 0; padding: 0; list-style: none; }
+  .missed-list li { padding: 10px 0; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--text-soft); }
+  .missed-list li b { color: var(--ink); display: block; margin-bottom: 2px; }
+
+  @media (max-width: 480px) {
+    .qtext { font-size: 1.02rem; }
+  }
+  .sec-picker{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+  .sec-picker button{font:600 0.8rem Inter,sans-serif;border:1.5px solid var(--border);background:var(--card-bg);color:var(--text-soft);padding:7px 11px;border-radius:999px;cursor:pointer}
+  .sec-picker button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  .dtable{border-collapse:collapse;width:100%;font-size:0.84rem;margin:4px 0}
+  .dtable th,.dtable td{border:1px solid var(--border);padding:6px 8px;text-align:center}
+  .dtable th{background:var(--blue-soft);color:var(--ink);font-weight:700}
+  .dtable td:first-child,.dtable th:first-child{text-align:left}
+  .tbl-wrap{overflow-x:auto}
+  .opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.sel .letter{background:var(--blue);border-color:var(--blue);color:#fff}
+  .partlab{font:700 0.72rem 'Space Grotesk',sans-serif;color:var(--blue);text-transform:uppercase;letter-spacing:0.03em;margin:16px 0 6px}
+  .partq{font-size:1rem;font-weight:700;color:var(--ink);margin:0 0 10px;line-height:1.35}
+  .dropsent{font-size:1.02rem;line-height:2.3;color:var(--ink);font-weight:500}
+  .dropsent select{font:600 0.92rem Inter,sans-serif;border:1.5px solid var(--border);border-radius:8px;padding:5px 8px;background:#fff;color:var(--ink);margin:0 3px;max-width:100%}
+  .dropsent select.good{border-color:var(--teal);background:var(--teal-soft)}
+  .dropsent select.bad{border-color:var(--coral);background:var(--coral-soft)}
+  .fix{color:var(--teal);font-weight:700;font-size:0.82rem;margin-right:3px}
+  .hint{font-size:0.8rem;color:var(--text-soft);margin:-8px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="biology.html">&larr; Back to Biology</a>
+  <div class="hero">
+    <h1>Midterm Practice</h1>
+    <p id="heroSub"></p>
+  </div>
+  <div class="sec-picker" id="secPicker"></div>
+  <div id="quizArea">
+    <div class="statline">
+      <span>Question <b id="qNum">1</b> of <b id="qTotal">1</b></span>
+      <span id="scoreLive">Score: 0</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="qcard">
+      <p class="qkicker" id="qKicker"></p>
+      <p class="qtext" id="qText"></p>
+      <div class="diagram-wrap" id="diagramWrap" style="display:none;"></div>
+      <div id="optsWrap"></div>
+      <div class="explain" id="explain"></div>
+      <div class="qcontrols"><button class="btn ghost" id="btnCheck" style="display:none;margin-right:8px" disabled>Check answer</button><button class="btn" id="btnNext" disabled>Next Question &rarr;</button></div>
+    </div>
+  </div>
+  <div id="resultsArea" style="display:none;">
+    <div class="qcard results">
+      <p class="qkicker">Quiz complete</p>
+      <div class="score-big" id="finalScore">0 / 0</div>
+      <p class="score-msg" id="finalMsg"></p>
+      <ul class="missed-list" id="missedList"></ul>
+      <button class="btn" id="btnRetake">Retake Quiz</button>
+    </div>
+  </div>
+</div>
+<script>
+function svg(inner, vb, h) { return '<svg viewBox="'+vb+'" width="100%" height="'+(h||180)+'" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>'; }
+function lineEl(x1,y1,x2,y2,color,w,dash){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="5 4"':'')+'/>'; }
+function dot(x,y,color,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'" fill="'+(color||'var(--ink)')+'"/>'; }
+function txt(x,y,s,color,size,weight,anchor){ return '<text x="'+x+'" y="'+y+'" fill="'+(color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="'+(size||13)+'" font-weight="'+(weight||700)+'" text-anchor="'+(anchor||'middle')+'">'+s+'</text>'; }
+function poly(pts,color,w,fill){ return '<polygon points="'+pts+'" fill="'+(fill||'none')+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linejoin="round"/>'; }
+function ellipseEl(cx,cy,rx,ry,fill,stroke,w){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function circleEl(cx,cy,r,fill,stroke,w){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function rectEl(x,y,w,h,rx,fill,stroke,sw){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(sw||2.5)+'"/>'; }
+function pathEl(d,stroke,w,fill,dash){ return '<path d="'+d+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="4 3"':'')+'/>'; }
+function wavy(x1,y1,x2,y2,amp,cycles,color,w){
+  var n=28, pts=[];
+  var dx=x2-x1, dy=y2-y1, len=Math.sqrt(dx*dx+dy*dy)||1;
+  var ux=dx/len, uy=dy/len, px=-uy, py=ux;
+  for(var i=0;i<=n;i++){
+    var t=i/n;
+    var bx=x1+dx*t, by=y1+dy*t;
+    var off=Math.sin(t*Math.PI*2*cycles)*amp;
+    pts.push((bx+px*off).toFixed(1)+','+(by+py*off).toFixed(1));
+  }
+  return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round"/>';
+}
+/* ---- Coordinate grid with several figures (original helper for Unit 4) ----
+   opts: {min,max,h, shapes:[{pts,labels,color,dash}], lines:[{a:[x,y],b:[x,y],color,label}], points:[{p,label,color}]} */
+function gridPlot(opts){
+  var min=(opts.min!==undefined)?opts.min:-7, max=(opts.max!==undefined)?opts.max:7;
+  var u=16, pad=16, n=max-min, size=n*u+pad*2;
+  function X(x){ return pad+(x-min)*u; } function Y(y){ return pad+(max-y)*u; }
+  var s='';
+  for(var i=min;i<=max;i++){
+    s+='<line x1="'+X(i)+'" y1="'+Y(min)+'" x2="'+X(i)+'" y2="'+Y(max)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(i)+'" x2="'+X(max)+'" y2="'+Y(i)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+  }
+  if(min<0&&max>0){
+    s+='<line x1="'+X(0)+'" y1="'+Y(min)+'" x2="'+X(0)+'" y2="'+Y(max)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(0)+'" x2="'+X(max)+'" y2="'+Y(0)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+  }
+  (opts.lines||[]).forEach(function(L){
+    s+='<line x1="'+X(L.a[0])+'" y1="'+Y(L.a[1])+'" x2="'+X(L.b[0])+'" y2="'+Y(L.b[1])+'" stroke="'+(L.color||'var(--violet)')+'" stroke-width="2" stroke-dasharray="6 4"/>';
+    if(L.label) s+='<text x="'+(X(L.b[0])+(L.dx||-4))+'" y="'+(Y(L.b[1])+(L.dy||12))+'" fill="'+(L.color||'var(--violet)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" text-anchor="end">'+L.label+'</text>';
+  });
+  (opts.shapes||[]).forEach(function(sh){
+    var col=sh.color||'var(--blue)';
+    var ptsStr=sh.pts.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ');
+    s+=(sh.pts.length>2?'<polygon points="'+ptsStr+'" fill="'+(sh.fill||'none')+'" fill-opacity="0.18"':'<polyline points="'+ptsStr+'" fill="none"')+' stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"'+(sh.dash?' stroke-dasharray="6 4"':'')+'/>';
+    var cx=0,cy=0; sh.pts.forEach(function(p){cx+=p[0];cy+=p[1];}); cx/=sh.pts.length; cy/=sh.pts.length;
+    sh.pts.forEach(function(p,i){
+      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3.4" fill="'+col+'"/>';
+      if(sh.labels&&sh.labels[i]){
+        var dx=p[0]-cx, dy=p[1]-cy, L=Math.sqrt(dx*dx+dy*dy)||1;
+        s+='<text x="'+(X(p[0])+dx/L*13)+'" y="'+(Y(p[1])-dy/L*13+5)+'" fill="'+col+'" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">'+sh.labels[i]+'</text>';
+      }
+    });
+  });
+  (opts.points||[]).forEach(function(P){
+    s+='<circle cx="'+X(P.p[0])+'" cy="'+Y(P.p[1])+'" r="4" fill="'+(P.color||'var(--ink)')+'"/>';
+    if(P.label) s+='<text x="'+(X(P.p[0])+8)+'" y="'+(Y(P.p[1])-7)+'" fill="'+(P.color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">'+P.label+'</text>';
+  });
+  return '<svg viewBox="0 0 '+size+' '+size+'" width="100%" height="'+(opts.h||230)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+}
+
+function arrowTo(x1,y1,x2,y2,color,w){
+  var dx=x2-x1, dy=y2-y1, L=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/L, uy=dy/L, px=-uy, py=ux, h=9;
+  var bx=x2-ux*h, by=y2-uy*h;
+  return lineEl(x1,y1,bx,by,color,w||2.5) + poly(x2+','+y2+' '+(bx+px*5)+','+(by+py*5)+' '+(bx-px*5)+','+(by-py*5),color,1.5,color);
+}
+function hexagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<6;i++){ var a=Math.PI/3*i+Math.PI/6; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function pentagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<5;i++){ var a=-Math.PI/2+2*Math.PI/5*i; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function phos(x,y){ return circleEl(x,y,13,'var(--amber-soft)','var(--amber)',2.2) + txt(x,y+4,'P','var(--amber)',11,700); }
+function carbons(x,y,n,color){ var s=''; for(var i=0;i<n;i++) s+=circleEl(x+i*13,y,5.5,'var(--card-bg)',color||'var(--ink)',1.6); return s; }
+
+
+function xmark(x,y,c,s){ s=s||6; return lineEl(x-s,y-s*1.1,x+s,y+s*1.1,c||'var(--blue)',3)+lineEl(x+s,y-s*1.1,x-s,y+s*1.1,c||'var(--blue)',3); }
+function sect(cx,cy,r,a1,a2,fill,stroke){
+  function p(a){ var t=a*Math.PI/180; return (cx+r*Math.sin(t)).toFixed(1)+','+(cy-r*Math.cos(t)).toFixed(1); }
+  var large=(a2-a1)>180?1:0;
+  return '<path d="M'+cx+','+cy+' L'+p(a1)+' A'+r+','+r+' 0 '+large+' 1 '+p(a2)+' Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2" stroke-linejoin="round"/>';
+}
+function polar(cx,cy,r,a){ var t=a*Math.PI/180; return [cx+r*Math.sin(t), cy-r*Math.cos(t)]; }
+
+/* binary fission */
+
+function diagDogma(){
+  var i = rectEl(14,40,92,44,10,'var(--blue-soft)','var(--blue)',2.2) + txt(60,67,'DNA','var(--blue)',15,700)
+    + rectEl(164,40,92,44,10,'var(--amber-soft)','var(--amber)',2.2) + txt(210,67,'mRNA','var(--amber)',15,700)
+    + rectEl(314,40,92,44,10,'var(--teal-soft)','var(--teal)',2.2) + txt(360,67,'protein','var(--teal)',15,700)
+    + arrowTo(108,62,162,62,'var(--ink)',2.5) + arrowTo(258,62,312,62,'var(--ink)',2.5)
+    + txt(135,50,'transcription','var(--ink)',9.5,700) + txt(285,50,'translation','var(--ink)',9.5,700)
+    + txt(135,100,'nucleus','var(--text-soft)',9.5,600) + txt(285,100,'ribosome (cytoplasm)','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 120',140);
+}
+function diagTx(){
+  var t='TACGCT', m='AUGCGA', i='', x0=70, dx=34;
+  i += txt(30,36,'DNA','var(--blue)',10,700) + txt(30,48,'template','var(--blue)',8.5,600);
+  i += txt(30,106,'mRNA','var(--amber)',10,700);
+  for(var k=0;k<6;k++){
+    var x=x0+k*dx;
+    i += rectEl(x-13,26,26,26,5,'var(--blue-soft)','var(--blue)',1.8) + txt(x,44,t[k],'var(--blue)',14,700);
+    i += lineEl(x,53,x,78,'var(--gray-line)',1.6,true);
+    i += rectEl(x-13,80,26,26,5,'var(--amber-soft)','var(--amber)',1.8) + txt(x,98,m[k],'var(--amber)',14,700);
+  }
+  i += ellipseEl(x0+5*dx+46,66,34,30,'none','var(--coral)',2) + txt(x0+5*dx+46,63,'RNA','var(--coral)',9,700) + txt(x0+5*dx+46,74,'polymerase','var(--coral)',9,700);
+  i += txt(180,128,'A pairs with U, T with A, C with G, G with C','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 136',150);
+}
+function diagFrame(){
+  var a=['THE','RED','FOX','SAW'], b=['THE','EDF','OXS','AWT'], i='';
+  i += txt(20,30,'original','var(--text-soft)',9.5,700,'start') + txt(20,86,'delete the R','var(--coral)',9.5,700,'start');
+  for(var k=0;k<4;k++){
+    var x=118+k*70;
+    i += rectEl(x-30,14,60,26,6,'var(--teal-soft)','var(--teal)',1.8) + txt(x,32,a[k],'var(--ink)',14,700);
+    i += rectEl(x-30,70,60,26,6,(k===0?'var(--teal-soft)':'var(--coral-soft)'),(k===0?'var(--teal)':'var(--coral)'),1.8) + txt(x,88,b[k],'var(--ink)',14,700);
+  }
+  i += txt(210,124,'every group of 3 after the change is different','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 134',148);
+}
+
+
+function diagRxn(){
+  var s='';
+  s+=lineEl(40,12,40,150,'var(--gray)',2)+lineEl(40,150,300,150,'var(--gray)',2);
+  s+=txt(48,24,'Energy','var(--text-soft)',11,600,'start')+txt(300,166,'Reaction progress','var(--text-soft)',11,600,'end');
+  s+=pathEl('M50 75 L95 75 C120 75 128 28 155 28 C182 28 190 118 215 118 L275 118','var(--coral)',3);
+  s+=pathEl('M50 75 L95 75 C120 75 128 55 155 55 C182 55 190 118 215 118 L275 118','var(--teal)',3,'none',true);
+  s+=txt(72,67,'Reactants','var(--ink)',11,700,'middle')+txt(246,111,'Products','var(--ink)',11,700,'middle');
+  s+=txt(155,20,'Without enzyme','var(--coral)',11,700,'middle')+txt(205,60,'With enzyme','var(--teal)',11,700,'start');
+  return svg(s,'0 0 320 175',175);
+}
+var DIAGQ = {rxn:diagRxn};
+var UNITLAB = {u1:'Unit 1 · Biochemistry',u2:'Unit 2 · Cellular Processes',u3:'Unit 3 · Energetics',u4:'Unit 4 · Cell Division & DNA',u5:'Unit 5 · Gene Expression'};
+var TYPELAB = {mc:'Multiple choice',multi:'Select TWO',drop:'Dropdown',two:'Two-part'};
+var ALLQ = [{"sec": "u1", "type": "mc", "bp": 11, "dok": 2, "text": "A researcher tests a drug that has a shape similar to an enzyme's substrate. The drug fits into the enzyme's active site. When a large amount of substrate is added, the enzyme's activity returns to nearly normal. Which statement best identifies the type of inhibition and explains the result?", "opts": ["Competitive inhibition; the drug and the substrate compete for the active site, so extra substrate outcompetes the drug.", "Noncompetitive inhibition; the drug binds away from the active site and changes its shape, so extra substrate cannot overcome it.", "Competitive inhibition; the drug binds away from the active site and changes its shape, so extra substrate has no effect.", "Noncompetitive inhibition; the drug and the substrate compete for the active site, so extra substrate outcompetes the drug."], "explain": "A <b>competitive<\/b> inhibitor fits the active site, so it competes with the substrate. More substrate wins more of the active sites, so activity recovers. A noncompetitive inhibitor binds elsewhere, and extra substrate cannot fix it.", "html": null, "diagram": null}, {"sec": "u1", "type": "multi", "bp": 11, "dok": 2, "text": "A different inhibitor binds to a site on the enzyme away from the active site and changes the enzyme's shape. Select the TWO statements that correctly describe this noncompetitive inhibitor.", "opts": ["It lowers the enzyme's activity even when the substrate concentration is high.", "Adding more substrate fully restores the reaction rate.", "It changes the shape of the active site, so the substrate fits poorly.", "It binds inside the active site and blocks the substrate directly.", "It speeds up the reaction by lowering the activation energy even further."], "correct": [0, 2], "explain": "A noncompetitive inhibitor binds somewhere else and changes the enzyme's shape, so the active site no longer fits the substrate well. Because it does not compete for the active site, extra substrate cannot fully overcome it.", "html": null}, {"sec": "u1", "type": "mc", "bp": 4, "dok": 2, "text": "A cook heats egg white. The heat breaks the hydrogen bonds and R-group interactions that fold the proteins, but it does not break the peptide bonds. Which statement best describes the result?", "opts": ["The amino acid sequence (primary structure) stays the same, but the 3-D shape is lost, so the protein can no longer work normally.", "The amino acid sequence changes, so the protein becomes a different protein with a new function.", "The peptide bonds break, so the protein separates into amino acids that keep the protein's original function.", "Only the primary structure is lost, so the folded shape and the function stay the same."], "explain": "Peptide bonds hold the amino acids in sequence (primary structure). Hydrogen bonds and R-group interactions hold the folded 3-D shape. Heat that breaks the folding bonds <b>denatures<\/b> the protein, and a protein's shape is what lets it function.", "html": null, "diagram": null}, {"sec": "u1", "type": "drop", "bp": 8, "dok": 2, "text": "Complete the comparison of fats and carbohydrates.", "parts": ["Compared with a gram of carbohydrate, a gram of fat has ", ["more", "fewer"], " C&ndash;H bonds, so it stores ", ["more", "less"], " energy per gram. Fats are best suited for ", ["long-term", "immediate"], " energy storage, while carbohydrates are used for ", ["quick", "long-term"], " energy."], "explain": "Energy is stored in C&ndash;H bonds. Fats have more of them per gram, so they store more energy and suit long-term storage. Carbohydrates break down quickly to glucose for fast energy.", "html": null}, {"sec": "u1", "type": "mc", "bp": 7, "dok": 2, "text": "Model A: two amino acids join to form a dipeptide, and one water molecule is released. Model B: a triglyceride is broken into glycerol and three fatty acids as three water molecules are added. Which statement correctly identifies both reactions?", "opts": ["A is dehydration synthesis (releases 1 water); B is hydrolysis (uses 3 waters).", "A is hydrolysis (releases 1 water); B is dehydration synthesis (uses 3 waters).", "A is dehydration synthesis (releases 1 water); B is dehydration synthesis (releases 3 waters).", "A is hydrolysis (uses 1 water); B is hydrolysis (releases 3 waters)."], "explain": "Joining monomers releases water (<b>dehydration synthesis<\/b>). Breaking a polymer apart by adding water is <b>hydrolysis<\/b>. A triglyceride has three fatty-acid bonds, so breaking it uses three waters.", "html": null, "diagram": null}, {"sec": "u1", "type": "two", "bp": 5, "dok": 3, "text": "A cyclist wants a snack 20 minutes before a sprint that will give quick energy. Use the nutrition labels.", "a": ["Which bar should the cyclist choose, and which macromolecule is its main source of quick energy?", ["Bar X; carbohydrates (sugars)", "Bar Y; protein", "Bar Y; lipids (fat)", "Bar X; nucleic acids"]], "b": ["Why is that macromolecule the best fit?", ["Carbohydrates are broken down quickly to glucose, which cells use to make ATP.", "Lipids store the most energy per gram, so they supply energy fastest.", "Proteins are the main fuel because their amino acids are burned first.", "Proteins are made of sugar monomers, so they release glucose quickly."]], "explain": "Bar X is mostly carbohydrate (38 g, 24 g of it sugar). Carbohydrates are broken down fast into glucose for ATP. Lipids store more energy per gram but release it more slowly.", "html": "<table class=\"dtable\"><thead><tr><th><\/th><th>Total fat<\/th><th>Total carbohydrate<\/th><th>Sugars (in the carbohydrate)<\/th><th>Protein<\/th><\/tr><\/thead><tbody><tr><td>Bar X<\/td><td>3 g<\/td><td>38 g<\/td><td>24 g<\/td><td>4 g<\/td><\/tr><tr><td>Bar Y<\/td><td>15 g<\/td><td>9 g<\/td><td>2 g<\/td><td>19 g<\/td><\/tr><\/tbody><\/table>"}, {"sec": "u1", "type": "multi", "bp": 3, "dok": 2, "text": "Select the TWO statements that correctly compare polysaccharides.", "opts": ["Glycogen is the main storage polysaccharide in animals, stored mostly in the liver and muscles.", "Starch is the main storage polysaccharide in animals.", "Cellulose forms the structure of plant cell walls.", "Cellulose is stored in the liver as a quick energy reserve.", "Glycogen is a monosaccharide made of a single glucose unit."], "correct": [0, 2], "explain": "Animals store glucose as <b>glycogen<\/b>; plants store it as starch and build cell walls from <b>cellulose<\/b>. All three are polysaccharides, long chains of glucose.", "html": null}, {"sec": "u1", "type": "multi", "bp": 2, "dok": 2, "text": "Select the TWO statements that correctly differentiate fatty acids.", "opts": ["Saturated fatty acids have no carbon&ndash;carbon double bonds, so they pack tightly and are usually solid at room temperature.", "Unsaturated fatty acids have one or more double bonds that create kinks, so they usually stay liquid at room temperature.", "Saturated fatty acids have double bonds that create kinks in the chain.", "Unsaturated fatty acids hold the maximum number of hydrogens possible.", "Phospholipids have three fatty-acid tails and no phosphate group."], "correct": [0, 1], "explain": "<b>Saturated<\/b> = no double bonds, straight chains, solid. <b>Unsaturated<\/b> = double bonds that bend the chain, so they pack loosely and stay liquid. A phospholipid has two tails and a phosphate head.", "html": null}, {"sec": "u1", "type": "mc", "bp": 12, "dok": 3, "text": "The graph shows the same reaction with and without an enzyme. Which statement best predicts the effect of adding the enzyme?", "opts": ["The activation energy decreases, but the reaction stays exergonic because the products still have less energy than the reactants.", "The activation energy decreases, and the reaction becomes more exergonic because the products end with less energy.", "The activation energy stays the same, but the reaction becomes endergonic because the enzyme adds energy.", "The activation energy increases, so the reaction runs more slowly but releases the same total energy."], "explain": "An enzyme is a catalyst. It lowers the <b>activation energy<\/b> (the peak) but does not change the energy of the reactants or products, so the net energy change is the same. Products below reactants means the reaction is still exergonic.", "html": null, "diagram": "rxn"}, {"sec": "u1", "type": "multi", "bp": 9, "dok": 3, "text": "A student measures how much product an enzyme makes at different temperatures. Select the TWO conclusions best supported by the data.", "opts": ["The enzyme works best near 37 &deg;C.", "At 65 &deg;C the enzyme has probably denatured, so the substrate no longer fits the active site.", "The enzyme is used up at 50 &deg;C.", "Raising the temperature always increases the enzyme's activity.", "At 10 &deg;C the enzyme is denatured."], "correct": [0, 1], "explain": "Activity peaks at 37 &deg;C. At 65 &deg;C there is no product, which fits a denatured enzyme (its shape changed, so the substrate cannot bind). Low temperature slows an enzyme down but does not denature it.", "html": "<table class=\"dtable\"><thead><tr><th>Temperature (&deg;C)<\/th><th>10<\/th><th>25<\/th><th>37<\/th><th>50<\/th><th>65<\/th><\/tr><\/thead><tbody><tr><td>Product made (&micro;mol/min)<\/td><td>2<\/td><td>6<\/td><td>10<\/td><td>3<\/td><td>0<\/td><\/tr><\/tbody><\/table>"}, {"sec": "u2", "type": "mc", "bp": 14, "dok": 3, "text": "A toxin stops a nerve cell from making ATP. The cell normally keeps Na<sup>+<\/sup> low inside and K<sup>+<\/sup> high inside. Which prediction is best supported?", "opts": ["The Na<sup>+<\/sup>/K<sup>+<\/sup> pumps stop, so Na<sup>+<\/sup> gradually moves in and K<sup>+<\/sup> gradually moves out down their concentration gradients.", "The pumps work faster to make up for the lost ATP, so Na<sup>+<\/sup> inside stays low.", "Na<sup>+<\/sup> and K<sup>+<\/sup> keep their concentrations because they cross the membrane by simple diffusion.", "The pumps switch to facilitated diffusion, which moves Na<sup>+<\/sup> out and K<sup>+<\/sup> in with no ATP."], "explain": "The Na<sup>+<\/sup>/K<sup>+<\/sup> pump is <b>active transport<\/b>: it uses ATP to move 3 Na<sup>+<\/sup> out and 2 K<sup>+<\/sup> in, against their gradients. Without ATP the pump stops, and the ions drift down their gradients (Na<sup>+<\/sup> in, K<sup>+<\/sup> out).", "html": null, "diagram": null}, {"sec": "u2", "type": "drop", "bp": 16, "dok": 2, "text": "Follow a protein that the cell makes and exports.", "parts": ["The protein is made on ribosomes attached to the ", ["rough ER", "smooth ER", "lysosome"], ", then travels in a vesicle to the ", ["Golgi apparatus", "nucleolus", "central vacuole"], " for modification and packaging. A vesicle then fuses with the ", ["cell membrane", "nuclear envelope", "chloroplast"], " and releases the protein by exocytosis. The ATP for these steps is made by ", ["mitochondria", "ribosomes", "the Golgi apparatus"], "."], "explain": "Rough ER (ribosomes make the protein) &rarr; vesicle &rarr; Golgi (modify and package) &rarr; vesicle &rarr; cell membrane (exocytosis). Mitochondria supply the ATP.", "html": null}, {"sec": "u2", "type": "two", "bp": 19, "dok": 2, "text": "A student models two cells as cubes. For a cube, surface area = 6 &times; side&sup2; and volume = side&sup3;. Cube A has a 2 cm side and an S:V ratio of 3:1. Cube B has a 4 cm side.", "a": ["What is the surface-area-to-volume ratio of Cube B?", ["1.5 : 1", "3 : 1", "6 : 1", "0.67 : 1"]], "b": ["Which prediction about diffusion into the cubes is best supported?", ["Substances would reach the center of Cube A faster, because Cube A has more surface area for each unit of volume.", "Substances would reach the center of Cube B faster, because it has more total surface area.", "Both cubes would be supplied equally, because diffusion depends only on the concentration.", "Cube B would be better supplied, because a lower S:V ratio gives more membrane for each unit of volume."]], "explain": "Cube B: surface area = 6 &times; 16 = 96 cm&sup2;, volume = 64 cm&sup3;, so S:V = 96/64 = 1.5. Larger cells have a lower S:V ratio, so materials take longer to reach the center. This is why cell size is limited.", "html": null}, {"sec": "u2", "type": "multi", "bp": 20, "dok": 3, "text": "Potato cores were placed in sucrose solutions of different concentrations for one hour, and each core's change in mass was recorded. Select the TWO conclusions best supported by the data.", "opts": ["The inside of the potato cells is about isotonic to a 0.4 M sucrose solution.", "In 0.8 M sucrose, water left the potato cells by osmosis, so that solution was hypertonic to the cells.", "In distilled water (0.0 M), water left the potato cells.", "In 0.6 M sucrose, the solution was hypotonic to the potato cells.", "In 0.2 M sucrose, sucrose moved out of the cells and lowered their mass."], "correct": [0, 1], "explain": "No change in mass (0.4 M) means no net water movement, so the solution and the cells are isotonic. Mass lost in 0.8 M means water left the cells, so the solution was hypertonic. Mass gained in water means water entered.", "html": "<table class=\"dtable\"><thead><tr><th>Sucrose (M)<\/th><th>0.0<\/th><th>0.2<\/th><th>0.4<\/th><th>0.6<\/th><th>0.8<\/th><\/tr><\/thead><tbody><tr><td>Change in core mass<\/td><td>+14%<\/td><td>+6%<\/td><td>0%<\/td><td>&minus;7%<\/td><td>&minus;13%<\/td><\/tr><\/tbody><\/table>"}, {"sec": "u2", "type": "mc", "bp": 22, "dok": 3, "text": "A student fills a dialysis-tubing bag with 0.5 M sucrose, ties it, and places it in a beaker of distilled water. The tubing lets water pass but not sucrose. After 40 minutes, which result should the student expect, and why?", "opts": ["The bag gains mass, because water moves into the bag by osmosis toward the higher solute concentration.", "The bag loses mass, because water moves out of the bag toward the lower solute concentration.", "The bag's mass stays the same, because the tubing blocks sucrose and so nothing moves.", "The bag loses mass, because sucrose diffuses out of the bag down its concentration gradient."], "explain": "Sucrose cannot cross the tubing, so water moves instead. Water moves by <b>osmosis<\/b> toward the side with more dissolved solute, which is inside the bag. The bag gains mass.", "html": null, "diagram": null}, {"sec": "u2", "type": "drop", "bp": 23, "dok": 3, "text": "For each scenario, choose the type of passive transport.", "parts": ["Oxygen crosses the phospholipid bilayer directly, from high to low concentration: ", ["simple diffusion", "facilitated diffusion", "osmosis"], ". Glucose enters through a carrier protein with no ATP, from high to low concentration: ", ["facilitated diffusion", "simple diffusion", "osmosis"], ". Water crosses a selectively permeable membrane toward the side with more dissolved solute: ", ["osmosis", "simple diffusion", "facilitated diffusion"], "."], "explain": "All three are passive (no ATP). Small nonpolar molecules cross directly (simple diffusion). Larger or polar molecules use a transport protein (facilitated diffusion). Water moving across a membrane is osmosis.", "html": null}, {"sec": "u2", "type": "multi", "bp": 21, "dok": 2, "text": "Select the TWO processes that are active transport.", "opts": ["A protein pump moves Na<sup>+<\/sup> out of a cell using ATP.", "A white blood cell engulfs a bacterium in a vesicle (phagocytosis).", "Water moves into a cell through the membrane by osmosis.", "Glucose enters through a channel protein with no ATP.", "Oxygen diffuses into a cell."], "correct": [0, 1], "explain": "Active transport uses energy (ATP). Protein pumps and vesicle transport (endocytosis, exocytosis) are active. Osmosis, diffusion, and facilitated diffusion are passive.", "html": null}, {"sec": "u2", "type": "multi", "bp": 24, "dok": 2, "text": "Select the TWO observations that best support the endosymbiotic theory.", "opts": ["Mitochondria and chloroplasts have their own circular DNA, like bacteria.", "Mitochondria and chloroplasts have their own ribosomes and divide in two.", "Mitochondria and chloroplasts are found in all prokaryotes.", "Mitochondria and chloroplasts have no DNA and are made in the nucleus.", "Lysosomes have a single membrane and contain digestive enzymes."], "correct": [0, 1], "explain": "The theory says mitochondria and chloroplasts began as free-living prokaryotes. Their own circular DNA, their own ribosomes, and their way of dividing all look bacterial.", "html": null}, {"sec": "u3", "type": "mc", "bp": 25, "dok": 2, "text": "Which statement best explains why ATP works as a renewable energy source for the cell?", "opts": ["Breaking the bond to the third phosphate releases energy and leaves ADP, and energy from food or light can reattach a phosphate to rebuild ATP.", "ATP stores its energy in a sugar, which is used up and must be replaced by eating.", "ADP stores more energy than ATP, so changing ADP into ATP releases energy.", "ATP releases energy by gaining a phosphate, which is then lost to the environment."], "explain": "ATP &rarr; ADP + P releases usable energy. The cell then uses energy from food (cellular respiration) or light (photosynthesis) to add the phosphate back, so ATP is recycled.", "html": null, "diagram": null}, {"sec": "u3", "type": "multi", "bp": 26, "dok": 3, "text": "In autumn, a leaf loses its chlorophyll a while its carotenoids remain. Select the TWO statements best supported by the table.", "opts": ["The leaf absorbs less red light in autumn, so less light energy is captured for photosynthesis.", "Carotenoids can still absorb blue-green light, which chlorophyll a absorbs only weakly.", "Chlorophyll a absorbs green light strongly, which is why leaves look green.", "Carotenoids absorb red light, so the leaf captures more red energy in autumn.", "Neither pigment absorbs violet-blue light."], "correct": [0, 1], "explain": "Chlorophyll a is the pigment that absorbs red and violet-blue. When it breaks down, the leaf absorbs less red light. Carotenoids absorb blue-green, but not red. Green light is mostly reflected, which is why leaves look green.", "html": "<table class=\"dtable\"><thead><tr><th>Wavelength (color)<\/th><th>Chlorophyll a<\/th><th>Carotenoids<\/th><\/tr><\/thead><tbody><tr><td>430 nm (violet-blue)<\/td><td>high<\/td><td>medium<\/td><\/tr><tr><td>480 nm (blue-green)<\/td><td>medium<\/td><td>high<\/td><\/tr><tr><td>550 nm (green)<\/td><td>very low<\/td><td>very low<\/td><\/tr><tr><td>660 nm (red)<\/td><td>high<\/td><td>very low<\/td><\/tr><\/tbody><\/table>"}, {"sec": "u3", "type": "multi", "bp": 27, "dok": 3, "text": "Bromothymol blue (BTB) turns yellow when CO<sub>2<\/sub> rises and blue when CO<sub>2<\/sub> falls. A student seals a leafy plant in tube 1 (placed in bright light) and tube 2 (placed in the dark). After two hours, tube 1 is blue and tube 2 is yellow. Select the TWO conclusions best supported.", "opts": ["In the light, photosynthesis used CO<sub>2<\/sub> faster than cellular respiration released it.", "In the dark, cellular respiration continued and released CO<sub>2<\/sub> while photosynthesis stopped.", "In the dark, the plant stopped all cellular respiration.", "In the light, only photosynthesis was occurring in the plant.", "In the light, photosynthesis released CO<sub>2<\/sub>."], "correct": [0, 1], "explain": "Plants carry out cellular respiration all the time. In the light, photosynthesis uses CO<sub>2<\/sub> faster (tube turns blue). In the dark there is no photosynthesis, so the CO<sub>2<\/sub> from respiration builds up (tube turns yellow).", "html": null}, {"sec": "u3", "type": "drop", "bp": 28, "dok": 3, "text": "Predict what happens when an enzyme fails.", "parts": ["A mutation stops an enzyme in the Krebs cycle from working. Fewer NADH and FADH<sub>2<\/sub> are made, so the electron transport chain receives ", ["fewer", "more"], " electrons, the proton gradient is ", ["weaker", "stronger"], ", and the cell makes ", ["less", "more"], " ATP."], "explain": "NADH and FADH<sub>2<\/sub> carry electrons to the electron transport chain. Fewer carriers mean less energy to pump H<sup>+<\/sup>, a weaker gradient, and less ATP from ATP synthase.", "html": null}, {"sec": "u3", "type": "mc", "bp": 29, "dok": 2, "text": "A muscle cell runs low on oxygen during a sprint. Which statement best explains why the cell switches to lactic acid fermentation?", "opts": ["Fermentation regenerates NAD<sup>+<\/sup>, so glycolysis can keep making a small amount of ATP without oxygen.", "Fermentation makes more ATP than aerobic respiration, so the cell uses it when it needs energy quickly.", "Fermentation runs the electron transport chain without oxygen to make ATP.", "Fermentation turns lactic acid back into glucose to restart glycolysis."], "explain": "Without oxygen the electron transport chain stops, and NAD<sup>+<\/sup> runs out. Fermentation recycles NADH back into NAD<sup>+<\/sup> so glycolysis can continue making its 2 ATP.", "html": null, "diagram": null}, {"sec": "u3", "type": "drop", "bp": 30, "dok": 2, "text": "Match each stage of cellular respiration to its location.", "parts": ["Glycolysis occurs in the ", ["cytoplasm", "mitochondrial matrix", "inner mitochondrial membrane"], ". The Krebs cycle occurs in the ", ["mitochondrial matrix", "cytoplasm", "inner mitochondrial membrane"], ". The electron transport chain is in the ", ["inner mitochondrial membrane", "mitochondrial matrix", "cytoplasm"], ", where most ATP is made by ", ["ATP synthase", "RuBisCO", "pyruvate"], "."], "explain": "Glycolysis: cytoplasm. Krebs cycle: matrix. Electron transport chain and chemiosmosis: inner mitochondrial membrane, where ATP synthase makes most of the ATP.", "html": null}, {"sec": "u3", "type": "drop", "bp": 31, "dok": 2, "text": "Complete the summary of photosynthesis.", "parts": ["The light-dependent reactions occur in the ", ["thylakoid membranes", "stroma", "cell wall"], " and produce ATP, NADPH, and ", ["oxygen", "carbon dioxide", "glucose"], ". The Calvin cycle occurs in the ", ["stroma", "thylakoid membranes", "cytoplasm"], " and uses ATP, NADPH, and ", ["carbon dioxide", "oxygen", "water"], " to build sugar."], "explain": "Light reactions: thylakoid membranes, make ATP, NADPH and O<sub>2<\/sub> (from splitting water). Calvin cycle: stroma, uses ATP, NADPH and CO<sub>2<\/sub> to build sugar.", "html": null}, {"sec": "u3", "type": "mc", "bp": 34, "dok": 2, "text": "In a model of chemiosmosis, H<sup>+<\/sup> ions are pumped across a membrane, so their concentration is high on one side and low on the other. Which statement best explains how ATP is made?", "opts": ["H<sup>+<\/sup> ions flow back down their gradient through ATP synthase, and the energy released is used to add a phosphate to ADP.", "H<sup>+<\/sup> ions are pushed through ATP synthase against their gradient, using ATP.", "H<sup>+<\/sup> ions combine with oxygen directly to form ATP.", "ATP synthase breaks down glucose to release H<sup>+<\/sup> ions that become ATP."], "explain": "The electron transport chain pumps H<sup>+<\/sup> to build a gradient. H<sup>+<\/sup> flows back down it through <b>ATP synthase<\/b>, and the energy is used to make ATP from ADP + P.", "html": null, "diagram": null}, {"sec": "u3", "type": "mc", "bp": 36, "dok": 2, "text": "A student measures how fast yeast releases CO<sub>2<\/sub> during cellular respiration at different temperatures. Which statement best interprets the data?", "opts": ["Respiration rate rises to an optimum near 35 &deg;C and then falls because high temperatures denature the enzymes involved.", "Respiration rate increases at every temperature because heat gives cells more energy.", "Respiration stops at 5 &deg;C because cold temperatures denature the enzymes.", "The yeast switch to photosynthesis above 35 &deg;C."], "explain": "Reaction rates rise with temperature until the enzymes reach their optimum. Past that, the enzymes denature and the rate falls. Cold slows enzymes but does not denature them.", "html": "<table class=\"dtable\"><thead><tr><th>Temperature (&deg;C)<\/th><th>5<\/th><th>20<\/th><th>35<\/th><th>50<\/th><th>65<\/th><\/tr><\/thead><tbody><tr><td>CO<sub>2<\/sub> bubbles per minute<\/td><td>3<\/td><td>11<\/td><td>20<\/td><td>6<\/td><td>0<\/td><\/tr><\/tbody><\/table>", "diagram": null}, {"sec": "u3", "type": "mc", "bp": 35, "dok": 3, "text": "A sealed terrarium holds a plant and a mouse in the light. Which statement best describes how photosynthesis and cellular respiration cycle matter and energy here?", "opts": ["Photosynthesis makes glucose and O<sub>2<\/sub>, which cellular respiration uses; respiration makes CO<sub>2<\/sub> and H<sub>2<\/sub>O, which photosynthesis uses.", "Cellular respiration makes glucose and O<sub>2<\/sub>, which photosynthesis uses; photosynthesis makes CO<sub>2<\/sub> and H<sub>2<\/sub>O.", "Photosynthesis and cellular respiration both make glucose, so the terrarium never needs light.", "Only the plant carries out cellular respiration, and only the mouse needs the products of photosynthesis."], "explain": "The products of photosynthesis (glucose, O<sub>2<\/sub>) are the reactants of cellular respiration, and the products of respiration (CO<sub>2<\/sub>, H<sub>2<\/sub>O) are the reactants of photosynthesis. Matter cycles, but energy enters as light.", "html": null, "diagram": null}, {"sec": "u4", "type": "multi", "bp": 37, "dok": 2, "text": "Select the TWO statements that correctly compare binary fission and mitosis.", "opts": ["Both produce daughter cells that are genetically identical to the parent cell.", "Binary fission occurs in prokaryotes, while mitosis occurs in eukaryotic cells.", "Mitosis uses no spindle, while binary fission uses a spindle.", "Both processes produce four genetically different cells.", "Binary fission is a type of meiosis."], "correct": [0, 1], "explain": "Both are asexual cell division that copies the DNA and produces identical cells. Binary fission is how prokaryotes divide; mitosis (with a spindle) is how eukaryotic body cells divide.", "html": null}, {"sec": "u4", "type": "mc", "bp": 39, "dok": 3, "text": "After a person cuts a finger, nearby skin cells divide to close the wound. Which statement best explains the purpose of mitosis in this example?", "opts": ["Mitosis produces new cells with identical DNA to replace damaged cells and repair the tissue.", "Mitosis produces cells with half the DNA, so the skin can grow back.", "Mitosis produces genetically different cells, which helps the skin fight infection.", "Mitosis creates new cell types, such as nerve cells, to fill the cut."], "explain": "Mitosis produces two daughter cells with the same DNA as the parent. It is used for growth, repair, and replacing worn-out cells.", "html": null, "diagram": null}, {"sec": "u4", "type": "mc", "bp": 40, "dok": 2, "text": "A student builds a model of a short DNA double helix. Both strands run 5&prime; to 3&prime; in the same direction, and adenine is paired with cytosine. Which statement best identifies what must be corrected?", "opts": ["The strands must run antiparallel (opposite 5&prime;&rarr;3&prime; directions), and adenine must pair with thymine.", "The strands must run in the same direction, and adenine must pair with guanine.", "Only the base pairing needs correcting, because the direction of the strands does not matter.", "The strands must be joined by covalent bonds between the bases, and adenine must pair with uracil."], "explain": "DNA strands are <b>antiparallel<\/b>: one runs 5&prime;&rarr;3&prime; and its partner runs 3&prime;&rarr;5&prime;. Base pairs are A&ndash;T and C&ndash;G, joined by hydrogen bonds. Uracil is in RNA.", "html": null, "diagram": null}, {"sec": "u4", "type": "mc", "bp": 41, "dok": 2, "text": "A model shows the original strands of a DNA molecule in red. The molecule replicates once, and the new strands are drawn in blue. Which description best matches the two resulting DNA molecules?", "opts": ["Each molecule has one red (original) strand paired with one blue (new) strand.", "One molecule has two red strands, and the other has two blue strands.", "Both molecules have two red strands, and the blue strands are discarded.", "Each molecule has two blue strands, and the red strands are broken down."], "explain": "DNA replication is <b>semi-conservative<\/b>: each new DNA molecule keeps one original strand and gains one new strand.", "html": null, "diagram": null}, {"sec": "u4", "type": "two", "bp": 42, "dok": 2, "text": "Answer both parts about the enzymes of DNA replication.", "a": ["Which enzyme unwinds the double helix by breaking the hydrogen bonds between base pairs?", ["Helicase", "DNA polymerase", "DNA ligase", "Topoisomerase"]], "b": ["A mutant cell cannot make DNA ligase. Which problem would you expect on the lagging strand?", ["The short Okazaki fragments would not be joined into a continuous strand.", "The double helix would not unwind.", "Nucleotides could not be added to the new strand.", "Supercoiling would build up ahead of the replication fork."]], "explain": "<b>Helicase<\/b> unzips the DNA. <b>DNA polymerase<\/b> adds nucleotides. <b>Topoisomerase<\/b> relieves supercoiling ahead of the fork. <b>Ligase<\/b> joins the Okazaki fragments on the lagging strand.", "html": null}, {"sec": "u4", "type": "multi", "bp": 43, "dok": 2, "text": "Select the TWO statements that correctly differentiate leading and lagging strand synthesis.", "opts": ["The leading strand is built continuously toward the replication fork.", "The lagging strand is built in short Okazaki fragments because DNA polymerase can only add nucleotides in the 5&prime;&rarr;3&prime; direction.", "The lagging strand is built continuously, and the leading strand is built in fragments.", "DNA ligase is needed to join pieces of the leading strand.", "The leading strand is built from 3&prime; to 5&prime; because it runs the opposite way."], "correct": [0, 1], "explain": "DNA polymerase only builds 5&prime;&rarr;3&prime;. On one template it can build continuously toward the fork (leading). On the other, it must build away from the fork in short pieces (Okazaki fragments) that ligase joins (lagging).", "html": null}, {"sec": "u4", "type": "mc", "bp": 44, "dok": 2, "text": "A sample of double-stranded DNA is 23% adenine. Which row correctly gives the percentages of the other three bases?", "opts": ["T = 23%, G = 27%, C = 27%", "T = 27%, G = 23%, C = 27%", "T = 23%, G = 23%, C = 31%", "T = 27%, G = 27%, C = 23%"], "explain": "Chargaff's rule: A = T and G = C. So T = 23%. The remaining 100 &minus; 46 = 54% is split evenly between G and C, so G = C = 27%.", "html": null, "diagram": null}, {"sec": "u4", "type": "mc", "bp": 45, "dok": 3, "text": "A cell has damaged DNA, but its p53 protein does not work. Which prediction is best supported?", "opts": ["The cell may pass the G1 checkpoint with damaged DNA and divide, passing the mutations on and raising the risk of cancer.", "The cell will stop at the G1 checkpoint and repair the DNA, because p53 is not needed for checkpoint control.", "The cell will skip S phase and go straight into mitosis, producing no daughter cells.", "The cell will immediately undergo apoptosis, because p53 is no longer needed for repair."], "explain": "p53 helps the G1 checkpoint detect damaged DNA and stop the cell cycle (to repair or to trigger cell death). Without working p53, the cell can keep dividing with mutations, which can lead to cancer.", "html": null, "diagram": null}, {"sec": "u4", "type": "mc", "bp": 46, "dok": 2, "text": "A student counts 200 onion root tip cells: 168 in interphase, 12 in prophase, 6 in metaphase, 6 in anaphase, and 8 in telophase. If one full cell cycle takes 20 hours, about how long does a cell spend in interphase?", "opts": ["About 17 hours", "About 3 hours", "About 8 hours", "About 12 hours"], "explain": "The fraction of cells in a stage shows the fraction of time spent there. 168/200 = 0.84, and 0.84 &times; 20 h &asymp; 17 h. Cells spend most of the cycle in interphase and only a short time in mitosis.", "html": null, "diagram": null}, {"sec": "u4", "type": "mc", "bp": 48, "dok": 2, "text": "Which statement best explains why a failure in cell cycle regulation can lead to cancer?", "opts": ["Cells with damaged regulatory genes bypass checkpoints and divide without control, forming a tumor.", "Cells stop dividing at the checkpoints, so tissues cannot repair themselves and the cells become cancerous.", "Cancer cells skip DNA replication, so they divide faster than normal cells.", "Cyclins prevent cells from entering mitosis, so the cells grow too large and become cancerous."], "explain": "Checkpoints and regulators (cyclins, CDKs, p53) decide whether a cell may divide. When they fail, cells divide without control and can form a tumor.", "html": null, "diagram": null}, {"sec": "u4", "type": "mc", "bp": 47, "dok": 2, "text": "Which statement correctly compares cytokinesis in plant and animal cells?", "opts": ["Animal cells pinch in two with a cleavage furrow, while plant cells build a cell plate that becomes a new cell wall.", "Plant cells pinch in two with a cleavage furrow, while animal cells build a cell plate.", "Both plant and animal cells build a cell plate down the middle of the cell.", "Plant cells do not undergo cytokinesis because their cell wall is rigid."], "explain": "Animal cells have no cell wall, so the membrane pinches in (cleavage furrow). Plant cells build a <b>cell plate<\/b> that becomes the new cell wall between the two daughter cells.", "html": null, "diagram": null}, {"sec": "u5", "type": "mc", "bp": 51, "dok": 2, "text": "Which statement best describes a modification made to a eukaryotic pre-mRNA and why it matters?", "opts": ["Introns are removed and exons are joined, so the mature mRNA carries a continuous coding message for the protein.", "Exons are removed and introns are joined, so the mature mRNA carries only noncoding sequences.", "The 5&prime; cap is cut off so that the ribosome can bind the mRNA.", "Thymine bases are changed to uracil so that the mRNA can enter the nucleus."], "explain": "Pre-mRNA is processed before it leaves the nucleus. <b>Introns<\/b> (noncoding) are removed and <b>exons<\/b> (coding) are joined (splicing). A 5&prime; cap and poly-A tail are also added.", "html": null, "diagram": null}, {"sec": "u5", "type": "multi", "bp": 49, "dok": 2, "text": "Select the TWO statements that correctly describe mRNA processing in eukaryotes.", "opts": ["A 5&prime; cap and a poly-A tail are added, which help protect the mRNA and help it work in translation.", "Introns are spliced out of the pre-mRNA and the exons are joined together.", "Processing happens in the cytoplasm at the ribosome.", "Processing changes the mRNA back into DNA before it leaves the nucleus.", "Prokaryotic cells splice their introns out in the nucleus."], "correct": [0, 1], "explain": "Processing happens in the nucleus (eukaryotes): capping, adding a poly-A tail, and splicing out introns. The finished mRNA then goes to the cytoplasm.", "html": null}, {"sec": "u5", "type": "mc", "bp": 50, "dok": 3, "text": "A drug blocks the nuclear pores so that mRNA cannot leave the nucleus. Which process stops first?", "opts": ["Translation, because the ribosomes in the cytoplasm no longer receive mRNA.", "Transcription, because mRNA is made in the cytoplasm.", "DNA replication, because DNA polymerase needs mRNA.", "Transcription and translation both stop immediately because they use the same enzyme."], "explain": "The central dogma: DNA &rarr; RNA (transcription, in the nucleus) &rarr; protein (translation, at ribosomes in the cytoplasm). Blocking mRNA export cuts off translation first; transcription continues in the nucleus.", "html": null, "diagram": null}, {"sec": "u5", "type": "drop", "bp": 52, "dok": 1, "text": "Put the ribosome sites in order for one tRNA.", "parts": ["A new tRNA carrying an amino acid enters the ribosome at the ", ["A site", "P site", "E site"], ", moves to the ", ["P site", "A site", "E site"], " when the ribosome shifts one codon along the mRNA, and then leaves from the ", ["E site", "A site", "P site"], "."], "explain": "The tRNA path through the ribosome is <b>A<\/b> (arrives) &rarr; <b>P<\/b> (holds the growing chain) &rarr; <b>E<\/b> (exits).", "html": null}, {"sec": "u5", "type": "drop", "bp": 53, "dok": 2, "text": "Match each type of RNA to its job.", "parts": ["mRNA ", ["carries the genetic message from the nucleus to the ribosome", "is a structural part of the ribosome", "carries amino acids to the ribosome"], "; rRNA ", ["is a structural part of the ribosome", "carries the genetic message from the nucleus to the ribosome", "carries amino acids to the ribosome"], "; tRNA ", ["carries amino acids to the ribosome", "carries the genetic message from the nucleus to the ribosome", "is a structural part of the ribosome"], "."], "explain": "<b>mRNA<\/b> = message. <b>rRNA<\/b> = part of the ribosome. <b>tRNA<\/b> = brings the amino acids.", "html": null}, {"sec": "u5", "type": "mc", "bp": 54, "dok": 2, "text": "The template strand of a gene reads 3&prime;-TAC GAA CCC TTT ACT-5&prime;. Which sequence of amino acids is made?", "opts": ["Met &ndash; Leu &ndash; Gly &ndash; Lys", "Tyr &ndash; Glu &ndash; Pro &ndash; Phe &ndash; Thr", "Met &ndash; Leu &ndash; Gly &ndash; Lys &ndash; Thr", "Ser &ndash; Lys &ndash; Gly &ndash; Phe &ndash; Val"], "explain": "Transcribe: the template 3&prime;-TAC GAA CCC TTT ACT-5&prime; gives mRNA 5&prime;-AUG CUU GGG AAA UGA-3&prime;. Translate: AUG = Met, CUU = Leu, GGG = Gly, AAA = Lys, UGA = stop. The protein is Met&ndash;Leu&ndash;Gly&ndash;Lys.", "html": null, "diagram": null}, {"sec": "u5", "type": "mc", "bp": 55, "dok": 2, "text": "A gene's mRNA normally reads 5&prime;-AUG GAA CAA UCC GAU UAG-3&prime; (Met&ndash;Glu&ndash;Gln&ndash;Ser&ndash;Asp&ndash;stop). A mutation changes the first base of the third codon from C to U. What is the most likely consequence?", "opts": ["A premature stop codon produces a short protein, Met&ndash;Glu.", "There is no change, because the new codon codes for the same amino acid.", "A frameshift changes every amino acid after the third codon.", "The protein is longer, because the stop codon is lost."], "explain": "CAA changes to UAA, which is a <b>stop codon<\/b>. Translation ends early, giving only Met&ndash;Glu. This is a <b>nonsense<\/b> substitution. It is not a frameshift, because no bases were added or removed.", "html": null, "diagram": null}, {"sec": "u5", "type": "multi", "bp": 60, "dok": 2, "text": "Select the TWO statements that correctly describe point mutations.", "opts": ["A single-base insertion or deletion can shift the reading frame and change every amino acid after it.", "A substitution can be silent if the new codon still codes for the same amino acid.", "A substitution always causes a frameshift.", "A mutation in DNA changes the protein only if it happens in the ribosome.", "Insertions never change the protein, because the genetic code is redundant."], "correct": [0, 1], "explain": "Insertions and deletions of one or two bases <b>shift the reading frame<\/b>. A substitution changes one base and may change one amino acid, make a stop codon, or be silent.", "html": null}, {"sec": "u5", "type": "mc", "bp": 57, "dok": 3, "text": "A mutation changes the DNA of a gene's promoter so that RNA polymerase can no longer bind. Which effect is most likely?", "opts": ["Little or no mRNA is made from the gene, so less of its protein is produced.", "The mRNA is made, but it contains the wrong amino acids.", "The gene is replicated more often.", "The mRNA is made, but the ribosome cannot attach, so it is never translated."], "explain": "The <b>promoter<\/b> is where RNA polymerase binds to start transcription. If it cannot bind, transcription is reduced, so less mRNA and less protein are made.", "html": null, "diagram": null}, {"sec": "u5", "type": "mc", "bp": 56, "dok": 2, "text": "Which statement correctly compares DNA and RNA in gene expression?", "opts": ["DNA has deoxyribose and thymine and stays in the nucleus; mRNA has ribose and uracil and carries the message to the ribosome.", "DNA has ribose and uracil and stays in the nucleus; mRNA has deoxyribose and thymine and carries the message to the ribosome.", "DNA is single-stranded and leaves the nucleus; mRNA is double-stranded and stays in the nucleus.", "DNA and mRNA both have thymine, but only mRNA has a phosphate group."], "explain": "DNA: deoxyribose, A/T/C/G, double-stranded, stays in the nucleus. RNA: ribose, uses uracil instead of thymine, single-stranded, and mRNA travels to the ribosome.", "html": null, "diagram": null}];
+var SECS=[["all","All units"],["u1","Unit 1"],["u2","Unit 2"],["u3","Unit 3"],["u4","Unit 4"],["u5","Unit 5"]];
+var Q = ALLQ.slice(), idx = 0, score = 0, answered = false, missed = [], currentSec = 'all';
+var LET=['A','B','C','D','E'];
+function $(id){ return document.getElementById(id); }
+function shuf(n){ var a=[],i,j,t; for(i=0;i<n;i++) a.push(i); for(i=n-1;i>0;i--){ j=Math.floor(Math.random()*(i+1)); t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function optBtn(letter, html, onclick){ var b=document.createElement('button'); b.className='opt'; b.innerHTML='<span class="letter">'+letter+'</span><span>'+html+'</span>'; b.addEventListener('click', onclick); return b; }
+function finish(ok, q){
+  answered = true; if(ok) score++; else missed.push(q);
+  $('scoreLive').textContent = 'Score: '+score;
+  var ex=$('explain'); ex.innerHTML='<b>'+(ok?'Correct. ':'Not quite. ')+'</b>'+q.explain; ex.classList.add('show');
+  $('btnNext').disabled=false; $('btnCheck').style.display='none';
+}
+function showCheck(on){ var b=$('btnCheck'); b.style.display='inline-block'; b.disabled=!on; }
+
+function rMC(q){
+  var wrap=$('optsWrap'), order=shuf(q.opts.length), btns=[];
+  order.forEach(function(orig,i){
+    var b=optBtn(LET[i], q.opts[orig], function(){
+      if(answered) return;
+      btns.forEach(function(x,pos){ var o=order[pos]; x.classList.add('locked'); if(o===0) x.classList.add('correct'); else if(o===orig) x.classList.add('incorrect'); else x.classList.add('dim'); });
+      finish(orig===0, q);
+    });
+    btns.push(b); wrap.appendChild(b);
+  });
+}
+function rMulti(q){
+  var wrap=$('optsWrap'), order=shuf(q.opts.length), btns=[], sel={};
+  var hint=document.createElement('p'); hint.className='hint'; hint.textContent='Select exactly two answers, then press Check answer.'; wrap.appendChild(hint);
+  function count(){ return Object.keys(sel).length; }
+  order.forEach(function(orig,i){
+    var b=optBtn(LET[i], q.opts[orig], function(){
+      if(answered) return;
+      if(sel[orig]){ delete sel[orig]; b.classList.remove('sel'); }
+      else if(count()<2){ sel[orig]=true; b.classList.add('sel'); }
+      showCheck(count()===2);
+    });
+    btns.push(b); wrap.appendChild(b);
+  });
+  showCheck(false);
+  $('btnCheck').onclick=function(){
+    if(answered || count()!==2) return;
+    var ok=true;
+    btns.forEach(function(x,pos){
+      var o=order[pos], good=q.correct.indexOf(o)>-1, chosen=!!sel[o];
+      x.classList.add('locked'); x.classList.remove('sel');
+      if(good) x.classList.add('correct'); else if(chosen) x.classList.add('incorrect'); else x.classList.add('dim');
+      if(good!==chosen) ok=false;
+    });
+    finish(ok, q);
+  };
+}
+function rDrop(q){
+  var wrap=$('optsWrap'), box=document.createElement('div'); box.className='dropsent'; var sels=[];
+  q.parts.forEach(function(p){
+    if(typeof p==='string'){ var s=document.createElement('span'); s.innerHTML=p; box.appendChild(s); }
+    else {
+      var sel=document.createElement('select'); var ph=document.createElement('option'); ph.value='-1'; ph.textContent='choose…'; sel.appendChild(ph);
+      shuf(p.length).forEach(function(orig){ var o=document.createElement('option'); o.value=String(orig); o.innerHTML=p[orig]; sel.appendChild(o); });
+      sel._answer=p[0];
+      sel.addEventListener('change', function(){ if(!answered) showCheck(sels.every(function(s){return s.value!=='-1';})); });
+      sels.push(sel); box.appendChild(sel);
+    }
+  });
+  wrap.appendChild(box); showCheck(false);
+  $('btnCheck').onclick=function(){
+    if(answered) return; var ok=true;
+    sels.forEach(function(s){
+      var good = s.value==='0'; s.disabled=true; s.classList.add(good?'good':'bad');
+      if(!good){ ok=false; var f=document.createElement('span'); f.className='fix'; f.innerHTML='('+s._answer+')'; s.parentNode.insertBefore(f, s.nextSibling); }
+    });
+    finish(ok, q);
+  };
+}
+function rTwo(q){
+  var wrap=$('optsWrap'), groups=[], chosen=[null,null];
+  [q.a,q.b].forEach(function(p,gi){
+    var lab=document.createElement('div'); lab.className='partlab'; lab.textContent='Part '+(gi?'B':'A'); wrap.appendChild(lab);
+    var pq=document.createElement('p'); pq.className='partq'; pq.innerHTML=p[0]; wrap.appendChild(pq);
+    var order=shuf(p[1].length), btns=[];
+    order.forEach(function(orig,i){
+      var b=optBtn(LET[i], p[1][orig], function(){
+        if(answered) return; chosen[gi]=orig;
+        btns.forEach(function(x){ x.classList.remove('sel'); }); b.classList.add('sel');
+        showCheck(chosen[0]!==null && chosen[1]!==null);
+      });
+      btns.push(b); wrap.appendChild(b);
+    });
+    groups.push({btns:btns, order:order});
+  });
+  showCheck(false);
+  $('btnCheck').onclick=function(){
+    if(answered || chosen[0]===null || chosen[1]===null) return; var ok=true;
+    groups.forEach(function(g,gi){
+      g.btns.forEach(function(x,pos){
+        var o=g.order[pos]; x.classList.add('locked'); x.classList.remove('sel');
+        if(o===0) x.classList.add('correct'); else if(o===chosen[gi]) x.classList.add('incorrect'); else x.classList.add('dim');
+      });
+      if(chosen[gi]!==0) ok=false;
+    });
+    finish(ok, q);
+  };
+}
+function render(){
+  var q=Q[idx];
+  $('qNum').textContent=idx+1; $('qTotal').textContent=Q.length;
+  $('scoreLive').textContent='Score: '+score;
+  $('progressFill').style.width=Math.round((idx/Q.length)*100)+'%';
+  $('qKicker').textContent=UNITLAB[q.sec]+' · '+TYPELAB[q.type]+' · DOK '+q.dok;
+  $('qText').innerHTML=q.text;
+  var dWrap=$('diagramWrap');
+  if(q.diagram && DIAGQ[q.diagram]){ dWrap.style.display='block'; dWrap.innerHTML=DIAGQ[q.diagram](); }
+  else if(q.html){ dWrap.style.display='block'; dWrap.innerHTML='<div class="tbl-wrap">'+q.html+'</div>'; }
+  else { dWrap.style.display='none'; dWrap.innerHTML=''; }
+  $('optsWrap').innerHTML=''; $('explain').classList.remove('show'); $('explain').textContent='';
+  $('btnNext').disabled=true; $('btnCheck').style.display='none'; $('btnCheck').onclick=null; answered=false;
+  ({mc:rMC,multi:rMulti,drop:rDrop,two:rTwo})[q.type](q);
+}
+function ansText(q){
+  if(q.type==='mc') return q.opts[0];
+  if(q.type==='multi') return q.correct.map(function(i){return q.opts[i];}).join(' / ');
+  if(q.type==='drop') return q.parts.filter(function(p){return typeof p!=='string';}).map(function(p){return p[0];}).join(', ');
+  return 'A: '+q.a[1][0]+' — B: '+q.b[1][0];
+}
+function nextQuestion(){ if(idx<Q.length-1){ idx++; render(); } else { showResults(); } }
+function showResults(){
+  $('quizArea').style.display='none'; $('resultsArea').style.display='block';
+  $('finalScore').textContent=score+' / '+Q.length;
+  var pct=Math.round((score/Q.length)*100), msg;
+  if(pct===100) msg='Perfect score — locked in.';
+  else if(pct>=80) msg='Strong work. Review the missed ones below and you\'ve got it.';
+  else if(pct>=60) msg='Good start — a few gaps to close. Check the missed questions below.';
+  else msg='Worth another pass through the Midterm Gap Guide before the next round.';
+  $('finalMsg').textContent=msg+' ('+pct+'%)';
+  var list=$('missedList'); list.innerHTML='';
+  if(missed.length===0){ var li=document.createElement('li'); li.textContent='No missed questions — nice.'; list.appendChild(li); }
+  else missed.forEach(function(q){ var li=document.createElement('li'); li.innerHTML='<b>'+q.text+'</b>Correct answer: '+ansText(q); list.appendChild(li); });
+}
+function startSec(k){
+  currentSec=k;
+  Q = k==='all' ? ALLQ.slice() : ALLQ.filter(function(x){return x.sec===k;});
+  idx=0; score=0; missed=[]; answered=false;
+  $('resultsArea').style.display='none'; $('quizArea').style.display='block';
+  var label=k==='all' ? 'all five units' : UNITLAB[k];
+  $('heroSub').textContent=Q.length+' questions · '+label+'. Question types follow the teacher\'s midterm blueprint: multiple choice, select TWO, dropdown and two-part items, about 10% recall, 55% skills and 35% strategic thinking. Answer order shuffles every time.';
+  Array.prototype.forEach.call($('secPicker').children, function(b){ b.classList.toggle('active', b.dataset.k===k); });
+  render();
+}
+$('btnNext').addEventListener('click', nextQuestion);
+$('btnRetake').addEventListener('click', function(){ startSec(currentSec); });
+(function(){ var p=$('secPicker');
+  SECS.forEach(function(s){ var n = s[0]==='all'?ALLQ.length:ALLQ.filter(function(x){return x.sec===s[0];}).length; var b=document.createElement('button'); b.textContent=s[1]+' ('+n+')'; b.dataset.k=s[0]; b.onclick=function(){startSec(s[0]);}; p.appendChild(b); });
+})();
+startSec('all');
+</script>
+</body>
+</html>
