@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midterm Practice: Geometry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBFAF7;
+    --grid-line: rgba(28,43,74,0.055);
+    --ink: #1C2B4A;
+    --text: #2B3648;
+    --text-soft: #64707F;
+    --blue: #2E86AB;
+    --blue-soft: #E9F3F8;
+    --amber: #D98A2B;
+    --amber-soft: #FCF1DE;
+    --coral: #D65A5A;
+    --coral-soft: #FBEBEB;
+    --teal: #2C9C82;
+    --teal-soft: #E6F5F0;
+    --violet: #7C5CBF;
+    --violet-soft: #EFE9F8;
+    --card-bg: #FFFFFF;
+    --border: #E4E0D4;
+    --gray: #94A0AD;
+    --gray-line: #CBD3DC;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; color: var(--ink); }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 80px; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; }
+  .back-link:hover { color: var(--blue); }
+
+  .hero { background: var(--ink); border-radius: 18px; padding: 26px 28px; color: #fff; margin-bottom: 22px; }
+  .hero h1 { color: #fff; font-size: 1.7rem; margin: 0 0 6px; }
+  .hero p { margin: 0; color: #C8D3E0; font-size: 0.96rem; max-width: 52ch; }
+
+  .statline { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-soft); margin-bottom: 8px; }
+  .statline b { color: var(--ink); }
+  .progress-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
+  .progress-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.25s ease; }
+
+  .qcard {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px;
+    padding: 26px 28px; box-shadow: 0 4px 18px rgba(28,43,74,0.06);
+  }
+  .qkicker { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--blue); margin: 0 0 8px; }
+  .qtext { font-size: 1.1rem; font-weight: 700; color: var(--ink); line-height: 1.35; margin: 0 0 16px; }
+  .diagram-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 6px; margin-bottom: 18px; }
+  .diagram-wrap svg { display: block; width: 100%; height: auto; max-height: 270px; }
+
+  .opt {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; text-align: left; font-family: 'Inter', sans-serif; font-size: 0.96rem; font-weight: 600;
+    color: var(--ink); background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 10px; cursor: pointer; transition: all 0.15s ease;
+  }
+  .opt:hover:not(.locked) { border-color: var(--blue); background: var(--blue-soft); }
+  .opt .letter {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 999px; border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; color: var(--text-soft);
+  }
+  .opt.correct { border-color: var(--teal); background: var(--teal-soft); }
+  .opt.correct .letter { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .opt.incorrect { border-color: var(--coral); background: var(--coral-soft); }
+  .opt.incorrect .letter { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .opt.locked { cursor: default; }
+  .opt.dim { opacity: 0.55; }
+
+  .explain {
+    display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+    background: var(--blue-soft); color: var(--ink); font-size: 0.9rem; line-height: 1.45;
+  }
+  .explain.show { display: block; }
+  .explain b { color: var(--blue); }
+
+  .qcontrols { display: flex; justify-content: flex-end; margin-top: 18px; }
+  .btn {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.92rem;
+    border: 1px solid var(--ink); background: var(--ink); color: #fff;
+    border-radius: 10px; padding: 11px 20px; cursor: pointer; transition: opacity 0.15s ease;
+  }
+  .btn:hover { opacity: 0.88; }
+  .btn:disabled { opacity: 0.35; cursor: default; }
+  .btn.ghost { background: var(--card-bg); color: var(--ink); }
+
+  /* results screen */
+  .results { text-align: center; }
+  .score-big { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 3rem; color: var(--ink); margin: 6px 0; }
+  .score-msg { font-size: 1rem; color: var(--text-soft); margin-bottom: 22px; }
+  .missed-list { text-align: left; margin: 20px 0; padding: 0; list-style: none; }
+  .missed-list li { padding: 10px 0; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--text-soft); }
+  .missed-list li b { color: var(--ink); display: block; margin-bottom: 2px; }
+
+  @media (max-width: 480px) {
+    .qtext { font-size: 1.02rem; }
+  }
+  .sec-picker{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+  .sec-picker button{font:600 0.8rem Inter,sans-serif;border:1.5px solid var(--border);background:var(--card-bg);color:var(--text-soft);padding:7px 11px;border-radius:999px;cursor:pointer}
+  .sec-picker button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  .dtable{border-collapse:collapse;width:100%;font-size:0.84rem;margin:4px 0}
+  .dtable th,.dtable td{border:1px solid var(--border);padding:6px 8px;text-align:center}
+  .dtable th{background:var(--blue-soft);color:var(--ink);font-weight:700}
+  .dtable td:first-child,.dtable th:first-child{text-align:left}
+  .tbl-wrap{overflow-x:auto}
+  .opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+  .opt.sel .letter{background:var(--blue);border-color:var(--blue);color:#fff}
+  .partlab{font:700 0.72rem 'Space Grotesk',sans-serif;color:var(--blue);text-transform:uppercase;letter-spacing:0.03em;margin:16px 0 6px}
+  .partq{font-size:1rem;font-weight:700;color:var(--ink);margin:0 0 10px;line-height:1.35}
+  .dropsent{font-size:1.02rem;line-height:2.3;color:var(--ink);font-weight:500}
+  .dropsent select{font:600 0.92rem Inter,sans-serif;border:1.5px solid var(--border);border-radius:8px;padding:5px 8px;background:#fff;color:var(--ink);margin:0 3px;max-width:100%}
+  .dropsent select.good{border-color:var(--teal);background:var(--teal-soft)}
+  .dropsent select.bad{border-color:var(--coral);background:var(--coral-soft)}
+  .fix{color:var(--teal);font-weight:700;font-size:0.82rem;margin-right:3px}
+  .hint{font-size:0.8rem;color:var(--text-soft);margin:-8px 0 12px}
+  .bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:10px;border:1.5px dashed var(--border);border-radius:12px;min-height:48px;background:#fff}
+  .chip2{font:600 0.88rem Inter,sans-serif;border:1.5px solid var(--blue);background:var(--blue-soft);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:grab;text-align:left}
+  .chip2.sel{background:var(--blue);color:#fff}
+  .slotrow{display:flex;align-items:center;gap:10px;margin:0 0 8px;flex-wrap:wrap}
+  .slotlab{flex:1 1 220px;font-weight:600;color:var(--ink);font-size:0.95rem}
+  .slotbox{flex:1 1 220px;min-height:42px;border:1.5px dashed var(--gray-line);border-radius:10px;padding:5px;display:flex;align-items:center;background:#fff}
+  .slotbox.over{border-color:var(--blue);background:var(--blue-soft)}
+  .slotbox.good{border-style:solid;border-color:var(--teal);background:var(--teal-soft)}
+  .slotbox.bad{border-style:solid;border-color:var(--coral);background:var(--coral-soft)}
+  .slotbox .ph{color:var(--text-soft);font-size:0.8rem;padding-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="geometry.html">&larr; Back to Geometry</a>
+  <div class="hero">
+    <h1>Geometry Midterm Practice</h1>
+    <p id="heroSub"></p>
+  </div>
+  <div class="sec-picker" id="secPicker"></div>
+  <div id="quizArea">
+    <div class="statline">
+      <span>Question <b id="qNum">1</b> of <b id="qTotal">1</b></span>
+      <span id="scoreLive">Score: 0</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="qcard">
+      <p class="qkicker" id="qKicker"></p>
+      <p class="qtext" id="qText"></p>
+      <div class="diagram-wrap" id="diagramWrap" style="display:none;"></div>
+      <div id="optsWrap"></div>
+      <div class="explain" id="explain"></div>
+      <div class="qcontrols"><button class="btn ghost" id="btnCheck" style="display:none;margin-right:8px" disabled>Check answer</button><button class="btn" id="btnNext" disabled>Next Question &rarr;</button></div>
+    </div>
+  </div>
+  <div id="resultsArea" style="display:none;">
+    <div class="qcard results">
+      <p class="qkicker">Quiz complete</p>
+      <div class="score-big" id="finalScore">0 / 0</div>
+      <p class="score-msg" id="finalMsg"></p>
+      <ul class="missed-list" id="missedList"></ul>
+      <button class="btn" id="btnRetake">Retake Quiz</button>
+    </div>
+  </div>
+</div>
+<script>
+function svg(inner, vb, h) { return '<svg viewBox="'+vb+'" width="100%" height="'+(h||180)+'" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>'; }
+function lineEl(x1,y1,x2,y2,color,w,dash){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="5 4"':'')+'/>'; }
+function dot(x,y,color,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'" fill="'+(color||'var(--ink)')+'"/>'; }
+function txt(x,y,s,color,size,weight,anchor){ return '<text x="'+x+'" y="'+y+'" fill="'+(color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="'+(size||13)+'" font-weight="'+(weight||700)+'" text-anchor="'+(anchor||'middle')+'">'+s+'</text>'; }
+function poly(pts,color,w,fill){ return '<polygon points="'+pts+'" fill="'+(fill||'none')+'" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linejoin="round"/>'; }
+function ellipseEl(cx,cy,rx,ry,fill,stroke,w){ return '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function circleEl(cx,cy,r,fill,stroke,w){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'"/>'; }
+function rectEl(x,y,w,h,rx,fill,stroke,sw){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(sw||2.5)+'"/>'; }
+function pathEl(d,stroke,w,fill,dash){ return '<path d="'+d+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'var(--ink)')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"'+(dash?' stroke-dasharray="4 3"':'')+'/>'; }
+function wavy(x1,y1,x2,y2,amp,cycles,color,w){
+  var n=28, pts=[];
+  var dx=x2-x1, dy=y2-y1, len=Math.sqrt(dx*dx+dy*dy)||1;
+  var ux=dx/len, uy=dy/len, px=-uy, py=ux;
+  for(var i=0;i<=n;i++){
+    var t=i/n;
+    var bx=x1+dx*t, by=y1+dy*t;
+    var off=Math.sin(t*Math.PI*2*cycles)*amp;
+    pts.push((bx+px*off).toFixed(1)+','+(by+py*off).toFixed(1));
+  }
+  return '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(color||'var(--ink)')+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round"/>';
+}
+/* ---- Coordinate grid with several figures (original helper for Unit 4) ----
+   opts: {min,max,h, shapes:[{pts,labels,color,dash}], lines:[{a:[x,y],b:[x,y],color,label}], points:[{p,label,color}]} */
+function gridPlot(opts){
+  var min=(opts.min!==undefined)?opts.min:-7, max=(opts.max!==undefined)?opts.max:7;
+  var u=16, pad=16, n=max-min, size=n*u+pad*2;
+  function X(x){ return pad+(x-min)*u; } function Y(y){ return pad+(max-y)*u; }
+  var s='';
+  for(var i=min;i<=max;i++){
+    s+='<line x1="'+X(i)+'" y1="'+Y(min)+'" x2="'+X(i)+'" y2="'+Y(max)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(i)+'" x2="'+X(max)+'" y2="'+Y(i)+'" stroke="var(--gray-line, #CBD3DC)" stroke-width="0.7"/>';
+  }
+  if(min<0&&max>0){
+    s+='<line x1="'+X(0)+'" y1="'+Y(min)+'" x2="'+X(0)+'" y2="'+Y(max)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+    s+='<line x1="'+X(min)+'" y1="'+Y(0)+'" x2="'+X(max)+'" y2="'+Y(0)+'" stroke="var(--gray, #94A0AD)" stroke-width="1.6"/>';
+  }
+  (opts.lines||[]).forEach(function(L){
+    s+='<line x1="'+X(L.a[0])+'" y1="'+Y(L.a[1])+'" x2="'+X(L.b[0])+'" y2="'+Y(L.b[1])+'" stroke="'+(L.color||'var(--violet)')+'" stroke-width="2" stroke-dasharray="6 4"/>';
+    if(L.label) s+='<text x="'+(X(L.b[0])+(L.dx||-4))+'" y="'+(Y(L.b[1])+(L.dy||12))+'" fill="'+(L.color||'var(--violet)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" text-anchor="end">'+L.label+'</text>';
+  });
+  (opts.shapes||[]).forEach(function(sh){
+    var col=sh.color||'var(--blue)';
+    var ptsStr=sh.pts.map(function(p){return X(p[0])+','+Y(p[1]);}).join(' ');
+    s+=(sh.pts.length>2?'<polygon points="'+ptsStr+'" fill="'+(sh.fill||'none')+'" fill-opacity="0.18"':'<polyline points="'+ptsStr+'" fill="none"')+' stroke="'+col+'" stroke-width="2.6" stroke-linejoin="round"'+(sh.dash?' stroke-dasharray="6 4"':'')+'/>';
+    var cx=0,cy=0; sh.pts.forEach(function(p){cx+=p[0];cy+=p[1];}); cx/=sh.pts.length; cy/=sh.pts.length;
+    sh.pts.forEach(function(p,i){
+      s+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="3.4" fill="'+col+'"/>';
+      if(sh.labels&&sh.labels[i]){
+        var dx=p[0]-cx, dy=p[1]-cy, L=Math.sqrt(dx*dx+dy*dy)||1;
+        s+='<text x="'+(X(p[0])+dx/L*13)+'" y="'+(Y(p[1])-dy/L*13+5)+'" fill="'+col+'" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" text-anchor="middle">'+sh.labels[i]+'</text>';
+      }
+    });
+  });
+  (opts.points||[]).forEach(function(P){
+    s+='<circle cx="'+X(P.p[0])+'" cy="'+Y(P.p[1])+'" r="4" fill="'+(P.color||'var(--ink)')+'"/>';
+    if(P.label) s+='<text x="'+(X(P.p[0])+8)+'" y="'+(Y(P.p[1])-7)+'" fill="'+(P.color||'var(--ink)')+'" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700">'+P.label+'</text>';
+  });
+  return '<svg viewBox="0 0 '+size+' '+size+'" width="100%" height="'+(opts.h||230)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+}
+
+function arrowTo(x1,y1,x2,y2,color,w){
+  var dx=x2-x1, dy=y2-y1, L=Math.sqrt(dx*dx+dy*dy)||1, ux=dx/L, uy=dy/L, px=-uy, py=ux, h=9;
+  var bx=x2-ux*h, by=y2-uy*h;
+  return lineEl(x1,y1,bx,by,color,w||2.5) + poly(x2+','+y2+' '+(bx+px*5)+','+(by+py*5)+' '+(bx-px*5)+','+(by-py*5),color,1.5,color);
+}
+function hexagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<6;i++){ var a=Math.PI/3*i+Math.PI/6; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function pentagon(cx,cy,r,fill,stroke){
+  var p=[]; for(var i=0;i<5;i++){ var a=-Math.PI/2+2*Math.PI/5*i; p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)); }
+  return poly(p.join(' '),stroke,2.2,fill);
+}
+function phos(x,y){ return circleEl(x,y,13,'var(--amber-soft)','var(--amber)',2.2) + txt(x,y+4,'P','var(--amber)',11,700); }
+function carbons(x,y,n,color){ var s=''; for(var i=0;i<n;i++) s+=circleEl(x+i*13,y,5.5,'var(--card-bg)',color||'var(--ink)',1.6); return s; }
+
+
+function xmark(x,y,c,s){ s=s||6; return lineEl(x-s,y-s*1.1,x+s,y+s*1.1,c||'var(--blue)',3)+lineEl(x+s,y-s*1.1,x-s,y+s*1.1,c||'var(--blue)',3); }
+function sect(cx,cy,r,a1,a2,fill,stroke){
+  function p(a){ var t=a*Math.PI/180; return (cx+r*Math.sin(t)).toFixed(1)+','+(cy-r*Math.cos(t)).toFixed(1); }
+  var large=(a2-a1)>180?1:0;
+  return '<path d="M'+cx+','+cy+' L'+p(a1)+' A'+r+','+r+' 0 '+large+' 1 '+p(a2)+' Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2" stroke-linejoin="round"/>';
+}
+function polar(cx,cy,r,a){ var t=a*Math.PI/180; return [cx+r*Math.sin(t), cy-r*Math.cos(t)]; }
+
+/* binary fission */
+
+function diagDogma(){
+  var i = rectEl(14,40,92,44,10,'var(--blue-soft)','var(--blue)',2.2) + txt(60,67,'DNA','var(--blue)',15,700)
+    + rectEl(164,40,92,44,10,'var(--amber-soft)','var(--amber)',2.2) + txt(210,67,'mRNA','var(--amber)',15,700)
+    + rectEl(314,40,92,44,10,'var(--teal-soft)','var(--teal)',2.2) + txt(360,67,'protein','var(--teal)',15,700)
+    + arrowTo(108,62,162,62,'var(--ink)',2.5) + arrowTo(258,62,312,62,'var(--ink)',2.5)
+    + txt(135,50,'transcription','var(--ink)',9.5,700) + txt(285,50,'translation','var(--ink)',9.5,700)
+    + txt(135,100,'nucleus','var(--text-soft)',9.5,600) + txt(285,100,'ribosome (cytoplasm)','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 120',140);
+}
+function diagTx(){
+  var t='TACGCT', m='AUGCGA', i='', x0=70, dx=34;
+  i += txt(30,36,'DNA','var(--blue)',10,700) + txt(30,48,'template','var(--blue)',8.5,600);
+  i += txt(30,106,'mRNA','var(--amber)',10,700);
+  for(var k=0;k<6;k++){
+    var x=x0+k*dx;
+    i += rectEl(x-13,26,26,26,5,'var(--blue-soft)','var(--blue)',1.8) + txt(x,44,t[k],'var(--blue)',14,700);
+    i += lineEl(x,53,x,78,'var(--gray-line)',1.6,true);
+    i += rectEl(x-13,80,26,26,5,'var(--amber-soft)','var(--amber)',1.8) + txt(x,98,m[k],'var(--amber)',14,700);
+  }
+  i += ellipseEl(x0+5*dx+46,66,34,30,'none','var(--coral)',2) + txt(x0+5*dx+46,63,'RNA','var(--coral)',9,700) + txt(x0+5*dx+46,74,'polymerase','var(--coral)',9,700);
+  i += txt(180,128,'A pairs with U, T with A, C with G, G with C','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 136',150);
+}
+function diagFrame(){
+  var a=['THE','RED','FOX','SAW'], b=['THE','EDF','OXS','AWT'], i='';
+  i += txt(20,30,'original','var(--text-soft)',9.5,700,'start') + txt(20,86,'delete the R','var(--coral)',9.5,700,'start');
+  for(var k=0;k<4;k++){
+    var x=118+k*70;
+    i += rectEl(x-30,14,60,26,6,'var(--teal-soft)','var(--teal)',1.8) + txt(x,32,a[k],'var(--ink)',14,700);
+    i += rectEl(x-30,70,60,26,6,(k===0?'var(--teal-soft)':'var(--coral-soft)'),(k===0?'var(--teal)':'var(--coral)'),1.8) + txt(x,88,b[k],'var(--ink)',14,700);
+  }
+  i += txt(210,124,'every group of 3 after the change is different','var(--text-soft)',9.5,600);
+  return svg(i,'0 0 420 134',148);
+}
+
+
+function diagRxn(){
+  var s='';
+  s+=lineEl(40,12,40,150,'var(--gray)',2)+lineEl(40,150,300,150,'var(--gray)',2);
+  s+=txt(48,24,'Energy','var(--text-soft)',11,600,'start')+txt(300,166,'Reaction progress','var(--text-soft)',11,600,'end');
+  s+=pathEl('M50 75 L95 75 C120 75 128 28 155 28 C182 28 190 118 215 118 L275 118','var(--coral)',3);
+  s+=pathEl('M50 75 L95 75 C120 75 128 55 155 55 C182 55 190 118 215 118 L275 118','var(--teal)',3,'none',true);
+  s+=txt(72,67,'Reactants','var(--ink)',11,700,'middle')+txt(246,111,'Products','var(--ink)',11,700,'middle');
+  s+=txt(155,20,'Without enzyme','var(--coral)',11,700,'middle')+txt(205,60,'With enzyme','var(--teal)',11,700,'start');
+  return svg(s,'0 0 320 175',175);
+}
+var DIAGQ = {rxn:diagRxn};
+var UNITLAB = {u1:'Unit 1 · Polynomials & Basics',u2:'Unit 2 · Proofs',u3:'Unit 3 · Quadrilaterals',u4:'Unit 4 · Transformations',u5:'Unit 5 · Congruent Triangles',u6:'Unit 6 · Similarity'};
+var TYPELAB = {mc:'Multiple choice',multi:'Select TWO',drop:'Dropdown',two:'Two-part',match:'Drag and drop'};
+var ALLQ = [{"sec": "u1", "type": "mc", "kicker": "1.1 Standard Form", "text": "Write 3x + 5x⁴ − 7 + 2x² in standard form.", "opts": ["5x⁴ + 2x² + 3x − 7", "−7 + 3x + 2x² + 5x⁴", "5x⁴ + 3x + 2x² − 7", "2x² + 3x + 5x⁴ − 7"], "explain": "Highest exponent first, descending: 5x⁴ + 2x² + 3x − 7."}, {"sec": "u1", "type": "mc", "kicker": "1.1 Degree", "text": "What is the degree of 4a²b³ − 2ab + 9, and what is it called?", "opts": ["5, quintic", "3, cubic", "2, quadratic", "6, not named"], "explain": "Add the exponents within a term: a²b³ has 2 + 3 = 5. Degree 5 = quintic."}, {"sec": "u1", "type": "mc", "kicker": "1.1 Leading Coefficient", "text": "What is the leading coefficient of 6 − 2y + 8y³ − y⁵?", "opts": ["−1", "6", "8", "5"], "explain": "Standard form is −y⁵ + 8y³ − 2y + 6, so the leading coefficient is −1."}, {"sec": "u1", "type": "mc", "kicker": "1.1 Classifying", "text": "Classify 7m³ − 4m by number of terms and by degree.", "opts": ["Binomial, cubic", "Trinomial, cubic", "Binomial, quadratic", "Monomial, cubic"], "explain": "Two terms = binomial. Highest exponent 3 = cubic."}, {"sec": "u1", "type": "mc", "kicker": "1.1 Adding", "text": "(4x² − 3x + 6) + (−x² + 8x − 10) =", "opts": ["3x² + 5x − 4", "5x² + 5x − 4", "3x² − 11x + 16", "3x² + 5x + 16"], "explain": "4x² − x² = 3x²; −3x + 8x = 5x; 6 − 10 = −4."}, {"sec": "u1", "type": "mc", "kicker": "1.2 Subtracting", "text": "If 3x² − 2x + 5 is subtracted from 7x² + 4x − 1, what is the result?", "opts": ["4x² + 6x − 6", "−4x² − 6x + 6", "4x² + 2x + 4", "10x² + 2x + 4"], "explain": "\"Subtracted from\" puts 7x² + 4x − 1 first: (7x² + 4x − 1) − (3x² − 2x + 5) = 4x² + 6x − 6."}, {"sec": "u1", "type": "mc", "kicker": "1.2 Distributing", "text": "−3x²(2x³ − x + 4) =", "opts": ["−6x⁵ + 3x³ − 12x²", "−6x⁶ + 3x² − 12x²", "−6x⁵ − 3x³ + 12x²", "6x⁵ + 3x³ − 12x²"], "explain": "Multiply coefficients and add exponents: −3·2 = −6, x²·x³ = x⁵; −3x²·(−x) = +3x³; −3x²·4 = −12x²."}, {"sec": "u1", "type": "mc", "kicker": "1.2 Box Method", "text": "(2x + 5)(x − 3) =", "opts": ["2x² − x − 15", "2x² + x − 15", "2x² − 11x − 15", "2x² − 15"], "explain": "2x² − 6x + 5x − 15 = 2x² − x − 15."}, {"sec": "u1", "type": "mc", "kicker": "1.2 Area", "text": "A rectangle has sides x + 6 and 2x − 1. What is its area?", "opts": ["2x² + 11x − 6", "6x + 10", "2x² − 6", "2x² + 13x − 6"], "explain": "(x + 6)(2x − 1) = 2x² − x + 12x − 6 = 2x² + 11x − 6. (6x + 10 is the perimeter.)"}, {"sec": "u1", "type": "mc", "kicker": "1.3 Algebraic Proof", "text": "In a proof, the step after \"5(x − 2) = 3x + 4\" is \"5x − 10 = 3x + 4\". What is the reason?", "opts": ["Distributive property", "Substitution", "Addition POE", "Reflexive property"], "explain": "Multiplying 5 through the parentheses is the distributive property."}, {"sec": "u1", "type": "mc", "kicker": "1.3 Algebraic Proof", "text": "Going from 5x − 10 = 3x + 4 to 2x − 10 = 4 uses which reason?", "opts": ["Subtraction POE", "Addition POE", "Division POE", "Transitive property"], "explain": "3x was subtracted from both sides."}, {"sec": "u1", "type": "mc", "kicker": "1.3 Properties", "text": "\"If a = b and b = c, then a = c\" is the:", "opts": ["Transitive property", "Symmetric property", "Reflexive property", "Substitution property"], "explain": "Transitive links two equalities through a shared middle."}, {"sec": "u1", "type": "mc", "kicker": "1.3 Properties", "text": "\"If a = b, then b = a\" is the:", "opts": ["Symmetric property", "Reflexive property", "Transitive property", "Division POE"], "explain": "Symmetric flips the two sides."}, {"sec": "u1", "type": "mc", "kicker": "1.3 Vocabulary", "text": "A statement that is accepted as true without proof is a:", "opts": ["Postulate", "Theorem", "Proof", "Definition"], "explain": "Postulates are accepted; theorems are proven."}, {"sec": "u1", "type": "mc", "kicker": "1.3 Literal Equations", "text": "Solve V = lwh for h.", "opts": ["h = V / (lw)", "h = V − lw", "h = lw / V", "h = Vlw"], "explain": "Divide both sides by lw."}, {"sec": "u1", "type": "mc", "kicker": "1.3 Literal Equations", "text": "Solve P = 2L + 2W for W.", "opts": ["W = (P − 2L) / 2", "W = P − 2L", "W = P / 2 − 2L", "W = (P + 2L) / 2"], "explain": "Subtract 2L, then divide by 2."}, {"sec": "u1", "type": "mc", "kicker": "1.3 Missing Side", "text": "A triangle's perimeter is 9x + 2. Two sides are 2x + 5 and 4x − 1. What is the third side?", "opts": ["3x − 2", "3x + 6", "15x + 6", "3x − 4"], "explain": "9x + 2 − (2x + 5) − (4x − 1) = 3x − 2."}, {"sec": "u1", "type": "mc", "kicker": "1.4 Factoring", "text": "Solve x² − 2x − 15 = 0.", "opts": ["x = 5 or x = −3", "x = −5 or x = 3", "x = 15 or x = −1", "x = 5 only"], "explain": "(x − 5)(x + 3) = 0."}, {"sec": "u1", "type": "mc", "kicker": "1.4 Factoring", "text": "What should you do FIRST to solve 4x² − 8x − 12 = 0 by factoring?", "opts": ["Factor out the GCF, 4", "Use the quadratic formula", "Take the square root of both sides", "Add 12 to both sides"], "explain": "Always check for a GCF: 4(x² − 2x − 3) = 0, giving x = 3 or x = −1."}, {"sec": "u1", "type": "mc", "kicker": "1.4 Square Root Method", "text": "Solve (x − 2)² = 25.", "opts": ["x = 7 or x = −3", "x = 7 only", "x = 27 or x = −23", "x = 3 or x = −7"], "explain": "x − 2 = ±5, so x = 7 or x = −3."}, {"sec": "u1", "type": "mc", "kicker": "1.4 Square Root Method", "text": "Solve x² = −9.", "opts": ["No real solution", "x = 3 or x = −3", "x = −3", "x = 81"], "explain": "No real number squared is negative."}, {"sec": "u1", "type": "mc", "kicker": "1.4 Completing the Square", "text": "To solve x² + 10x = 11 by completing the square, what number do you add to both sides?", "opts": ["25", "10", "100", "5"], "explain": "(b/2)² = (10/2)² = 25. Then (x + 5)² = 36, so x = 1 or x = −11."}, {"sec": "u1", "type": "mc", "kicker": "1.4 Quadratic Formula", "text": "Solve 2x² + 3x − 1 = 0 with the quadratic formula.", "opts": ["x = (−3 ± √17) / 4", "x = (3 ± √17) / 4", "x = (−3 ± √1) / 4", "x = (−3 ± √17) / 2"], "explain": "b² − 4ac = 9 − 4(2)(−1) = 17, and 2a = 4."}, {"sec": "u1", "type": "mc", "kicker": "1.4 Applications", "text": "A rectangle's length is 5 more than its width, and its area is 84. What are its dimensions?", "opts": ["7 by 12", "12 by 17", "−12 by −7", "6 by 14"], "explain": "w(w + 5) = 84 → (w + 12)(w − 7) = 0 → w = 7 (−12 makes no sense) → 7 by 12."}, {"sec": "u1", "type": "mc", "kicker": "1.5 Undefined Terms", "text": "Which are the three undefined terms of geometry?", "opts": ["Point, line, plane", "Point, segment, ray", "Line, angle, plane", "Segment, ray, angle"], "explain": "Point, line, and plane have no formal definition."}, {"sec": "u1", "type": "mc", "kicker": "1.5 Notation", "text": "How do you write the LENGTH of segment AB?", "opts": ["AB with no bar", "AB with a bar over it", "AB with an arrow over it", "AB with a double arrow over it"], "explain": "A bar means the segment itself; the length has no bar."}, {"sec": "u1", "type": "mc", "kicker": "1.5 Naming Angles", "text": "In ∠DEF, which point is the vertex?", "opts": ["E", "D", "F", "There is no vertex"], "explain": "With three letters, the vertex is always the middle letter."}, {"sec": "u1", "type": "mc", "kicker": "1.5 Angle Types", "text": "An angle measuring 135° is:", "opts": ["Obtuse", "Acute", "Right", "Straight"], "explain": "Obtuse is more than 90° (and less than 180°)."}, {"sec": "u1", "type": "mc", "kicker": "1.6 Angle Addition", "text": "∠ABC is a straight angle. m∠ABD = 3x + 20 and m∠DBC = 5x. Find m∠ABD.", "opts": ["80°", "20°", "100°", "60°"], "explain": "The parts of a straight angle add to 180: 8x + 20 = 180 → x = 20 → 3(20) + 20 = 80°."}, {"sec": "u1", "type": "mc", "kicker": "1.7 Proofs", "text": "Which reason lets you go from \"WX ≅ YZ\" to \"WX = YZ\"?", "opts": ["Definition of congruence", "Reflexive property", "Substitution", "Segment Addition Postulate"], "explain": "The definition of ≅ switches between congruent segments and equal lengths."}, {"sec": "u1", "type": "mc", "kicker": "1.7 Proofs", "text": "Which reason justifies \"XY = XY\" in a proof?", "opts": ["Reflexive property", "Symmetric property", "Transitive property", "Given"], "explain": "Anything equals itself."}, {"sec": "u1", "type": "mc", "kicker": "1.7 Proofs", "text": "Which reason justifies \"WX + XY = WY\" when X is between W and Y?", "opts": ["Segment Addition Postulate", "Angle Addition Postulate", "Addition POE", "Definition of midpoint"], "explain": "The parts of a segment add up to the whole."}, {"sec": "u1", "type": "mc", "kicker": "1.7 Proof Strategy", "text": "You're given that two smaller segments are congruent and must prove two bigger (overlapping) segments are congruent. What's the usual move?", "opts": ["Add the shared piece to both sides (Addition POE)", "Subtract the shared piece from both sides", "Use the quadratic formula", "Use the symmetric property only"], "explain": "Small → big means add; big → small means subtract."}, {"sec": "u2", "type": "mc", "kicker": "Segments", "text": "What is the Segment Addition Postulate?", "opts": ["If B is between A and C, then AB + BC = AC.", "If M is the midpoint of XY, then XM = MY.", "An exterior angle equals the sum of its remote interior angles.", "Two angles whose measures sum to 180°."], "explain": "Segment Addition Postulate lets you break one long segment into two measurable pieces (or combine two pieces into the whole)."}, {"sec": "u2", "type": "mc", "kicker": "Angle Pairs", "text": "A linear pair is best described as:", "opts": ["Adjacent, supplementary angles that form a straight line", "Two angles that don't share a vertex", "Two angles across from each other where two lines cross", "Two angles whose measures sum to 90°"], "explain": "Linear pair = adjacent (shares a ray) + supplementary (sums to 180°) + forms a straight line."}, {"sec": "u2", "type": "mc", "kicker": "Proof Toolkit", "text": "In a proof you write \"m∠2 = m∠2.\" What's the reason?", "opts": ["Reflexive Property", "Substitution Property", "Transitive Property", "Definition of Congruent Angles"], "explain": "Reflexive Property: any quantity equals itself. It shows up whenever the same angle appears on both sides of an argument."}, {"sec": "u2", "type": "mc", "kicker": "Angle Pairs", "text": "The Vertical Angles Theorem tells you that vertical angles are always:", "opts": ["Congruent", "Complementary", "Adjacent", "Supplementary"], "explain": "Vertical Angles Theorem: if two angles are vertical angles, then they are congruent."}, {"sec": "u2", "type": "mc", "kicker": "Exterior Angle · Applied", "text": "A triangle's exterior angle measures 130°. One remote interior angle is 48°. What is the other remote interior angle?", "opts": ["82°", "130°", "48°", "178°"], "explain": "Exterior Angle Theorem: exterior = remote₁ + remote₂, so 130 − 48 = 82°."}, {"sec": "u2", "type": "mc", "kicker": "Angle Pairs", "text": "Which of these angle pairs is never adjacent?", "opts": ["Vertical angles", "A complementary pair that shares a ray", "Linear pair", "Adjacent angles"], "explain": "Vertical angles only share the vertex, not a side — so they're never adjacent, even though they're formed by the same two lines."}, {"sec": "u2", "type": "mc", "kicker": "Converse Theorems", "text": "You're given that two consecutive interior angles are supplementary. Which theorem lets you conclude the lines are parallel?", "opts": ["Consecutive Interior Angles Converse Theorem", "Corresponding Angles Converse Postulate", "Alternate Interior Angles Converse Theorem", "Alternate Exterior Angles Converse Theorem"], "explain": "Consecutive Interior Angles Converse Theorem is the one built on a supplementary (not congruent) relationship."}, {"sec": "u2", "type": "mc", "kicker": "Proof Toolkit", "text": "If a = b and b = c, which property lets you conclude a = c?", "opts": ["Transitive Property", "Substitution Property", "Symmetric Property", "Reflexive Property"], "explain": "Transitive Property chains two separate equalities (or congruences) into one."}, {"sec": "u2", "type": "mc", "kicker": "Angle Pairs", "text": "The Triangle Sum Theorem says the interior angles of a triangle always sum to:", "opts": ["180°", "90°", "270°", "360°"], "explain": "m∠A + m∠B + m∠C = 180° for every triangle."}, {"sec": "u2", "type": "mc", "kicker": "Proof-writing trap", "text": "You're asked to prove the Alternate Interior Angles Converse Theorem. Which reason can you NOT use anywhere in that proof?", "opts": ["Alternate Interior Angles Converse Theorem", "Corresponding Angles Converse Postulate", "Vertical Angles Theorem", "Linear Pair Postulate"], "explain": "Citing the exact theorem you're trying to prove, inside its own proof, is circular reasoning — build it from a different tool instead (usually Vertical Angles + another converse)."}, {"sec": "u2", "type": "mc", "kicker": "Angle Pairs", "text": "Two angles whose measures add up to 90° are called:", "opts": ["Complementary", "Supplementary", "Congruent", "Vertical"], "explain": "Complementary angles sum to 90°; supplementary angles sum to 180°."}, {"sec": "u2", "type": "mc", "kicker": "Segments · Solve", "text": "On a line, AB = (2x+3), BC = (x+9), and AC = 42. What is x?", "opts": ["10", "13", "8", "11"], "explain": "Segment Addition Postulate: AB + BC = AC, so (2x+3)+(x+9) = 42 → 3x+12 = 42 → x = 10."}, {"sec": "u2", "type": "mc", "kicker": "Segments · Solve", "text": "M is the midpoint of PQ. PM = (5x−2) and MQ = (3x+8). What is x?", "opts": ["5", "6", "10", "4"], "explain": "Definition of Midpoint: PM = MQ, so 5x−2 = 3x+8 → 2x = 10 → x = 5."}, {"sec": "u2", "type": "mc", "kicker": "Angle Pairs · Solve", "text": "Two vertical angles measure (3x+8)° and 62°. What is x?", "opts": ["18", "16", "54", "20"], "explain": "Vertical angles are congruent: 3x+8 = 62 → 3x = 54 → x = 18."}, {"sec": "u2", "type": "mc", "kicker": "Angle Pairs · Solve", "text": "A linear pair measures (4x+10)° and (2x+20)°. What is x?", "opts": ["25", "15", "20", "30"], "explain": "Linear Pair Postulate: the two measures sum to 180°. (4x+10)+(2x+20) = 180 → 6x+30 = 180 → x = 25."}, {"sec": "u2", "type": "mc", "kicker": "Angle Pairs · Solve", "text": "Two complementary angles measure (5n−3)° and 38°. What is n?", "opts": ["11", "13", "17", "9"], "explain": "Complementary angles sum to 90°: (5n−3)+38 = 90 → 5n = 55 → n = 11."}, {"sec": "u2", "type": "mc", "kicker": "Transversals · Solve", "text": "l ∥ m ∥ n, all cut by one transversal. A pair of corresponding angles measure (6x−4)° and (4x+10)°. What is x?", "opts": ["7", "9", "14", "2"], "explain": "Corresponding Angles Postulate: the two measures are equal. 6x−4 = 4x+10 → 2x = 14 → x = 7."}, {"sec": "u2", "type": "mc", "kicker": "Triangle Sum · Solve", "text": "A triangle's three interior angles measure (2x+5)°, (3x−1)°, and 66°. What is x?", "opts": ["22", "20", "18", "24"], "explain": "Triangle Sum Theorem: the three measures add to 180°. (2x+5)+(3x−1)+66 = 180 → 5x+70 = 180 → x = 22."}, {"sec": "u2", "type": "mc", "kicker": "Exterior Angle · Solve", "text": "A triangle's exterior angle measures (7x+4)°. Its two remote interior angles measure (3x+10)° and 38°. What is x?", "opts": ["11", "13", "7", "9"], "explain": "Exterior Angle Theorem: exterior = remote₁ + remote₂. 7x+4 = (3x+10)+38 → 4x = 44 → x = 11."}, {"sec": "u2", "type": "mc", "kicker": "Exterior Angle · Tricky", "text": "Two lines cross right at each end of a triangle's side. The vertical angles opposite the triangle's own interior angles there measure (x+50)° and (x+70)°, and the triangle's third interior angle is 100°. What is x?", "opts": ["−20", "20", "40", "−40"], "explain": "Vertical Angles Theorem makes the marked angles equal to the triangle's actual interior angles there, so Triangle Sum still applies: 100+(x+50)+(x+70) = 180 → 2x+220 = 180 → x = −20. Negative is fine here — plug it back in and the three angles (100°, 30°, 50°) really do sum to 180°."}, {"sec": "u2", "type": "mc", "kicker": "Converse Theorems", "text": "You're given that a pair of alternate exterior angles are congruent. Which theorem lets you conclude the two lines are parallel?", "opts": ["Alternate Exterior Angles Converse Theorem", "Alternate Interior Angles Converse Theorem", "Consecutive Interior Angles Converse Theorem", "Corresponding Angles Converse Postulate"], "explain": "Match the angle pair in the Given to the converse theorem built on that exact pair — congruent alternate exterior angles call for the Alternate Exterior Angles Converse Theorem."}, {"sec": "u2", "type": "mc", "kicker": "2.13 Coordinate Formulas", "text": "Find the midpoint of (−6, 4) and (2, −8).", "opts": ["(−2, −2)", "(−8, 12)", "(−4, 6)", "(−2, 2)"], "explain": "Average: ((−6 + 2)/2, (4 − 8)/2) = (−2, −2)."}, {"sec": "u2", "type": "mc", "kicker": "2.13 Coordinate Formulas", "text": "One endpoint is (9, 5) and the midpoint is (3, −1). What is the other endpoint?", "opts": ["(−3, −7)", "(15, 11)", "(−3, 7)", "(6, 2)"], "explain": "3 = (9 + x)/2 → x = −3; −1 = (5 + y)/2 → y = −7."}, {"sec": "u2", "type": "mc", "kicker": "2.13 Coordinate Formulas", "text": "What is the slope through (−2, 5) and (4, −3)?", "opts": ["−4/3", "−3/4", "−8/2", "4/3"], "explain": "(−3 − 5)/(4 − (−2)) = −8/6 = −4/3."}, {"sec": "u2", "type": "mc", "kicker": "2.13 Coordinate Formulas", "text": "A line has slope −4/3. What is the slope of a line perpendicular to it?", "opts": ["3/4", "−3/4", "−4/3", "4/3"], "explain": "Negative reciprocal: flip to 3/4 and change the sign from − to +."}, {"sec": "u2", "type": "mc", "kicker": "2.13 Coordinate Formulas", "text": "Find the distance between (−1, 4) and (5, −4).", "opts": ["10", "√28", "100", "14"], "explain": "√(6² + (−8)²) = √(36 + 64) = √100 = 10."}, {"sec": "u2", "type": "mc", "kicker": "2.13 Coordinate Formulas", "text": "Find the distance between (0, 0) and (3, 6), in simplest radical form.", "opts": ["3√5", "5√3", "√45", "9"], "explain": "√(9 + 36) = √45 = √9·√5 = 3√5."}, {"sec": "u3", "type": "mc", "kicker": "3.1 Literal Equations", "text": "Solve y = mx + b for m.", "opts": ["m = (y − b) / x", "m = (y + b) / x", "m = (x − b) / y", "m = y − b − x"], "explain": "Subtract b from both sides, then divide by x: m = (y − b) / x."}, {"sec": "u3", "type": "mc", "kicker": "3.1 Perpendicular Slopes", "text": "A line has equation y = 4x − 3. What is the slope of a line perpendicular to it?", "opts": ["−1/4", "4", "1/4", "−4"], "explain": "Flip 4 (= 4/1) to 1/4, then switch the sign: −1/4."}, {"sec": "u3", "type": "mc", "kicker": "3.1 Parallel Line Through a Point", "text": "Which line is parallel to y = −3x + 2 and passes through (2, 1)?", "opts": ["y = −3x + 7", "y = −3x + 1", "y = (1/3)x + 1/3", "y = −3x − 5"], "explain": "Parallel → same slope, −3. Plug in (2, 1): 1 = −3(2) + b → 1 = −6 + b → b = 7. So y = −3x + 7."}, {"sec": "u3", "type": "mc", "kicker": "3.1 Perpendicular Line Through a Point", "text": "Which line is perpendicular to y = (2/3)x + 1 and passes through (4, −1)?", "opts": ["y = −(3/2)x + 5", "y = (2/3)x − 11/3", "y = −(3/2)x − 1", "y = (3/2)x − 7"], "explain": "Perpendicular → negative reciprocal slope, −3/2. Plug in (4, −1): −1 = −(3/2)(4) + b → −1 = −6 + b → b = 5."}, {"sec": "u3", "type": "mc", "kicker": "3.2 Properties", "text": "The interior angles of any quadrilateral add up to:", "opts": ["360°", "180°", "540°", "It depends on the shape"], "explain": "Every quadrilateral (4 sides, 4 angles) has interior angles that sum to 360°."}, {"sec": "u3", "type": "mc", "kicker": "3.2 Always / Sometimes / Never", "text": "\"The diagonals of a rectangle are perpendicular.\" This statement is:", "opts": ["Sometimes true (only when the rectangle is a square)", "Always true", "Never true", "True only for isosceles rectangles"], "explain": "A rectangle's guaranteed bonus property is congruent diagonals. They are perpendicular only if the rectangle is also a rhombus, i.e. a square."}, {"sec": "u3", "type": "mc", "kicker": "3.2 Properties", "text": "A parallelogram has diagonals that are congruent AND perpendicular. What is its most specific name?", "opts": ["Square", "Rectangle", "Rhombus", "Kite"], "explain": "Congruent diagonals → rectangle. Perpendicular diagonals → rhombus. Both at once → square."}, {"sec": "u3", "type": "mc", "kicker": "3.2 Properties", "text": "Which quadrilateral has congruent diagonals but is NOT a parallelogram?", "opts": ["Isosceles trapezoid", "Kite", "Rhombus", "Rectangle"], "explain": "An isosceles trapezoid has congruent diagonals and only one pair of parallel sides, so it isn't a parallelogram. Rectangles have ≅ diagonals but are parallelograms."}, {"sec": "u3", "type": "mc", "kicker": "3.2 Properties", "text": "In which shape are the congruent sides CONSECUTIVE (next to each other) instead of opposite?", "opts": ["Kite", "Parallelogram", "Rectangle", "Isosceles trapezoid"], "explain": "A kite has exactly 2 pairs of consecutive congruent sides. A parallelogram's congruent sides are opposite each other."}, {"sec": "u3", "type": "mc", "kicker": "3.2 Algebra · Opposite Sides", "text": "In parallelogram ABCD, AB = 5x + 4 and CD = 8x − 11. What is x?", "opts": ["5", "3", "7", "−5"], "explain": "Opposite sides are congruent: 5x + 4 = 8x − 11 → 15 = 3x → x = 5."}, {"sec": "u3", "type": "mc", "kicker": "3.2 Algebra · Consecutive Angles", "text": "In parallelogram PQRS, m∠P = (6x + 10)° and m∠Q = (4x + 20)°. What is m∠P?", "opts": ["100°", "15°", "80°", "90°"], "explain": "Consecutive angles are supplementary: (6x + 10) + (4x + 20) = 180 → 10x = 150 → x = 15. m∠P = 6(15) + 10 = 100°. (15 is x, not the angle.)"}, {"sec": "u3", "type": "mc", "kicker": "3.3 Rectangle · Diagonals", "text": "The diagonals of rectangle ABCD meet at E. AE = 2x + 3 and BD = 6x − 10. What is x?", "opts": ["8", "3.25", "19", "5"], "explain": "Rectangle diagonals are ≅ and bisect each other, so AE is half of BD: 2(2x + 3) = 6x − 10 → 4x + 6 = 6x − 10 → x = 8."}, {"sec": "u3", "type": "mc", "kicker": "3.3 Square", "text": "A square has a perimeter of 48. How long is its diagonal (nearest tenth)?", "opts": ["17.0", "12.0", "24.0", "16.9"], "explain": "Side = 48 ÷ 4 = 12. The diagonal is the hypotenuse of a right triangle with legs 12 and 12: √(144 + 144) = √288 ≈ 16.97 → 17.0."}, {"sec": "u3", "type": "mc", "kicker": "3.4 Midpoint", "text": "What is the midpoint of (−6, 4) and (2, −10)?", "opts": ["(−2, −3)", "(−4, 7)", "(−2, 3)", "(4, −3)"], "explain": "Average the x's: (−6 + 2)/2 = −2. Average the y's: (4 + −10)/2 = −3."}, {"sec": "u3", "type": "mc", "kicker": "3.4 Missing Endpoint", "text": "One endpoint of a segment is A(−1, 5) and its midpoint is M(3, 2). What is the other endpoint?", "opts": ["(7, −1)", "(1, 3.5)", "(4, −3)", "(5, 1)"], "explain": "x: (−1 + x)/2 = 3 → x = 7. y: (5 + y)/2 = 2 → y = −1. So B(7, −1). (1, 3.5) is the midpoint of A and M, not the endpoint."}, {"sec": "u3", "type": "mc", "kicker": "3.4 Distance", "text": "What is the distance between (−2, −3) and (4, 5)?", "opts": ["10", "14", "√28", "8"], "explain": "√[(4 − (−2))² + (5 − (−3))²] = √(36 + 64) = √100 = 10."}, {"sec": "u3", "type": "mc", "kicker": "3.4 Missing Coordinate · Slope", "text": "The slope of the line through (3, 4) and (6, y) is −2. What is y?", "opts": ["−2", "10", "2", "−10"], "explain": "−2 = (y − 4)/(6 − 3) → −2 = (y − 4)/3 → −6 = y − 4 → y = −2."}, {"sec": "u3", "type": "mc", "kicker": "3.4 Missing Coordinate · Distance", "text": "The distance between (1, y) and (−4, 2) is 13. What can y be?", "opts": ["14 or −10", "14 only", "12 or −12", "10 or −14"], "explain": "169 = (−5)² + (y − 2)² → 169 = 25 + (y − 2)² → (y − 2)² = 144 → y − 2 = ±12 → y = 14 or y = −10."}, {"sec": "u3", "type": "mc", "kicker": "3.4 Simplifying Radicals", "text": "The distance between two points works out to √90. What is that in simplest radical form?", "opts": ["3√10", "9√10", "10√3", "45√2"], "explain": "90 = 9 · 10, and 9 is a perfect square: √90 = √9 · √10 = 3√10."}, {"sec": "u3", "type": "mc", "kicker": "3.6 Coordinate Proofs", "text": "You find that both diagonals of quadrilateral ABCD have the same midpoint, (2, 3). What have you proved?", "opts": ["ABCD is a parallelogram", "ABCD is a rectangle", "ABCD is a rhombus", "Nothing yet: you need slopes too"], "explain": "Same midpoint means the diagonals bisect each other, which proves a parallelogram. Rectangle or rhombus would need an extra check on the diagonals."}, {"sec": "u3", "type": "mc", "kicker": "3.6 Coordinate Proofs", "text": "ABCD is a parallelogram. Its diagonals have equal lengths, but their slopes are 1/7 and 7. What is ABCD?", "opts": ["Rectangle", "Square", "Rhombus", "Kite"], "explain": "Congruent diagonals → rectangle. 1/7 and 7 are reciprocals but NOT negative reciprocals, so the diagonals aren't perpendicular. Not a square."}, {"sec": "u3", "type": "mc", "kicker": "3.7 Coordinate Proofs", "text": "Using slopes, you show a quadrilateral has 2 pairs of parallel sides and a right angle. What is still missing to prove it's a square?", "opts": ["Use distance to show consecutive sides are congruent", "Nothing: it's already a square", "Use midpoint to show the diagonals bisect each other", "Show the diagonals are parallel"], "explain": "Slopes prove a rectangle (a parallelogram with a right angle). A square also needs congruent consecutive sides, which takes the distance formula."}, {"sec": "u3", "type": "mc", "kicker": "3.9 Watch Out", "text": "A quadrilateral's diagonals are perpendicular. Can you conclude it's a rhombus?", "opts": ["No: a kite also has perpendicular diagonals, so first check that it's a parallelogram", "Yes: only rhombi have perpendicular diagonals", "Yes, as long as the diagonals are also congruent", "No: rhombi never have perpendicular diagonals"], "explain": "Kites (and squares) have ⊥ diagonals too. Prove it's a parallelogram first (same midpoint for both diagonals); THEN ⊥ diagonals means rhombus."}, {"sec": "u4", "type": "mc", "kicker": "4.1 Vocabulary", "text": "ΔABC → ΔPQR. Which point corresponds to B?", "opts": ["Q", "P", "R", "C"], "explain": "The order of the vertices matches: A ↔ P, B ↔ Q, C ↔ R."}, {"sec": "u4", "type": "mc", "kicker": "4.1 Types", "text": "Which transformation moves every point the same distance in the same direction?", "opts": ["Translation", "Rotation", "Reflection", "Dilation"], "explain": "A translation is a slide."}, {"sec": "u4", "type": "mc", "kicker": "4.1 Rigid Transformations", "text": "Which transformation is NOT an isometry (rigid transformation)?", "opts": ["Dilation", "Translation", "Reflection", "Rotation"], "explain": "A dilation multiplies the points by a scale amount, so it changes size. Translations, reflections, and rotations keep size and shape."}, {"sec": "u4", "type": "mc", "kicker": "4.1 Rigid Transformations", "text": "Why are translations, reflections, and rotations called congruence transformations?", "opts": ["They preserve both size and shape", "They change the size but not the shape", "They always flip the figure", "They only work on triangles"], "explain": "Congruent = same size and same shape, so the image is congruent to the pre-image."}, {"sec": "u4", "type": "mc", "kicker": "4.1 Confirm Congruence", "text": "To confirm a translation kept the size the same, you measure segment AB with A(−4, −1) and B(−1, 3). What is AB?", "opts": ["5", "7", "25", "√7"], "explain": "Distance formula: √((−1 − (−4))² + (3 − (−1))²) = √(9 + 16) = √25 = 5. A′B′ should also be 5."}, {"sec": "u4", "type": "mc", "kicker": "4.1 Notation", "text": "In the notation R₉₀cw, what does the subscript tell you?", "opts": ["The angle (and direction) of rotation", "How far to slide the figure", "The line of reflection", "The scale factor"], "explain": "For rotations the subscript shows the angle of rotation. For reflections, like R x-axis, it names the line you reflect across."}, {"sec": "u4", "type": "mc", "kicker": "4.1 Congruent Image", "text": "A triangle is rotated. A side of length 2x − 1 on the pre-image matches a side of length 9 on the image. What is x?", "opts": ["5", "4", "9", "10"], "explain": "Rotations keep lengths the same, so 2x − 1 = 9 → 2x = 10 → x = 5."}, {"sec": "u4", "type": "mc", "kicker": "4.2 Perform a Translation", "text": "Translate the point (3, −2) using T(x, y) → (x − 5, y + 4). Where does it land?", "opts": ["(−2, 2)", "(8, −6)", "(7, −7)", "(−2, −6)"], "explain": "Add −5 to x and 4 to y: (3, −2) → (−2, 2)."}, {"sec": "u4", "type": "mc", "kicker": "4.2 Perform a Translation", "text": "Translate the point (−6, 1) using T(x, y) → (x + 2, y − 7). Where does it land?", "opts": ["(−4, −6)", "(−8, 8)", "(−13, 3)", "(−4, 8)"], "explain": "Add 2 to x and −7 to y: (−6, 1) → (−4, −6)."}, {"sec": "u4", "type": "mc", "kicker": "4.2 Vector Notation", "text": "Translate (−2, −3) by the vector ⟨4, 6⟩.", "opts": ["(2, 3)", "(2, −9)", "(−6, −9)", "(4, 3)"], "explain": "A vector ⟨a, b⟩ means move a horizontally and b vertically: (−2 + 4, −3 + 6) = (2, 3)."}, {"sec": "u4", "type": "mc", "kicker": "4.2 In Words", "text": "Describe ⟨5, −2⟩ in words.", "opts": ["5 units right and 2 units down", "5 units left and 2 units up", "2 units right and 5 units down", "5 units up and 2 units left"], "explain": "The first number is horizontal (positive = right); the second is vertical (negative = down)."}, {"sec": "u4", "type": "mc", "kicker": "4.2 Write the Rule", "text": "Pre-image: G(−3, 4), H(0, 6), K(1, 2). Image: G′(2, 1), H′(5, 3), K′(6, −1). What is the vector?", "opts": ["⟨5, −3⟩", "⟨−5, 3⟩", "⟨−3, 5⟩", "⟨5, 3⟩"], "explain": "Image minus pre-image: (2, 1) − (−3, 4) gives 5 right and 3 down. Every point moves the same way."}, {"sec": "u4", "type": "mc", "kicker": "4.2 Find the Pre-image", "text": "Using T(x, y) → (x + 4, y − 3), the image is A′(2, −5). What was A?", "opts": ["(−2, −2)", "(6, −8)", "(−2, −8)", "(6, −2)"], "explain": "Work backwards: do the opposite. Subtract 4 from x and −3 from y: (2, −5) → (−2, −2)."}, {"sec": "u4", "type": "mc", "kicker": "4.2 Find the Pre-image", "text": "Using T(x, y) → (x − 2, y + 9), the image is A′(−7, 6). What was A?", "opts": ["(−5, −3)", "(−9, 15)", "(−5, 15)", "(−9, −3)"], "explain": "Work backwards: do the opposite. Subtract −2 from x and 9 from y: (−7, 6) → (−5, −3)."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Reflection Rules", "text": "Reflect (3, −5) across the x-axis.", "opts": ["(3, 5)", "(−3, −5)", "(−5, 3)", "(5, −3)"], "explain": "Reflection across the x-axis: (x, y) → (x, −y). So (3, −5) → (3, 5)."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Reflection Rules", "text": "Reflect (−4, 6) across the y-axis.", "opts": ["(4, 6)", "(−4, −6)", "(6, −4)", "(−6, 4)"], "explain": "Reflection across the y-axis: (x, y) → (−x, y). So (−4, 6) → (4, 6)."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Reflection Rules", "text": "Reflect (−2, 7) across the line y = x.", "opts": ["(7, −2)", "(−2, −7)", "(2, 7)", "(−7, 2)"], "explain": "Reflection across the line y = x: (x, y) → (y, x). So (−2, 7) → (7, −2)."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Reflection Rules", "text": "Reflect (5, −3) across the line y = −x.", "opts": ["(3, −5)", "(5, 3)", "(−5, −3)", "(−3, 5)"], "explain": "Reflection across the line y = −x: (x, y) → (−y, −x). So (5, −3) → (3, −5)."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Reflection Rules", "text": "Which rule reflects across the line y = −x?", "opts": ["(x, y) → (−y, −x)", "(x, y) → (y, x)", "(x, y) → (−x, −y)", "(x, y) → (y, −x)"], "explain": "For y = −x, swap the coordinates AND change both signs. (y, x) is the rule for y = x; (−x, −y) is a 180° rotation."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Other Lines", "text": "Reflect (−4, 2) across the line x = 1.", "opts": ["(6, 2)", "(4, 2)", "(−4, 0)", "(5, −2)"], "explain": "(−4, 2) is 5 units left of x = 1, so its image is 5 units right of it: (6, 2). The y-coordinate stays the same for a vertical line."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Line of Reflection", "text": "The line of reflection is always the ______ of the segment joining a point P and its image P′.", "opts": ["perpendicular bisector", "midpoint", "parallel line", "angle bisector"], "explain": "It crosses PP′ at a right angle and cuts it exactly in half, so P and P′ are the same distance from the line."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Line Symmetry", "text": "How many lines of symmetry does a non-square rectangle have?", "opts": ["2", "4", "1", "0"], "explain": "One vertical and one horizontal line through the center. The diagonals are NOT lines of symmetry unless it's a square."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Line Symmetry", "text": "A rectangle has vertices (−3, 4), (5, 4), (5, −2), (−3, −2). What are the equations of its lines of symmetry?", "opts": ["x = 1 and y = 1", "x = 1 and y = 2", "x = 0 and y = 0", "y = x and y = −x"], "explain": "The lines go through the middle: x = (−3 + 5) ÷ 2 = 1 and y = (4 + (−2)) ÷ 2 = 1."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Rotation Rules", "text": "Rotate (5, 2) 90° counterclockwise around the origin.", "opts": ["(−2, 5)", "(2, −5)", "(−5, −2)", "(2, 5)"], "explain": "90° counterclockwise: (x, y) → (−y, x). So (5, 2) → (−2, 5)."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Rotation Rules", "text": "Rotate (−3, 6) 90° clockwise around the origin.", "opts": ["(6, 3)", "(−6, −3)", "(3, −6)", "(6, −3)"], "explain": "90° clockwise: (x, y) → (y, −x). So (−3, 6) → (6, 3)."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Rotation Rules", "text": "Rotate (4, −7) 180° around the origin.", "opts": ["(−4, 7)", "(7, 4)", "(−7, −4)", "(−7, 4)"], "explain": "180°: (x, y) → (−x, −y). So (4, −7) → (−4, 7)."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Rotation Rules", "text": "Rotate (−1, −5) 90° counterclockwise around the origin.", "opts": ["(5, −1)", "(−5, 1)", "(1, 5)", "(−5, −1)"], "explain": "90° counterclockwise: (x, y) → (−y, x). So (−1, −5) → (5, −1)."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Rotation Rules", "text": "A rotation of 90° clockwise is the same as a rotation of:", "opts": ["270° counterclockwise", "90° counterclockwise", "180°", "360°"], "explain": "Going 90° one way lands in the same place as going 270° the other way. That's why both share the rule (x, y) → (y, −x)."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Rotational Symmetry", "text": "What is the smallest angle that rotates a regular nonagon (9 sides) onto itself?", "opts": ["40°", "9°", "36°", "45°"], "explain": "For a regular polygon: 360° ÷ number of sides = 360 ÷ 9 = 40°."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Rotational Symmetry", "text": "A regular decagon (10 sides) has rotational symmetry of what order?", "opts": ["10", "5", "36", "360"], "explain": "It maps onto itself 10 times in a full turn (every 36°), so its order is 10."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Rotational Symmetry", "text": "A shape only matches itself after a full 360° turn. Its rotational symmetry is:", "opts": ["Order 1: no rotational symmetry", "Order 360", "Order 4", "Order 2"], "explain": "Everything matches itself after a full turn, so order 1 means it has no rotational symmetry."}, {"sec": "u4", "type": "mc", "kicker": "4.3 Rotating a Polygon", "text": "The vertices of a regular hexagon are labeled A–F going clockwise. What clockwise rotation about its center maps A onto D?", "opts": ["180°", "60°", "120°", "240°"], "explain": "Each step around a regular hexagon is 360 ÷ 6 = 60°. A → D is 3 steps: 3 × 60° = 180°."}, {"sec": "u4", "type": "mc", "kicker": "4.5 Not the Origin", "text": "Rotate (4, 1) 90° counterclockwise around the point (1, −2).", "opts": ["(−2, 1)", "(−1, 4)", "(4, −5)", "(−2, −5)"], "explain": "Measure from the center: (4, 1) is 3 right and 3 up from (1, −2). Rotate that (3, 3) by (−y, x) → (−3, 3). Add back to the center: (1 − 3, −2 + 3) = (−2, 1)."}, {"sec": "u4", "type": "mc", "kicker": "4.5 Not the Origin", "text": "Rotate (1, 5) 180° around the point (−2, 3).", "opts": ["(−5, 1)", "(−1, −5)", "(−4, 6)", "(−5, 5)"], "explain": "(1, 5) is 3 right and 2 up from (−2, 3). A 180° turn sends it 3 left and 2 down from the center: (−5, 1)."}, {"sec": "u4", "type": "mc", "kicker": "4.5 Not the Origin", "text": "Rotate (5, 4) 90° clockwise around the point (3, 0).", "opts": ["(7, −2)", "(4, −5)", "(−1, 2)", "(1, −4)"], "explain": "(5, 4) is (2, 4) from the center. 90° clockwise: (y, −x) → (4, −2). Add back the center: (3 + 4, 0 − 2) = (7, −2)."}, {"sec": "u4", "type": "mc", "kicker": "4.5 Work Backwards", "text": "A′(6, −1) is the image after a reflection across the x-axis. What is the pre-image A?", "opts": ["(6, 1)", "(−6, −1)", "(−1, 6)", "(1, −6)"], "explain": "A reflection undoes itself, so apply the same rule to A′: (x, −y) → (6, 1). Check: reflecting (6, 1) gives back (6, −1)."}, {"sec": "u4", "type": "mc", "kicker": "4.5 Work Backwards", "text": "A′(6, −1) is the image after a reflection across the line y = x. What is the pre-image A?", "opts": ["(−1, 6)", "(6, 1)", "(−6, −1)", "(1, −6)"], "explain": "A reflection undoes itself, so apply the same rule to A′: (y, x) → (−1, 6). Check: reflecting (−1, 6) gives back (6, −1)."}, {"sec": "u4", "type": "mc", "kicker": "4.5 Work Backwards", "text": "A′(6, −1) is the image after a reflection across the line y = −x. What is the pre-image A?", "opts": ["(1, −6)", "(6, 1)", "(−6, −1)", "(−1, 6)"], "explain": "A reflection undoes itself, so apply the same rule to A′: (−y, −x) → (1, −6). Check: reflecting (1, −6) gives back (6, −1)."}, {"sec": "u4", "type": "mc", "kicker": "4.5 Work Backwards", "text": "A′(−2, 7) is the image after a translation ⟨−5, 3⟩. What is the pre-image A?", "opts": ["(3, 4)", "(−7, 10)", "(3, 10)", "(−7, 4)"], "explain": "Do the opposite: add 5 to x and subtract 3 from y: (−2 + 5, 7 − 3) = (3, 4)."}, {"sec": "u4", "type": "mc", "kicker": "4.6 Notation", "text": "In the composition R<sub>x-axis<\/sub> ∘ T<sub>⟨3, 4⟩<\/sub>, which transformation is done FIRST?", "opts": ["The translation ⟨3, 4⟩", "The reflection across the x-axis", "Both at the same time", "It doesn't matter"], "explain": "Read compositions right to left: the one closest to the figure (on the right) happens first."}, {"sec": "u4", "type": "mc", "kicker": "4.6 Apply a Composition", "text": "Find the image of (−2, 4) under R<sub>x-axis<\/sub> ∘ T<sub>⟨2, −3⟩<\/sub>.", "opts": ["(0, −1)", "(0, −7)", "(0, 1)", "(0, 4)"], "explain": "Translate first: (−2 + 2, 4 − 3) = (0, 1). Then reflect across the x-axis: (0, −1)."}, {"sec": "u4", "type": "mc", "kicker": "4.6 Order Matters", "text": "Find the image of (−2, 4) under T<sub>⟨2, −3⟩<\/sub> ∘ R<sub>x-axis<\/sub>.", "opts": ["(0, −7)", "(0, −1)", "(0, 1)", "(2, −1)"], "explain": "Reflect first: (−2, −4). Then translate: (−2 + 2, −4 − 3) = (0, −7). Compare with the last question: same two steps, different order, different answer."}, {"sec": "u4", "type": "mc", "kicker": "4.6 Apply a Composition", "text": "Find the image of (3, −1) under R<sub>90cw<\/sub> ∘ R<sub>y-axis<\/sub>.", "opts": ["(−1, 3)", "(1, −3)", "(−1, −3)", "(−3, −1)"], "explain": "Reflect over the y-axis first: (−3, −1). Then rotate 90° clockwise, (y, −x): (−1, 3)."}, {"sec": "u4", "type": "mc", "kicker": "4.7 Same Result?", "text": "Do R<sub>y=x<\/sub> ∘ R<sub>180<\/sub> and R<sub>180<\/sub> ∘ R<sub>y=x<\/sub> give the same image?", "opts": ["Yes: both send (x, y) to (−y, −x)", "No: order always changes the answer", "Yes: both send (x, y) to (y, x)", "No: one of them isn't an isometry"], "explain": "Order usually matters, but not always. Here both orders swap the coordinates and change both signs, the same as reflecting over y = −x."}, {"sec": "u4", "type": "mc", "kicker": "4.7 Get There in 2 Steps", "text": "A point at (−4, 5) needs to end at (4, −4). Which composition works?", "opts": ["T<sub>⟨8, 1⟩<\/sub> ∘ R<sub>x-axis<\/sub>", "T<sub>⟨8, 1⟩<\/sub> ∘ R<sub>y-axis<\/sub>", "R<sub>x-axis<\/sub> ∘ T<sub>⟨8, 1⟩<\/sub>", "T<sub>⟨0, −9⟩<\/sub> ∘ R<sub>x-axis<\/sub>"], "explain": "Reflect over the x-axis first: (−4, −5). Then translate 8 right and 1 up: (4, −4)."}, {"sec": "u5", "type": "mc", "kicker": "5.1 Congruence Statements", "text": "ΔJKL ≅ ΔTSR. Which side is congruent to JL?", "opts": ["TR", "TS", "SR", "KL"], "explain": "J ↔ T and L ↔ R, so JL ↔ TR."}, {"sec": "u5", "type": "mc", "kicker": "5.1 Congruence Statements", "text": "Which statement says the same thing as ΔABC ≅ ΔXYZ?", "opts": ["ΔBCA ≅ ΔYZX", "ΔBCA ≅ ΔXYZ", "ΔABC ≅ ΔZYX", "ΔCBA ≅ ΔXZY"], "explain": "You can reorder, but every pair must stay together: A↔X, B↔Y, C↔Z."}, {"sec": "u5", "type": "mc", "kicker": "5.1 Solve", "text": "ΔABC ≅ ΔXYZ, ∠A = 48°, ∠B = 77°, and ∠Z = (4x + 15)°. What is x?", "opts": ["10", "8", "15", "55"], "explain": "∠C = 180 − 48 − 77 = 55°. ∠Z ↔ ∠C, so 4x + 15 = 55 → x = 10."}, {"sec": "u5", "type": "mc", "kicker": "5.1 Solve", "text": "ΔDEF ≅ ΔPQR, DE = 3y − 4, and PQ = 17. What is y?", "opts": ["7", "13/3", "21", "5"], "explain": "DE ↔ PQ, so 3y − 4 = 17 → 3y = 21 → y = 7."}, {"sec": "u5", "type": "mc", "kicker": "5.1 Solve", "text": "Quadrilateral WXYZ ≅ MNOP. ∠W = 90°, ∠X = 90°, ∠Y = 110°. What is ∠P?", "opts": ["70°", "110°", "90°", "160°"], "explain": "∠Z = 360 − 90 − 90 − 110 = 70°, and ∠P ↔ ∠Z."}, {"sec": "u5", "type": "mc", "kicker": "5.1 Definition", "text": "If two polygons are congruent, then:", "opts": ["all of their corresponding sides and angles are congruent", "only their angles are congruent", "only their sides are congruent", "they have the same area but can be different shapes"], "explain": "Congruent means every corresponding part matches: same size and same shape."}, {"sec": "u5", "type": "mc", "kicker": "5.2 What Else Is Needed?", "text": "ΔABC and ΔDEF have AB ≅ DE and AC ≅ DF. What else do you need to prove them congruent by SAS?", "opts": ["∠A ≅ ∠D", "∠B ≅ ∠E", "BC ≅ EF", "∠C ≅ ∠F"], "explain": "SAS needs the INCLUDED angle: the angle between AB and AC is ∠A (and ∠D in the other triangle). BC ≅ EF would give SSS instead."}, {"sec": "u5", "type": "mc", "kicker": "5.2 What Else Is Needed?", "text": "Two right triangles have congruent hypotenuses. What else proves them congruent by HL?", "opts": ["One pair of congruent legs", "One pair of congruent acute angles", "Nothing else", "The right angles"], "explain": "HL = hypotenuse AND a leg."}, {"sec": "u5", "type": "mc", "kicker": "5.2 Congruence Statement", "text": "In two triangles, A ↔ E, B ↔ F, and C ↔ D. Which statement is correct?", "opts": ["ΔABC ≅ ΔEFD", "ΔABC ≅ ΔDEF", "ΔABC ≅ ΔFED", "ΔABC ≅ ΔEDF"], "explain": "Keep each pair in the same position: A–E, B–F, C–D."}, {"sec": "u5", "type": "mc", "kicker": "5.3 What Else Is Needed?", "text": "∠A ≅ ∠D and ∠B ≅ ∠E. Which extra fact proves ΔABC ≅ ΔDEF by ASA?", "opts": ["AB ≅ DE", "BC ≅ EF", "AC ≅ DF", "∠C ≅ ∠F"], "explain": "ASA needs the side BETWEEN the two angles: AB (and DE)."}, {"sec": "u5", "type": "mc", "kicker": "5.3 What Else Is Needed?", "text": "∠A ≅ ∠D and ∠B ≅ ∠E. Which extra fact proves ΔABC ≅ ΔDEF by AAS?", "opts": ["BC ≅ EF", "AB ≅ DE", "∠C ≅ ∠F", "The triangles share a side"], "explain": "AAS needs a side that is NOT between the two angles, like BC ↔ EF (or AC ↔ DF)."}, {"sec": "u5", "type": "mc", "kicker": "5.3 All the Shortcuts", "text": "Which of these is NOT a way to prove triangles congruent?", "opts": ["SSA", "AAS", "HL", "SAS"], "explain": "The five shortcuts are SSS, SAS, ASA, AAS, and HL."}, {"sec": "u5", "type": "mc", "kicker": "5.4 Proofs", "text": "M is the midpoint of AD. What can you write, and what is the reason?", "opts": ["AM ≅ MD — definition of midpoint", "AM ≅ MD — reflexive property", "∠A ≅ ∠D — definition of midpoint", "AD ≅ AD — given"], "explain": "A midpoint splits the segment into two congruent parts."}, {"sec": "u5", "type": "mc", "kicker": "5.4 Proofs", "text": "Given: M is the midpoint of AD and of BC, where AD and BC cross at M. Which shortcut proves ΔAMB ≅ ΔDMC?", "opts": ["SAS", "ASA", "HL", "SSS"], "explain": "AM ≅ DM and BM ≅ CM (midpoints), plus the vertical angles at M between them: side-angle-side."}, {"sec": "u5", "type": "mc", "kicker": "5.4 Proofs", "text": "Given: GH ∥ JK, GK and HJ cross at L, and GL ≅ KL. What reason gives ∠G ≅ ∠K?", "opts": ["Alternate interior angles theorem", "Vertical angles are congruent", "Reflexive property", "Definition of midpoint"], "explain": "GH ∥ JK with transversal GK makes ∠G and ∠K alternate interior angles."}, {"sec": "u5", "type": "mc", "kicker": "5.4 Proofs", "text": "In quadrilateral PQRS with diagonal PR, ∠Q and ∠S are right angles and PQ ≅ RS. Which shortcut proves ΔPQR ≅ ΔRSP?", "opts": ["HL", "SAS", "ASA", "SSA"], "explain": "Right angles, legs PQ ≅ RS, and the shared hypotenuse PR (reflexive property): hypotenuse-leg."}, {"sec": "u5", "type": "mc", "kicker": "5.4 Proofs", "text": "What is usually the LAST line of a triangle congruence proof?", "opts": ["The congruence statement, with SSS, SAS, ASA, AAS, or HL as the reason", "The given information", "The reflexive property", "A list of all six congruent parts"], "explain": "Build up three pairs of congruent parts, then finish with the triangle congruence and the shortcut you used."}, {"sec": "u5", "type": "mc", "kicker": "5.3 Not Enough", "text": "All three pairs of corresponding angles of two triangles are congruent, but no sides are marked. Are the triangles congruent?", "opts": ["Not necessarily: AAA shows the same shape, not the same size", "Yes, by AAA", "Yes, by ASA", "Yes, by AAS"], "explain": "Matching angles alone can't rule out one triangle being a bigger copy of the other. You need at least one pair of sides."}, {"sec": "u5", "type": "mc", "kicker": "5.4 CPCTC", "text": "What does CPCTC stand for, and when can you use it?", "opts": ["Corresponding Parts of Congruent Triangles are Congruent; after the triangles are proven congruent", "Congruent Polygons Can Touch Corners; at the start of any proof", "Corresponding Parts of Congruent Triangles are Congruent; as one of the three pairs for SAS", "Congruent Points Create Triangle Congruence; only with HL"], "explain": "CPCTC comes after a line like ΔABC ≅ ΔDEF, to prove one particular side or angle."}, {"sec": "u5", "type": "mc", "kicker": "5.4 CPCTC", "text": "Given ST ≅ VT and TU ⊥ SV at U. After proving ΔSUT ≅ ΔVUT by HL, what reason proves SU ≅ VU?", "opts": ["CPCTC", "Reflexive property", "Definition of perpendicular", "Given"], "explain": "Once the triangles are congruent, their corresponding parts (SU and VU) are congruent: CPCTC."}, {"sec": "u5", "type": "mc", "kicker": "5.4 Proof Reasons", "text": "Given BD ⊥ AC. Which reason lets you write \"∠ADB and ∠CDB are right angles\"?", "opts": ["Definition of perpendicular", "Vertical angles", "Reflexive property", "CPCTC"], "explain": "Perpendicular segments form right angles. Next, \"all right angles are congruent.\""}, {"sec": "u6", "type": "mc", "kicker": "6.1 Proportions", "text": "Solve: 6/9 = n/15.", "opts": ["10", "9", "22.5", "12"], "explain": "Cross multiply: 9n = 6 · 15 = 90, so n = 10. (6/9 and 10/15 both reduce to 2/3.)"}, {"sec": "u6", "type": "mc", "kicker": "6.1 Proportions", "text": "Solve: 4/(b + 3) = 8/10.", "opts": ["2", "5", "1", "7"], "explain": "Cross multiply: 40 = 8(b + 3) = 8b + 24, so 8b = 16 and b = 2."}, {"sec": "u6", "type": "mc", "kicker": "6.1 Scale Factor", "text": "ΔABC ~ ΔDEF, AB = 6 and DE = 15. What is the scale factor of ABC to DEF?", "opts": ["2/5", "5/2", "9", "3/5"], "explain": "The scale factor of ABC to DEF is AB/DE = 6/15 = 2/5."}, {"sec": "u6", "type": "mc", "kicker": "6.1 Scale Factor", "text": "ΔABC ~ ΔDEF with AB = 12, DE = 9, and BC = 20. What is EF?", "opts": ["15", "12", "26.7", "11"], "explain": "AB/DE = BC/EF → 12/9 = 20/EF → 12 · EF = 180 → EF = 15."}, {"sec": "u6", "type": "mc", "kicker": "6.1 Perimeters", "text": "Two similar quadrilaterals have scale factor 3/4 (first to second). The first has perimeter 36. What is the perimeter of the second?", "opts": ["48", "27", "36", "12"], "explain": "The ratio of perimeters equals K: 36/P = 3/4 → 3P = 144 → P = 48."}, {"sec": "u6", "type": "mc", "kicker": "6.1 Similar Rectangles", "text": "Is a 12 × 8 rectangle similar to a 20 × 15 rectangle?", "opts": ["No: 12/20 = 3/5 but 8/15 ≠ 3/5", "Yes: both are rectangles", "Yes: 12/20 = 3/5", "No: 20 is not a multiple of 12"], "explain": "Similar rectangles need the SAME ratio on both pairs of sides. 12/20 = 0.6 but 8/15 ≈ 0.53."}, {"sec": "u6", "type": "mc", "kicker": "6.1 Geometric Mean", "text": "What is the geometric mean of 8 and 18?", "opts": ["12", "13", "144", "10"], "explain": "x² = 8 · 18 = 144, so x = 12. (The average, 13, is the arithmetic mean.)"}, {"sec": "u6", "type": "mc", "kicker": "6.1 Similarity Statements", "text": "ABCD ~ WXYZ. Which angle corresponds to ∠C?", "opts": ["∠Y", "∠X", "∠Z", "∠W"], "explain": "Match by position: A ↔ W, B ↔ X, C ↔ Y, D ↔ Z."}, {"sec": "u6", "type": "mc", "kicker": "6.1 Similarity Statements", "text": "ABCD ~ WXYZ. Which proportion is correct?", "opts": ["AB/WX = BC/XY", "AB/WX = BC/YZ", "AB/XY = BC/WX", "AB/WZ = BC/XY"], "explain": "Corresponding sides: AB ↔ WX and BC ↔ XY. Both ratios equal K."}, {"sec": "u6", "type": "mc", "kicker": "6.1 Real World", "text": "A 6 in × 4 in photo is enlarged so it is 15 in wide. How tall is the enlargement?", "opts": ["10 in", "9 in", "6 in", "7.5 in"], "explain": "6/15 = 4/h → 6h = 60 → h = 10. The enlargement has K = 15/6 = 5/2, so 4 · 5/2 = 10."}, {"sec": "u6", "type": "mc", "kicker": "6.2 Checking Sides", "text": "Triangle 1 has sides 6, 9, 12. Triangle 2 has sides 10, 15, 20. Are they similar?", "opts": ["Yes, by SSS~ (K = 3/5)", "No: the sides are different", "Yes, by AA~", "Not enough information"], "explain": "6/10 = 9/15 = 12/20 = 3/5. All three ratios match."}, {"sec": "u6", "type": "mc", "kicker": "6.2 Checking Sides", "text": "Triangle 1 has sides 4, 7, 9. Triangle 2 has sides 8, 14, 20. Are they similar?", "opts": ["No: 9/20 ≠ 1/2", "Yes: 4/8 = 7/14 = 1/2", "Yes, by SAS~", "Yes, by AA~"], "explain": "Two ratios match (1/2) but the third pair, 9/20, does not. All three must match for SSS~."}, {"sec": "u6", "type": "mc", "kicker": "6.2 SAS~", "text": "AB = 6, AC = 10, DE = 9, DF = 15, and ∠A ≅ ∠D. Which statement is correct?", "opts": ["ΔABC ~ ΔDEF by SAS~", "ΔABC ~ ΔDEF by AA~", "ΔABC ~ ΔDEF by SSS~", "They are not similar"], "explain": "6/9 = 10/15 = 2/3 and ∠A is the angle between AB and AC, so SAS~ works."}, {"sec": "u6", "type": "mc", "kicker": "6.2 Missing Side", "text": "ΔABC ~ ΔDEF with AB = 8, BC = 12, and DE = 6. Find EF.", "opts": ["9", "16", "4", "8"], "explain": "AB/DE = BC/EF → 8/6 = 12/EF → EF = 72/8 = 9."}, {"sec": "u6", "type": "mc", "kicker": "6.2 Overlapping Triangles", "text": "DE ∥ BC in ΔABC, with AD = 4, AB = 10, and DE = 6. Find BC.", "opts": ["15", "9.6", "2.4", "24"], "explain": "ΔADE ~ ΔABC, so AD/AB = DE/BC → 4/10 = 6/BC → BC = 60/4 = 15."}, {"sec": "u6", "type": "mc", "kicker": "6.2 Angle Check", "text": "Triangle 1 has angles 50° and 70°. Triangle 2 has angles 70° and 60°. Are they similar?", "opts": ["Yes, by AA~ (the third angles are 60° and 50°)", "No: the angles are different", "Yes, by SSS~", "Not enough information"], "explain": "Triangle 1 is 50°, 70°, 60° and triangle 2 is 70°, 60°, 50°. All three angles match, and AA~ needs only two."}, {"sec": "u6", "type": "mc", "kicker": "6.2 Similarity Statement", "text": "In ΔABC and ΔDEF, ∠A ≅ ∠E and ∠B ≅ ∠D. Which similarity statement is correct?", "opts": ["ΔABC ~ ΔEDF", "ΔABC ~ ΔDEF", "ΔABC ~ ΔEFD", "ΔABC ~ ΔFED"], "explain": "Match by position: A ↔ E, B ↔ D, so C ↔ F. That gives ΔABC ~ ΔEDF."}, {"sec": "u6", "type": "mc", "kicker": "6.2 Not a Shortcut", "text": "Two triangles have two pairs of proportional sides and a pair of congruent angles that is NOT between those sides. Can you conclude they are similar?", "opts": ["No: that is SSA, not a shortcut", "Yes, by SAS~", "Yes, by AA~", "Yes, by SSS~"], "explain": "SAS~ needs the INCLUDED angle. An angle outside the two sides doesn't guarantee the shape."}, {"sec": "u6", "type": "mc", "kicker": "6.3 Proof Reasons", "text": "DE ∥ BC in ΔABC, D on AB and E on AC. What reason proves ∠ADE ≅ ∠ABC?", "opts": ["Corresponding angles postulate", "Vertical angles are congruent", "Reflexive property", "Alternate interior angles theorem"], "explain": "DE and BC are parallel, cut by transversal AB: ∠ADE and ∠ABC are corresponding angles."}, {"sec": "u6", "type": "mc", "kicker": "6.3 Proof Reasons", "text": "Overlapping triangles ΔADE and ΔABC share ∠A. What reason lets you write ∠A ≅ ∠A?", "opts": ["Reflexive property", "Vertical angles are congruent", "Given", "Corresponding angles postulate"], "explain": "A shared angle is congruent to itself: reflexive property."}, {"sec": "u6", "type": "mc", "kicker": "6.3 Proof Reasons", "text": "Given ∠PQR and ∠XYZ are right angles. What reason proves ∠PQR ≅ ∠XYZ?", "opts": ["All right angles are congruent", "Reflexive property", "Vertical angles are congruent", "SAS~"], "explain": "Any two right angles are congruent."}, {"sec": "u6", "type": "mc", "kicker": "6.3 Last Line", "text": "Given: ∠N ≅ ∠Q and MN/PQ = NO/QR. What is the final reason for ΔMNO ~ ΔPQR?", "opts": ["SAS~", "AA~", "SSS~", "Reflexive property"], "explain": "Two proportional sides plus the angle between them (∠N is between MN and NO): SAS~."}, {"sec": "u6", "type": "mc", "kicker": "6.3 Last Line", "text": "Given: AB/DE = BC/EF = AC/DF. What is the final reason for ΔABC ~ ΔDEF?", "opts": ["SSS~", "SAS~", "AA~", "Given"], "explain": "All three pairs of sides are proportional: SSS~."}, {"sec": "u6", "type": "mc", "kicker": "6.3 Equilateral", "text": "Given: ΔSTU and ΔVWX are equilateral. Why are they similar?", "opts": ["AA~: every angle is 60°", "SSS~: all sides are congruent", "They are congruent", "SAS~: they share an angle"], "explain": "Every angle of an equilateral triangle is 60°, so two pairs of angles match: AA~."}, {"sec": "u6", "type": "mc", "kicker": "6.3 Strategy", "text": "The Given line says a pair of sides is parallel. What should you look for next?", "opts": ["Corresponding or alternate interior angles", "Congruent sides for SSS~", "A midpoint", "The hypotenuse"], "explain": "Parallel sides give congruent angles, which you can use for AA~."}, {"sec": "u6", "type": "mc", "kicker": "6.3 Last Line", "text": "What is usually the LAST line of a similarity proof?", "opts": ["The similarity statement, with AA~, SAS~ or SSS~ as the reason", "The given information", "The reflexive property", "A list of all the congruent angles"], "explain": "Build up your pairs of angles or sides first, then finish with the similarity statement and the shortcut you used."}, {"sec": "u6", "type": "mc", "kicker": "6.4 Altitude", "text": "The altitude to the hypotenuse splits it into pieces of length 4 and 9. Find the altitude.", "opts": ["6", "6.5", "13", "36"], "explain": "h² = 4 · 9 = 36, so h = 6."}, {"sec": "u6", "type": "mc", "kicker": "6.4 Altitude", "text": "The altitude to the hypotenuse is 6, and one piece of the hypotenuse is 4. How long is the other piece?", "opts": ["9", "1.5", "2", "24"], "explain": "4/6 = 6/y → 4y = 36 → y = 9."}, {"sec": "u6", "type": "mc", "kicker": "6.4 Altitude", "text": "The pieces of the hypotenuse are 5 and 20. Find the altitude.", "opts": ["10", "12.5", "15", "100"], "explain": "h² = 5 · 20 = 100, so h = 10."}, {"sec": "u6", "type": "mc", "kicker": "6.4 Altitude — Radicals", "text": "The pieces of the hypotenuse are 4 and 10. Find the altitude.", "opts": ["2√10 ≈ 6.3", "7", "14", "√14 ≈ 3.7"], "explain": "h² = 4 · 10 = 40, so h = √40 = 2√10 ≈ 6.3."}, {"sec": "u6", "type": "mc", "kicker": "6.4 Leg Rule", "text": "Right ΔABC (right angle at C) has altitude CD, with AD = 3 and DB = 9. How long is leg AC?", "opts": ["6", "4.5", "9", "3√3"], "explain": "AB = 3 + 9 = 12. AC² = AD · AB = 3 · 12 = 36, so AC = 6."}, {"sec": "u6", "type": "mc", "kicker": "6.4 Leg Rule", "text": "The altitude splits a hypotenuse into pieces 16 and 9. How long is the leg next to the piece of length 16?", "opts": ["20", "12", "25", "√(16 · 9)"], "explain": "The whole hypotenuse is 25. Leg² = 16 · 25 = 400, so the leg is 20. (The other leg is √(9 · 25) = 15.)"}, {"sec": "u6", "type": "mc", "kicker": "6.4 Setting Up", "text": "Which proportion is correct for AD, AC, and AB (altitude CD, right angle at C)?", "opts": ["AD/AC = AC/AB", "AD/AC = AB/AC", "AD/CD = AB/AC", "AC/AD = CB/AB"], "explain": "AC is the geometric mean of AD and AB, so it appears twice in the middle: AD/AC = AC/AB."}, {"sec": "u6", "type": "mc", "kicker": "6.4 Check Your Work", "text": "Right ΔPQR has altitude QS to hypotenuse PR, with PS = 2 and SR = 8. Find QS.", "opts": ["4", "5", "16", "√10"], "explain": "QS² = 2 · 8 = 16, so QS = 4."}, {"sec": "u6", "type": "mc", "kicker": "6.4 Altitude from the Legs", "text": "A right triangle has legs 6 and 8 and hypotenuse 10. How long is the altitude to the hypotenuse?", "opts": ["4.8", "5", "7", "2.4"], "explain": "Area = ½ · 6 · 8 = 24 = ½ · 10 · h, so h = 4.8."}, {"sec": "u6", "type": "mc", "kicker": "6.4 Area", "text": "Altitude 6 splits a hypotenuse into pieces 4 and 9. What is the area of the whole triangle?", "opts": ["39", "78", "54", "24"], "explain": "The hypotenuse is 4 + 9 = 13, so area = ½ · 13 · 6 = 39."}, {"sec": "u6", "type": "mc", "kicker": "6.4 Altitude", "text": "The altitude to the hypotenuse is 6 and one piece of the hypotenuse is 12. How long is the other piece?", "opts": ["3", "2", "72", "18"], "explain": "12/6 = 6/y → 12y = 36 → y = 3."}, {"sec": "u6", "type": "mc", "kicker": "6.6 Midsegment", "text": "D is the midpoint of AB and E is the midpoint of AC. AC = 26. Find EC.", "opts": ["13", "26", "52", "6.5"], "explain": "E is the midpoint of AC, so EC = ½ · 26 = 13."}, {"sec": "u6", "type": "mc", "kicker": "6.6 Midsegment with Algebra", "text": "DE is a midsegment, DE = 3x + 5 and BC = 34. Solve for x.", "opts": ["4", "8", "2", "7"], "explain": "DE = ½ · BC = 17, so 3x + 5 = 17 → 3x = 12 → x = 4. (Check: 3 · 4 + 5 = 17 ✓)"}, {"sec": "u6", "type": "mc", "kicker": "6.6 Midpoint Algebra", "text": "D is the midpoint of AC. AD = 3x + 1 and DC = 5x − 7. Find AC.", "opts": ["26", "13", "4", "52"], "explain": "A midpoint makes the halves equal: 3x + 1 = 5x − 7 → 8 = 2x → x = 4. Then AD = 13, DC = 13, and AC = 26."}, {"sec": "u6", "type": "mc", "kicker": "6.6 Midsegment Triangle", "text": "A triangle has sides 14, 18 and 22. The three midsegments form a smaller triangle. What is its perimeter?", "opts": ["27", "54", "14", "21"], "explain": "Each midsegment is half of the side it is parallel to: 7, 9, and 11. Perimeter = 7 + 9 + 11 = 27 (half of 54)."}, {"sec": "u6", "type": "mc", "kicker": "6.6 Proportionality with Algebra", "text": "DE ∥ BC. AD = 2x, DB = 12, AE = x + 1, EC = 9. Solve for x.", "opts": ["2", "4", "3", "6"], "explain": "AD/DB = AE/EC → 2x/12 = (x + 1)/9 → 18x = 12x + 12 → 6x = 12 → x = 2. (Check: AD = 4, AE = 3, and 4/12 = 3/9 ✓)"}, {"sec": "u6", "type": "mc", "kicker": "6.6 Converse", "text": "In ΔABC, D is on AB and E is on AC with AD = 10, DB = 15, AE = 12, EC = 18. Is DE ∥ BC?", "opts": ["Yes: 10/15 = 12/18", "No: 10/15 ≠ 12/18", "Yes: AD + DB = AE + EC", "Not enough information"], "explain": "Both ratios reduce to 2/3. If a line divides two sides proportionally, it is parallel to the third side (the converse)."}, {"sec": "u6", "type": "mc", "kicker": "6.6 Converse", "text": "In ΔABC, D is on AB and E is on AC with AD = 9, DB = 12, AE = 6, EC = 9. Is DE ∥ BC?", "opts": ["No: 9/12 ≠ 6/9", "Yes: 9/12 = 6/9", "Yes: both ratios are less than 1", "Not enough information"], "explain": "9/12 = 3/4 but 6/9 = 2/3. The sides are not divided proportionally, so DE is not parallel to BC."}, {"sec": "u6", "type": "mc", "kicker": "6.6 Angle Bisector", "text": "The bisector of ∠A in ΔABC meets BC at D with BD = 6 and DC = 9. If AB = 8, find AC.", "opts": ["12", "5.3", "11", "14"], "explain": "BD/DC = AB/AC → 6/9 = 8/AC → 6 · AC = 72 → AC = 12."}, {"sec": "u6", "type": "mc", "kicker": "6.6 Set Up", "text": "DE ∥ BC in ΔABC, with D on AB and E on AC. Which proportion is correct?", "opts": ["AD/DB = AE/EC", "AD/DB = EC/AE", "AD/AB = AE/EC", "DE/BC = AD/DB"], "explain": "The two sides are cut in the same order: top piece over bottom piece on each. (DE/BC = AD/AB, not AD/DB.)"}, {"sec": "u6", "type": "mc", "kicker": "6.7 Pythagorean Triples", "text": "Which set of numbers is a Pythagorean triple?", "opts": ["20, 21, 29", "6, 7, 10", "9, 12, 16", "10, 24, 27"], "explain": "20² + 21² = 400 + 441 = 841 = 29². The others fail: 36 + 49 = 85 ≠ 100, 81 + 144 = 225 ≠ 256, 100 + 576 = 676 ≠ 729."}, {"sec": "u6", "type": "mc", "kicker": "6.7 Scaling a Triple", "text": "A right triangle with sides 8, 15 and 17 is enlarged by a scale factor of 4. What is the length of the new hypotenuse?", "opts": ["68", "21", "136", "34"], "explain": "The hypotenuse is the longest side, 17. Multiply by the scale factor: 17 · 4 = 68. (The new triangle is 32, 60, 68.)"}, {"sec": "u6", "type": "mc", "kicker": "6.7 Scaling a Triple", "text": "The triple 7, 24, 25 is multiplied by k = 3. What is the perimeter of the new right triangle?", "opts": ["168", "56", "84", "504"], "explain": "New sides: 21, 72, 75. Perimeter = 21 + 72 + 75 = 168 (which is 3 · 56)."}, {"sec": "u6", "type": "mc", "kicker": "6.7 Primitive Triples", "text": "Which of these Pythagorean triples is NOT primitive?", "opts": ["15, 36, 39", "8, 15, 17", "20, 21, 29", "9, 40, 41"], "explain": "15, 36 and 39 all share the factor 3 (it is 5, 12, 13 with k = 3). The other three have no common divisor except 1."}, {"sec": "u6", "type": "mc", "kicker": "6.7 Using a Triple", "text": "A 65-inch TV has a length of 56 inches (65 is the diagonal). What is the width?", "opts": ["33 in", "9 in", "41 in", "31 in"], "explain": "Width² = 65² − 56² = 4225 − 3136 = 1089, so width = 33. (33, 56, 65 is itself a Pythagorean triple.)"}, {"sec": "u6", "type": "mc", "kicker": "6.7 Reducing", "text": "By what scale factor would you reduce a 65-inch TV to make a 13-inch TV?", "opts": ["1/5", "5", "13/52", "4/5"], "explain": "K = new ÷ old = 13/65 = 1/5. It is a reduction because K < 1."}, {"sec": "u6", "type": "mc", "kicker": "6.7 Similar Right Triangles", "text": "Triangle A has sides 9, 12, 15 and triangle B has sides 6, 8, 10. Are they similar?", "opts": ["Yes: all three ratios equal 3/2", "No: the sides are different", "Yes: both have a side of 12", "No: 9 + 12 ≠ 15"], "explain": "Match smallest with smallest: 9/6 = 12/8 = 15/10 = 3/2. All three ratios match, so they are similar by SSS~."}, {"sec": "u6", "type": "mc", "kicker": "6.7 Similar or Not", "text": "Triangle A has sides 6, 8, 11 and triangle B has sides 12, 16, 20. Are they similar?", "opts": ["No: 6/12 = 8/16 but 11/20 is different", "Yes: 6/12 = 8/16", "Yes: both are right triangles", "No: the perimeters are different"], "explain": "Two ratios match (1/2) but 11/20 = 0.55 does not. All three ratios must match for SSS~."}, {"sec": "u6", "type": "mc", "kicker": "6.7 Scale Factor", "text": "A right triangle has legs 18 and 24. Find the hypotenuse.", "opts": ["30", "42", "21", "15"], "explain": "18 and 24 are 6 · 3 and 6 · 4, so this is the 3-4-5 triangle with k = 6. Hypotenuse = 5 · 6 = 30. (Or 18² + 24² = 900.)"}, {"sec": "u6", "type": "mc", "kicker": "6.7 Leg Rule", "text": "In a right triangle with hypotenuse 20 and a leg of 12, the altitude to the hypotenuse creates a piece next to the leg of 12. How long is that piece?", "opts": ["7.2", "8", "16", "6"], "explain": "Leg² = (piece next to it) · (whole hypotenuse): 12² = x · 20 → 144 = 20x → x = 7.2."}, {"sec": "u6", "type": "mc", "kicker": "6.9 Scale Factor", "text": "A dilation turns a side of length 6 into a side of length 15. What is the scale factor, and is it an enlargement or a reduction?", "opts": ["K = 5/2, an enlargement", "K = 2/5, a reduction", "K = 5/2, a reduction", "K = 9, an enlargement"], "explain": "K = new ÷ old = 15/6 = 5/2. Since K > 1 the figure gets bigger."}, {"sec": "u6", "type": "mc", "kicker": "6.9 Scale Factor", "text": "A side of length 5 is dilated to a side of length 2. What is K, and what kind of dilation is it?", "opts": ["K = 2/5, a reduction", "K = 5/2, an enlargement", "K = 3, a reduction", "K = 2/5, an enlargement"], "explain": "K = new ÷ old = 2/5, which is less than 1, so the figure shrinks: a reduction."}, {"sec": "u6", "type": "mc", "kicker": "6.9 Enlargement or Reduction", "text": "Which scale factor produces a reduction?", "opts": ["3/4", "5/4", "1", "7/2"], "explain": "A reduction needs 0 < K < 1. K = 1 leaves the size unchanged, and anything above 1 enlarges."}, {"sec": "u6", "type": "mc", "kicker": "6.9 Origin", "text": "Dilate the point (3, −5) by K = 2 with the center at the origin. What is the image?", "opts": ["(6, −10)", "(5, −3)", "(1.5, −2.5)", "(−6, 10)"], "explain": "With the origin as the center, multiply both coordinates: (2 · 3, 2 · (−5)) = (6, −10)."}, {"sec": "u6", "type": "mc", "kicker": "6.9 Origin", "text": "Apply D<sub>1/4<\/sub> (center at the origin) to the point (8, −12).", "opts": ["(2, −3)", "(32, −48)", "(4, −8)", "(−2, 3)"], "explain": "Multiply each coordinate by 1/4: (8/4, −12/4) = (2, −3)."}, {"sec": "u6", "type": "mc", "kicker": "6.9 Other Center", "text": "Dilate A(4, 2) by K = 3 with the center at (2, 1). What is the image A′?", "opts": ["(8, 4)", "(12, 6)", "(6, 3)", "(10, 5)"], "explain": "Find the distance from the center: A is 2 right and 1 up from (2, 1). Triple it: 6 right and 3 up. A′ = (2 + 6, 1 + 3) = (8, 4). (12, 6) would be the dilation about the ORIGIN."}, {"sec": "u6", "type": "mc", "kicker": "6.9 Other Center", "text": "Dilate P(1, 5) by K = 3 with the center at (−1, 4). What is P′?", "opts": ["(5, 7)", "(3, 15)", "(2, 1)", "(8, 9)"], "explain": "P is 2 right and 1 up from the center (−1, 4). Triple it: 6 right and 3 up. P′ = (−1 + 6, 4 + 3) = (5, 7)."}, {"sec": "u6", "type": "mc", "kicker": "6.9 Reduction, Other Center", "text": "Dilate Q(6, 9) by K = 1/2 with the center at (2, 5). What is Q′?", "opts": ["(4, 7)", "(3, 4.5)", "(8, 14)", "(2, 2)"], "explain": "Q is 4 right and 4 up from (2, 5). Half of that is 2 right and 2 up: Q′ = (2 + 2, 5 + 2) = (4, 7)."}, {"sec": "u6", "type": "mc", "kicker": "6.9 Finding the Center", "text": "A dilation with K = 2 maps A(3, 2) to A′(5, 2) and B(3, 4) to B′(5, 6). Where is the center?", "opts": ["(1, 2)", "(3, 2)", "(4, 2)", "(2, 3)"], "explain": "The center, a point, and its image are collinear, and the image is twice as far from the center. For A: center = 2A − A′ = (6 − 5, 4 − 2) = (1, 2). Check with B: (6 − 5, 8 − 6) = (1, 2) ✓."}, {"sec": "u6", "type": "mc", "kicker": "6.9 Properties", "text": "Which of these is the same before and after a dilation?", "opts": ["The angle measures", "The side lengths", "The perimeter", "The area"], "explain": "A dilation keeps the shape (angle measures, and parallel sides stay parallel) but changes the size, so lengths, perimeter and area all change unless K = 1."}, {"sec": "u6", "type": "mc", "kicker": "6.9 Properties", "text": "In a dilation, a point P, its image P′, and the center of dilation are always:", "opts": ["Collinear (on one line)", "The vertices of a right angle", "Equally far apart", "On the same circle"], "explain": "Every point moves along a line through the center, which is why you can find the center by extending lines through corresponding points until they meet."}, {"sec": "u6", "type": "mc", "kicker": "6.10 Shadow Tips Meet", "text": "Maya is 1.5 m tall and stands 12 m from a tree so that the tip of her shadow reaches the tip of the tree's shadow. Her shadow is 3 m long. How tall is the tree?", "opts": ["7.5 m", "6 m", "1.5 m", "9 m"], "explain": "Her shadow is 3 m, and the tree's whole shadow is 3 + 12 = 15 m. So 1.5/3 = H/15 → H = 7.5 m."}, {"sec": "u6", "type": "mc", "kicker": "6.10 Guy Wire", "text": "A 6 ft pole is placed so that its base is 4 ft from a stake, and it just touches a wire that runs from the stake to the top of a tower. The tower is 20 ft behind the pole. How long is the wire, to the nearest foot?", "opts": ["43 ft", "36 ft", "52 ft", "30 ft"], "explain": "The tower is 4 + 20 = 24 ft from the stake. Similar triangles: 6/4 = H/24 → H = 36 ft. The wire is the hypotenuse: √(24² + 36²) = √1872 ≈ 43.3, so 43 ft."}, {"sec": "u6", "type": "mc", "kicker": "6.10 Scale Drawing", "text": "A scale drawing of a rectangular park uses 1 cm = 25 m. The drawing is 3.2 cm by 2.4 cm. What is the park's actual perimeter?", "opts": ["280 m", "11.2 m", "140 m", "4800 m"], "explain": "Actual size: 3.2 · 25 = 80 m and 2.4 · 25 = 60 m. Perimeter = 2(80 + 60) = 280 m."}, {"sec": "u6", "type": "mc", "kicker": "6.10 Scale Drawing", "text": "A rectangular floor is 50 ft long and 30 ft wide. In a scale drawing the length is 10 in. What is the perimeter of the floor in the drawing?", "opts": ["32 in", "160 in", "16 in", "80 in"], "explain": "K = 10/50 = 1/5, so the width is 30/5 = 6 in. Perimeter = 2(10 + 6) = 32 in."}, {"sec": "u6", "type": "mc", "kicker": "6.10 Area Ratio", "text": "Two similar rectangles have K (left to right) = 1/4. The left rectangle is 3 by 5. What is the area of the right rectangle?", "opts": ["240", "60", "120", "15"], "explain": "The right rectangle is 4 times as big in each direction: 12 by 20, so its area is 240. (Check: the area ratio is 15/240 = 1/16 = (1/4)².)"}];
+var SECS=[["all","Mixed midterm"],["u1","Unit 1"],["u2","Unit 2"],["u3","Unit 3"],["u4","Unit 4"],["u5","Unit 5"],["u6","Unit 6"]];
+var Q = ALLQ.slice(), idx = 0, score = 0, answered = false, missed = [], currentSec = 'all';
+var LET=['A','B','C','D','E'];
+function $(id){ return document.getElementById(id); }
+function shuf(n){ var a=[],i,j,t; for(i=0;i<n;i++) a.push(i); for(i=n-1;i>0;i--){ j=Math.floor(Math.random()*(i+1)); t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function optBtn(letter, html, onclick){ var b=document.createElement('button'); b.className='opt'; b.innerHTML='<span class="letter">'+letter+'</span><span>'+html+'</span>'; b.addEventListener('click', onclick); return b; }
+function finish(ok, q){
+  answered = true; if(ok) score++; else missed.push(q);
+  $('scoreLive').textContent = 'Score: '+score;
+  var ex=$('explain'); ex.innerHTML='<b>'+(ok?'Correct. ':'Not quite. ')+'</b>'+q.explain; ex.classList.add('show');
+  $('btnNext').disabled=false; $('btnCheck').style.display='none';
+}
+function showCheck(on){ var b=$('btnCheck'); b.style.display='inline-block'; b.disabled=!on; }
+
+function rMC(q){
+  var wrap=$('optsWrap'), order=shuf(q.opts.length), btns=[];
+  order.forEach(function(orig,i){
+    var b=optBtn(LET[i], q.opts[orig], function(){
+      if(answered) return;
+      btns.forEach(function(x,pos){ var o=order[pos]; x.classList.add('locked'); if(o===0) x.classList.add('correct'); else if(o===orig) x.classList.add('incorrect'); else x.classList.add('dim'); });
+      finish(orig===0, q);
+    });
+    btns.push(b); wrap.appendChild(b);
+  });
+}
+function rMulti(q){
+  var wrap=$('optsWrap'), order=shuf(q.opts.length), btns=[], sel={};
+  var hint=document.createElement('p'); hint.className='hint'; hint.textContent='Select exactly two answers, then press Check answer.'; wrap.appendChild(hint);
+  function count(){ return Object.keys(sel).length; }
+  order.forEach(function(orig,i){
+    var b=optBtn(LET[i], q.opts[orig], function(){
+      if(answered) return;
+      if(sel[orig]){ delete sel[orig]; b.classList.remove('sel'); }
+      else if(count()<2){ sel[orig]=true; b.classList.add('sel'); }
+      showCheck(count()===2);
+    });
+    btns.push(b); wrap.appendChild(b);
+  });
+  showCheck(false);
+  $('btnCheck').onclick=function(){
+    if(answered || count()!==2) return;
+    var ok=true;
+    btns.forEach(function(x,pos){
+      var o=order[pos], good=q.correct.indexOf(o)>-1, chosen=!!sel[o];
+      x.classList.add('locked'); x.classList.remove('sel');
+      if(good) x.classList.add('correct'); else if(chosen) x.classList.add('incorrect'); else x.classList.add('dim');
+      if(good!==chosen) ok=false;
+    });
+    finish(ok, q);
+  };
+}
+function rDrop(q){
+  var wrap=$('optsWrap'), box=document.createElement('div'); box.className='dropsent'; var sels=[];
+  q.parts.forEach(function(p){
+    if(typeof p==='string'){ var s=document.createElement('span'); s.innerHTML=p; box.appendChild(s); }
+    else {
+      var sel=document.createElement('select'); var ph=document.createElement('option'); ph.value='-1'; ph.textContent='choose…'; sel.appendChild(ph);
+      shuf(p.length).forEach(function(orig){ var o=document.createElement('option'); o.value=String(orig); o.innerHTML=p[orig]; sel.appendChild(o); });
+      sel._answer=p[0];
+      sel.addEventListener('change', function(){ if(!answered) showCheck(sels.every(function(s){return s.value!=='-1';})); });
+      sels.push(sel); box.appendChild(sel);
+    }
+  });
+  wrap.appendChild(box); showCheck(false);
+  $('btnCheck').onclick=function(){
+    if(answered) return; var ok=true;
+    sels.forEach(function(s){
+      var good = s.value==='0'; s.disabled=true; s.classList.add(good?'good':'bad');
+      if(!good){ ok=false; var f=document.createElement('span'); f.className='fix'; f.innerHTML='('+s._answer+')'; s.parentNode.insertBefore(f, s.nextSibling); }
+    });
+    finish(ok, q);
+  };
+}
+function rTwo(q){
+  var wrap=$('optsWrap'), groups=[], chosen=[null,null];
+  [q.a,q.b].forEach(function(p,gi){
+    var lab=document.createElement('div'); lab.className='partlab'; lab.textContent='Part '+(gi?'B':'A'); wrap.appendChild(lab);
+    var pq=document.createElement('p'); pq.className='partq'; pq.innerHTML=p[0]; wrap.appendChild(pq);
+    var order=shuf(p[1].length), btns=[];
+    order.forEach(function(orig,i){
+      var b=optBtn(LET[i], p[1][orig], function(){
+        if(answered) return; chosen[gi]=orig;
+        btns.forEach(function(x){ x.classList.remove('sel'); }); b.classList.add('sel');
+        showCheck(chosen[0]!==null && chosen[1]!==null);
+      });
+      btns.push(b); wrap.appendChild(b);
+    });
+    groups.push({btns:btns, order:order});
+  });
+  showCheck(false);
+  $('btnCheck').onclick=function(){
+    if(answered || chosen[0]===null || chosen[1]===null) return; var ok=true;
+    groups.forEach(function(g,gi){
+      g.btns.forEach(function(x,pos){
+        var o=g.order[pos]; x.classList.add('locked'); x.classList.remove('sel');
+        if(o===0) x.classList.add('correct'); else if(o===chosen[gi]) x.classList.add('incorrect'); else x.classList.add('dim');
+      });
+      if(chosen[gi]!==0) ok=false;
+    });
+    finish(ok, q);
+  };
+}
+function rMatch(q){
+  var wrap=$('optsWrap'), n=q.slots.length, placed=[], sel=null, locked=false, i;
+  for(i=0;i<n;i++) placed.push(null);
+  var hint=document.createElement('p'); hint.className='hint'; hint.textContent='Select a block, then select its row (or drag it there). Select a placed block to send it back.'; wrap.appendChild(hint);
+  var bank=document.createElement('div'); bank.className='bank'; wrap.appendChild(bank);
+  var rows=document.createElement('div'); wrap.appendChild(rows);
+  var chips=shuf(n).map(function(orig){
+    var b=document.createElement('button'); b.className='chip2'; b.draggable=true; b.innerHTML=q.chips[orig]; b._orig=orig;
+    b.addEventListener('dragstart',function(e){ if(locked){e.preventDefault();return;} sel=b; try{e.dataTransfer.setData('text/plain',String(orig));}catch(x){} });
+    b.addEventListener('click',function(){ if(locked) return; var at=placed.indexOf(b); if(at>-1){ placed[at]=null; sel=null; } else { sel=(sel===b)?null:b; } draw(); });
+    return b;
+  });
+  var boxes=[];
+  q.slots.forEach(function(lab,si){
+    var row=document.createElement('div'); row.className='slotrow';
+    var l=document.createElement('div'); l.className='slotlab'; l.innerHTML=lab; row.appendChild(l);
+    var box=document.createElement('div'); box.className='slotbox'; boxes.push(box);
+    box.addEventListener('click',function(e){ if(locked || e.target!==box && e.target.className.indexOf('chip2')>-1) return; if(sel){ place(sel,si); } });
+    box.addEventListener('dragover',function(e){ if(!locked){ e.preventDefault(); box.classList.add('over'); } });
+    box.addEventListener('dragleave',function(){ box.classList.remove('over'); });
+    box.addEventListener('drop',function(e){ e.preventDefault(); box.classList.remove('over'); if(locked||!sel) return; place(sel,si); });
+    row.appendChild(box); rows.appendChild(row);
+  });
+  function place(chip,si){
+    var from=placed.indexOf(chip); if(from>-1) placed[from]=null;
+    placed[si]=chip; sel=null; draw();
+  }
+  function draw(){
+    bank.innerHTML='';
+    chips.forEach(function(c){ c.classList.toggle('sel', sel===c); if(placed.indexOf(c)===-1) bank.appendChild(c); });
+    boxes.forEach(function(box,si){
+      box.innerHTML='';
+      if(placed[si]){ placed[si].classList.toggle('sel', false); box.appendChild(placed[si]); }
+      else { var ph=document.createElement('span'); ph.className='ph'; ph.textContent='drop here'; box.appendChild(ph); }
+    });
+    showCheck(placed.every(function(p){return p;}));
+  }
+  draw();
+  $('btnCheck').onclick=function(){
+    if(answered || !placed.every(function(p){return p;})) return; var ok=true; locked=true;
+    boxes.forEach(function(box,si){
+      var good = placed[si]._orig===si; box.classList.add(good?'good':'bad'); placed[si].draggable=false;
+      if(!good){ ok=false; var f=document.createElement('span'); f.className='fix'; f.style.marginLeft='8px'; f.innerHTML='('+q.chips[si]+')'; box.appendChild(f); }
+    });
+    finish(ok, q);
+  };
+}
+function render(){
+  var q=Q[idx];
+  $('qNum').textContent=idx+1; $('qTotal').textContent=Q.length;
+  $('scoreLive').textContent='Score: '+score;
+  $('progressFill').style.width=Math.round((idx/Q.length)*100)+'%';
+  $('qKicker').textContent=UNITLAB[q.sec]+' · '+q.kicker;
+  $('qText').innerHTML=q.text;
+  var dWrap=$('diagramWrap');
+  if(q.diagram && DIAGQ[q.diagram]){ dWrap.style.display='block'; dWrap.innerHTML=DIAGQ[q.diagram](); }
+  else if(q.html){ dWrap.style.display='block'; dWrap.innerHTML='<div class="tbl-wrap">'+q.html+'</div>'; }
+  else { dWrap.style.display='none'; dWrap.innerHTML=''; }
+  $('optsWrap').innerHTML=''; $('explain').classList.remove('show'); $('explain').textContent='';
+  $('btnNext').disabled=true; $('btnCheck').style.display='none'; $('btnCheck').onclick=null; answered=false;
+  ({mc:rMC,multi:rMulti,drop:rDrop,two:rTwo,match:rMatch})[q.type](q);
+}
+function ansText(q){
+  if(q.type==='mc') return q.opts[0];
+  if(q.type==='multi') return q.correct.map(function(i){return q.opts[i];}).join(' / ');
+  if(q.type==='drop') return q.parts.filter(function(p){return typeof p!=='string';}).map(function(p){return p[0];}).join(', ');
+  if(q.type==='match') return q.slots.map(function(sl,i){return sl+' = '+q.chips[i];}).join('; ');
+  return 'A: '+q.a[1][0]+' — B: '+q.b[1][0];
+}
+function nextQuestion(){ if(idx<Q.length-1){ idx++; render(); } else { showResults(); } }
+function showResults(){
+  $('quizArea').style.display='none'; $('resultsArea').style.display='block';
+  $('finalScore').textContent=score+' / '+Q.length;
+  var pct=Math.round((score/Q.length)*100), msg;
+  if(pct===100) msg='Perfect score — locked in.';
+  else if(pct>=80) msg='Strong work. Review the missed ones below and you\'ve got it.';
+  else if(pct>=60) msg='Good start — a few gaps to close. Check the missed questions below.';
+  else msg='Worth another pass through the unit guides before the next round.';
+  $('finalMsg').textContent=msg+' ('+pct+'%)';
+  var list=$('missedList'); list.innerHTML='';
+  if(missed.length===0){ var li=document.createElement('li'); li.textContent='No missed questions — nice.'; list.appendChild(li); }
+  else missed.forEach(function(q){ var li=document.createElement('li'); li.innerHTML='<b>'+q.text+'</b>Correct answer: '+ansText(q); list.appendChild(li); });
+}
+function startSec(k){
+  currentSec=k;
+  function sh(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  if(k==='all'){ Q=[]; ['u1','u2','u3','u4','u5','u6'].forEach(function(u){ Q=Q.concat(sh(ALLQ.filter(function(x){return x.sec===u;})).slice(0,10)); }); Q=sh(Q); }
+  else { Q = sh(ALLQ.filter(function(x){return x.sec===k;})); }
+  idx=0; score=0; missed=[]; answered=false;
+  $('resultsArea').style.display='none'; $('quizArea').style.display='block';
+  var label=k==='all' ? 'ten random questions from each of the six units' : UNITLAB[k];
+  $('heroSub').textContent=Q.length+' questions · '+label+'. These are the unit quiz questions that need no figure, mixed to practice the cumulative midterm. Answer order and question order shuffle every time.';
+  Array.prototype.forEach.call($('secPicker').children, function(b){ b.classList.toggle('active', b.dataset.k===k); });
+  render();
+}
+$('btnNext').addEventListener('click', nextQuestion);
+$('btnRetake').addEventListener('click', function(){ startSec(currentSec); });
+(function(){ var p=$('secPicker');
+  SECS.forEach(function(s){ var n = s[0]==='all'?60:ALLQ.filter(function(x){return x.sec===s[0];}).length; var b=document.createElement('button'); b.textContent=s[1]+' ('+n+')'; b.dataset.k=s[0]; b.onclick=function(){startSec(s[0]);}; p.appendChild(b); });
+})();
+startSec('all');
+</script>
+</body>
+</html>
