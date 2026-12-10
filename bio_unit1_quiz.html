@@ -353,7 +353,11 @@ function render(){
   var optsWrap = document.getElementById('optsWrap');
   optsWrap.innerHTML='';
   var letters=['A','B','C','D'];
-  q.opts.forEach(function(optText, i){
+  var order = q.opts.map(function(_,k){return k;});
+  for(var k=order.length-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=order[k]; order[k]=order[j]; order[j]=t; }
+  shownCorrect = order.indexOf(q.correct);
+  order.forEach(function(orig, i){
+    var optText = q.opts[orig];
     var b = document.createElement('button');
     b.className='opt';
     b.innerHTML = '<span class="letter">'+letters[i]+'</span><span>'+optText+'</span>';
@@ -367,6 +371,7 @@ function render(){
   answered = false;
 }
 
+var shownCorrect = 0;
 function selectAnswer(i){
   if(answered) return;
   answered = true;
@@ -374,15 +379,15 @@ function selectAnswer(i){
   var opts = document.querySelectorAll('.opt');
   opts.forEach(function(el,i2){
     el.classList.add('locked');
-    if(i2===q.correct) el.classList.add('correct');
+    if(i2===shownCorrect) el.classList.add('correct');
     else if(i2===i) el.classList.add('incorrect');
     else el.classList.add('dim');
   });
-  if(i===q.correct){ score++; }
+  if(i===shownCorrect){ score++; }
   else { missed.push(q); }
   document.getElementById('scoreLive').textContent = 'Score: '+score;
   var ex = document.getElementById('explain');
-  ex.innerHTML = '<b>'+(i===q.correct?'Correct. ':'Not quite. ')+'</b>'+q.explain;
+  ex.innerHTML = '<b>'+(i===shownCorrect?'Correct. ':'Not quite. ')+'</b>'+q.explain;
   ex.classList.add('show');
   document.getElementById('btnNext').disabled = false;
 }
