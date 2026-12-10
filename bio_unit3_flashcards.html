@@ -488,7 +488,8 @@ var CATS = [
   {key:'light', label:'Light Reactions', color:'var(--blue)'},
   {key:'calvin', label:'Calvin Cycle & Pigments', color:'var(--violet)'},
   {key:'resp', label:'Cellular Respiration', color:'var(--coral)'},
-  {key:'ferm', label:'Fermentation & Review', color:'var(--ink)'}
+  {key:'ferm', label:'Fermentation & Review', color:'var(--ink)'},
+  {key:'mid', label:'Midterm Skills', color:'var(--blue)'}
 ];
 function catInfo(key){ for(var i=0;i<CATS.length;i++) if(CATS[i].key===key) return CATS[i]; return CATS[0]; }
 
@@ -539,7 +540,13 @@ var CARDS = [
   {cat:'ferm', term:'Lactic acid fermentation', def:'Pyruvate → lactic acid (lactate), regenerating NAD⁺. Done by some bacteria, fungi, and our muscle cells.', extra:'Cheese, yogurt, sore muscles, tooth decay from mouth bacteria.', diagram:null},
   {cat:'ferm', term:'Interdependence', def:'The products of photosynthesis are the reactants of cellular respiration, and the reactants of photosynthesis are the products of respiration.', extra:'Photosynthesis = energy capture (chloroplast). Respiration = energy release (mitochondria).', diagram:diagEnergyCycle},
   {cat:'ferm', term:'BTB (bromothymol blue)', def:'An indicator: blue = more O₂, yellow = more CO₂, green = both.', extra:'Breathing into BTB water turns it yellow; a plant in light turns it back to blue.', diagram:null},
-  {cat:'ferm', term:'Factors that affect photosynthesis', def:'Light intensity, CO₂ concentration, and temperature.', extra:'Light and CO₂ graphs level off at some point; too much heat lowers the rate because enzymes stop working well.', diagram:null}
+  {cat:'ferm', term:'Factors that affect photosynthesis', def:'Light intensity, CO₂ concentration, and temperature.', extra:'Light and CO₂ graphs level off at some point; too much heat lowers the rate because enzymes stop working well.', diagram:null},
+  {cat:'mid', term:"Pigments and color", def:"A pigment looks the color it reflects. Chlorophyll a absorbs mainly violet-blue and red.", extra:"Carotenoids absorb blue-green and show in autumn when chlorophyll breaks down.", diagram:null},
+  {cat:'mid', term:"BTB experiment", def:"Yellow means more CO2. Blue means less CO2.", extra:"In the light, photosynthesis can use more CO2 than respiration makes. In the dark, only respiration adds CO2.", diagram:null},
+  {cat:'mid', term:"When an enzyme fails", def:"Follow the chain: a Krebs enzyme fails, so less NADH and FADH2, weaker H+ gradient, less ATP.", extra:"Always trace the step to its effect on the electron transport chain.", diagram:null},
+  {cat:'mid', term:"Cyanide", def:"Blocks a step in the electron transport chain, so ATP synthase makes almost no ATP.", extra:"Glycolysis still makes a little ATP, so the cell does not drop to zero at once.", diagram:null},
+  {cat:'mid', term:"Where plant mass comes from", def:"About 95% comes from carbon dioxide that the Calvin cycle fixes into sugar, not from the soil.", extra:"Sunlight supplies energy, not matter.", diagram:null},
+  {cat:'mid', term:"ATP yield per glucose", def:"A range of about 30 to 38, not one fixed number.", extra:"Understand the stages instead of memorizing a single value.", diagram:null}
 ];
 
 /* ============ Deck state & rendering ============ */

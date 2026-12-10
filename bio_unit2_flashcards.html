@@ -520,7 +520,8 @@ var CATS = [
   {key:'casestudy', label:'Cell Clinic', color:'var(--coral)'},
   {key:'membrane', label:'Cell Membrane', color:'var(--violet)'},
   {key:'transport', label:'Passive & Osmosis', color:'var(--amber)'},
-  {key:'active', label:'Active Transport', color:'var(--coral)'}
+  {key:'active', label:'Active Transport', color:'var(--coral)'},
+  {key:'mid', label:'Midterm Skills', color:'var(--teal)'}
 ];
 function catInfo(key){ for(var i=0;i<CATS.length;i++) if(CATS[i].key===key) return CATS[i]; return CATS[0]; }
 
@@ -589,7 +590,13 @@ var CARDS = [
   {cat:'active', term:'Na⁺/K⁺ pump', def:'Pumps 3 Na⁺ out and 2 K⁺ in per cycle using ATP. Keeps Na⁺ and K⁺ at the right concentrations.', extra:'It\'s an electrogenic pump: it helps create a voltage across the membrane.', diagram:diagNaKPump},
   {cat:'active', term:'Secondary active transport', def:'Also called cotransport. Uses an existing electrochemical gradient to move another molecule against its gradient; doesn\'t directly use ATP.', extra:'Example: sodium–glucose symport in the intestine.', diagram:null},
   {cat:'active', term:'Exocytosis', def:'The cell secretes molecules by fusing a vesicle (often from the Golgi) with the membrane.', extra:'Bulk transport; requires energy.', diagram:diagBulk},
-  {cat:'active', term:'Endocytosis', def:'The cell takes in molecules or particles by forming new vesicles from its membrane.', extra:'Three types: phagocytosis, pinocytosis, receptor-mediated endocytosis. Requires energy.', diagram:null}
+  {cat:'active', term:'Endocytosis', def:'The cell takes in molecules or particles by forming new vesicles from its membrane.', extra:'Three types: phagocytosis, pinocytosis, receptor-mediated endocytosis. Requires energy.', diagram:null},
+  {cat:'mid', term:"Na+/K+ pump", def:"Active transport that uses ATP to move 3 Na+ out and 2 K+ in, against their gradients.", extra:"Without ATP the pump stops and the ions drift down their gradients.", diagram:null},
+  {cat:'mid', term:"Surface area to volume (cube)", def:"Surface area = 6 x side squared. Volume = side cubed. Divide to get the ratio.", extra:"A 2 cm cube has 3:1 and a 4 cm cube has 1.5:1. Larger cells have a lower ratio.", diagram:null},
+  {cat:'mid', term:"Reading osmosis data", def:"Mass gain means water entered (outside was hypotonic). Mass loss means water left (hypertonic). No change means isotonic.", extra:"The concentration with no change estimates the inside concentration.", diagram:null},
+  {cat:'mid', term:"Dialysis tubing", def:"First find what can pass through. If the solute cannot pass, only water moves, toward the side with more solute.", extra:"A bag of sugar water in distilled water gains mass.", diagram:null},
+  {cat:'mid', term:"Endosymbiotic evidence", def:"Mitochondria and chloroplasts have their own circular DNA and their own ribosomes, and they divide on their own.", extra:"This suggests they began as free-living prokaryotes.", diagram:null},
+  {cat:'mid', term:"Path of a secreted protein", def:"Ribosome on rough ER, vesicle, Golgi apparatus, vesicle, cell membrane (exocytosis).", extra:"Mitochondria supply the ATP for these steps.", diagram:null}
 ];
 
 /* ============ Deck state & rendering ============ */

@@ -319,7 +319,8 @@ var CATS = [
   {key:"rna", label:"5.1 DNA vs. RNA", color:'var(--teal)'},
   {key:"tx", label:"5.1 Transcription", color:'var(--amber)'},
   {key:"tl", label:"5.2 Translation", color:'var(--violet)'},
-  {key:"mut", label:"5.3 Mutations", color:'var(--coral)'}
+  {key:"mut", label:"5.3 Mutations", color:'var(--coral)'},
+  {key:'mid', label:'Midterm Skills', color:'var(--teal)'}
 ];
 function catInfo(key){ for(var i=0;i<CATS.length;i++) if(CATS[i].key===key) return CATS[i]; return CATS[0]; }
 
@@ -366,7 +367,13 @@ var CARDS = [
   {cat:"mut", term:"Deletion", def:"A frameshift mutation in which one base is removed.", extra:"", diagram:null},
   {cat:"mut", term:"Chromosomal mutation", def:"A mutation that changes the structure of chromosomes and can change the location of genes.", extra:"", diagram:null},
   {cat:"mut", term:"Somatic mutation", def:"A mutation in a body cell during a person's lifetime.", extra:"Not passed to offspring.", diagram:null},
-  {cat:"mut", term:"Gametic mutation", def:"A mutation in the sex cells (gametes).", extra:"Only mutations in gametes can be inherited.", diagram:null}
+  {cat:"mut", term:"Gametic mutation", def:"A mutation in the sex cells (gametes).", extra:"Only mutations in gametes can be inherited.", diagram:null},
+  {cat:'mid', term:"mRNA processing", def:"In the nucleus, introns are spliced out, exons are joined, and a 5' cap and poly-A tail are added.", extra:"The finished mRNA then leaves through a nuclear pore.", diagram:null},
+  {cat:'mid', term:"A, P and E sites", def:"A tRNA enters at the A site, holds the growing chain at the P site, and exits at the E site.", extra:"Order: A, then P, then E.", diagram:null},
+  {cat:'mid', term:"mRNA, rRNA, tRNA", def:"mRNA carries the message. rRNA is part of the ribosome. tRNA brings amino acids.", extra:"Three RNAs, three jobs.", diagram:null},
+  {cat:'mid', term:"Nonsense mutation", def:"A substitution that changes a codon into a stop codon, so translation ends early.", extra:"The protein is shorter.", diagram:null},
+  {cat:'mid', term:"Frameshift", def:"An insertion or deletion of 1 or 2 bases shifts the reading frame.", extra:"Every codon after the change is read differently.", diagram:null},
+  {cat:'mid', term:"Promoter mutation", def:"If RNA polymerase cannot bind the promoter, little or no mRNA is made.", extra:"Less mRNA means less of the protein.", diagram:null}
 ];
 
 /* ============ Deck state & rendering ============ */

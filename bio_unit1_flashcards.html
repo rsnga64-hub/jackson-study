@@ -368,7 +368,8 @@ function diagDenaturation(){
 var CATS = [
   {key:'bonding', label:'Bonding & Water', color:'var(--blue)'},
   {key:'macromolecules', label:'Macromolecules', color:'var(--teal)'},
-  {key:'enzymes', label:'Enzymes', color:'var(--coral)'}
+  {key:'enzymes', label:'Enzymes', color:'var(--coral)'},
+  {key:'mid', label:'Midterm Skills', color:'var(--violet)'}
 ];
 function catInfo(key){ for(var i=0;i<CATS.length;i++) if(CATS[i].key===key) return CATS[i]; return CATS[0]; }
 
@@ -396,7 +397,13 @@ var CARDS = [
   {cat:'enzymes', term:'Substrate & Active Site', def:'The substrate is the substance an enzyme works on. It bonds to the enzyme at the active site.', extra:'Like a key fitting a specific lock. Example: Lactase (enzyme) + Lactose (substrate) → Glucose + Galactose (products).', diagram:diagLockKey},
   {cat:'enzymes', term:'Denaturation', def:'When bonds in an enzyme\'s active site weaken and its overall shape changes, outside its optimal temperature/pH range.', extra:'A denatured enzyme\'s active site no longer matches its substrate\'s shape, so no reaction occurs. In this class, zero activity at ANY off-range temperature — too hot OR too cold — is called "denatured."', diagram:diagDenaturation},
   {cat:'enzymes', term:'Enzyme Naming', def:'Most enzymes are named for the substrate they act on.', extra:'Lactase → lactose. Amylase → amylose. Pepsin → peptides. Protease → proteins. Lipase → lipids.', diagram:null},
-  {cat:'enzymes', term:'Allosteric Site', def:'A location on an enzyme separate from the active site, where inhibitors or activators can bind.', extra:'An inhibitor binding here alters the active site so the substrate is rejected; an activator binding here can make the active site accept the substrate.', diagram:null}
+  {cat:'enzymes', term:'Allosteric Site', def:'A location on an enzyme separate from the active site, where inhibitors or activators can bind.', extra:'An inhibitor binding here alters the active site so the substrate is rejected; an activator binding here can make the active site accept the substrate.', diagram:null},
+  {cat:'mid', term:"Competitive inhibitor", def:"Binds the active site and competes with the substrate.", extra:"More substrate can outcompete it, so the rate recovers toward the normal maximum.", diagram:null},
+  {cat:'mid', term:"Noncompetitive inhibitor", def:"Binds a different site and changes the enzyme's shape.", extra:"Extra substrate cannot fully restore the rate.", diagram:null},
+  {cat:'mid', term:"Denaturation", def:"Loss of a protein's 3-D shape when heat or pH breaks the folding bonds.", extra:"The peptide bonds and the amino acid sequence stay intact, but the function is lost.", diagram:null},
+  {cat:'mid', term:"Saturated vs. unsaturated", def:"Saturated fatty acids have no C=C double bonds (straight, usually solid). Unsaturated have one or more (kinked, usually liquid).", extra:"Fats have more C-H bonds per gram than carbohydrates, so they store more energy.", diagram:null},
+  {cat:'mid', term:"Enzymes and activation energy", def:"Activation energy is the energy needed to start a reaction (the peak on the graph).", extra:"Enzymes lower it but do not change the energy of the reactants or products.", diagram:null},
+  {cat:'mid', term:"Exergonic vs. endergonic", def:"Exergonic reactions release energy (products lower than reactants). Endergonic reactions need energy.", extra:"An enzyme does not change which one a reaction is.", diagram:null}
 ];
 
 /* ============ Deck state & rendering ============ */

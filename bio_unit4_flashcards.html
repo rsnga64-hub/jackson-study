@@ -440,7 +440,8 @@ var CATS = [
   {key:"cyc", label:"4.2 Cell Cycle", color:'var(--amber)'},
   {key:"reg", label:"4.2 Regulation & Cancer", color:'var(--coral)'},
   {key:"dna", label:"4.3 DNA Structure", color:'var(--violet)'},
-  {key:"rep", label:"4.3 DNA Replication", color:'var(--ink)'}
+  {key:"rep", label:"4.3 DNA Replication", color:'var(--ink)'},
+  {key:'mid', label:'Midterm Skills', color:'var(--amber)'}
 ];
 function catInfo(key){ for(var i=0;i<CATS.length;i++) if(CATS[i].key===key) return CATS[i]; return CATS[0]; }
 
@@ -519,7 +520,13 @@ var CARDS = [
   {cat:"rep", term:"Ligase", def:"Joins Okazaki fragments and the backbones of the leading and lagging strands together.", extra:null, diagram:diagFork},
   {cat:"rep", term:"Semi-conservative replication", def:"Each new DNA molecule keeps (conserves) one old strand and has one new strand: semi = half.", extra:"The two daughter molecules are identical to each other and to the original.", diagram:diagSemi},
   {cat:"rep", term:"Complementary strand", def:"The strand built opposite a template using the pairing rules A–T and G–C.", extra:"Template ATGC becomes TACG.", diagram:null},
-  {cat:"rep", term:"Mutation", def:"An error that occurs during DNA replication.", extra:"Replication has to be accurate so the new cells get correct information.", diagram:null}
+  {cat:"rep", term:"Mutation", def:"An error that occurs during DNA replication.", extra:"Replication has to be accurate so the new cells get correct information.", diagram:null},
+  {cat:'mid', term:"Leading strand", def:"The new strand built continuously, toward the replication fork.", extra:"DNA polymerase can only add nucleotides in the 5' to 3' direction.", diagram:null},
+  {cat:'mid', term:"Lagging strand", def:"The new strand built in short Okazaki fragments, away from the fork.", extra:"DNA ligase joins the fragments.", diagram:null},
+  {cat:'mid', term:"Chargaff calculation", def:"A = T and G = C. Example: 23% A means 23% T, and G = C = 27%.", extra:"The four percentages add to 100.", diagram:null},
+  {cat:'mid', term:"Time in interphase", def:"The fraction of cells in a stage is the fraction of time spent there.", extra:"168 of 200 cells in interphase in a 20 hour cycle is about 17 hours.", diagram:null},
+  {cat:'mid', term:"p53 failure", def:"A cell with damaged DNA may pass the G1 checkpoint and keep dividing.", extra:"Mutations build up, which raises the risk of cancer.", diagram:null},
+  {cat:'mid', term:"Purines vs. pyrimidines", def:"Purines (A and G) have two rings. Pyrimidines (C and T) have one ring.", extra:"Pure as gold gives A and G; C and T both have a y in their names.", diagram:null}
 ];
 
 /* ============ Deck state & rendering ============ */
