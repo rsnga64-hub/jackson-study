@@ -111,6 +111,9 @@
   .sec-picker{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
   .sec-picker button{font:600 0.8rem Inter,sans-serif;border:1.5px solid var(--border);background:var(--card-bg);color:var(--text-soft);padding:7px 11px;border-radius:999px;cursor:pointer}
   .sec-picker button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .lvl-picker{margin-top:-6px}
+  .lvl-tag{display:inline-block;font:700 0.68rem Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle;border:1.5px solid var(--border);color:var(--text-soft)}
+  .lvl-tag.apply{background:var(--ink);border-color:var(--ink);color:#fff}
 </style>
 </head>
 <body>
@@ -122,6 +125,7 @@
   </div>
 
   <div class="sec-picker" id="secPicker"></div>
+  <div class="sec-picker lvl-picker" id="lvlPicker"></div>
 
   <div id="quizArea">
     <div class="statline">
@@ -434,263 +438,365 @@ function diagramFor(key){
 
 /* ---- question bank ---- */
 var ALLQ = [
-  {sec:'2.1–2.2', kicker:'2.1 Cell Theory', text:'According to your Lecture Notes, which best completes Cell Theory tenet #2?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.1 Cell Theory', text:'According to your Lecture Notes, which best completes Cell Theory tenet #2?', opts:[
     'Cells are the basic units of structure and organization of living things.','Cells are the basic units of structure and function of living things.','Cells only exist in multicellular organisms.','Cells are made only of DNA and protein.'
   ], correct:1, explain:'Your Lecture Notes say "structure and function." (The assigned video phrases it slightly differently, as "structure and organization" — good to recognize both, but the Lecture Notes version is primary.)'},
 
-  {sec:'2.1–2.2', kicker:'2.1 Cell Theory', text:'Which of these is Cell Theory tenet #3?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.1 Cell Theory', text:'Which of these is Cell Theory tenet #3?', opts:[
     'Only animals are made of cells.','Cells can form from non-living matter.','All cells are identical in shape and size.','New cells are produced from existing cells.'
   ], correct:3, explain:'"New cells are produced from existing cells" is the tenet credited to Rudolf Virchow.'},
 
-  {sec:'2.1–2.2', kicker:'2.1 Scientists', text:'Which scientist used an early microscope to examine cork and named the tiny chambers he saw "cells"?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.1 Scientists', text:'Which scientist used an early microscope to examine cork and named the tiny chambers he saw "cells"?', opts:[
     'Anton van Leeuwenhoek','Matthias Schleiden','Rudolf Virchow','Robert Hooke'
   ], correct:3, explain:'Robert Hooke, 1665 — the cork\'s tiny chambers reminded him of small rooms, so he called them "cells."'},
 
-  {sec:'2.1–2.2', kicker:'2.1 Scientists', text:'Anton van Leeuwenhoek is known for:', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.1 Scientists', text:'Anton van Leeuwenhoek is known for:', opts:[
     'Being the first to observe microscopic living organisms ("animalcules") in pond water','Naming cells after looking at cork','Concluding all cells come from preexisting cells','Concluding all animals are made of cells'
   ], correct:0, explain:'He observed pond water and dental scrapings and called the tiny living things he saw "animalcules."'},
 
-  {sec:'2.1–2.2', kicker:'2.1 Scientists', text:'Which scientist concluded "all plants are made of cells"?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.1 Scientists', text:'Which scientist concluded "all plants are made of cells"?', opts:[
     'Theodor Schwann','Rudolf Virchow','Robert Hooke','Matthias Schleiden'
   ], correct:3, explain:'Schleiden — plants. (Schwann is the "all animals" one — easy to mix up since they\'re often mentioned together.)'},
 
-  {sec:'2.1–2.2', kicker:'2.1 Scientists', text:'Which scientist concluded that all cells come from preexisting cells?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.1 Scientists', text:'Which scientist concluded that all cells come from preexisting cells?', opts:[
     'Anton van Leeuwenhoek','Rudolf Virchow','Matthias Schleiden','Theodor Schwann'
   ], correct:1, explain:'Rudolf Virchow — this idea became Cell Theory tenet #3.'},
 
-  {sec:'2.1–2.2', kicker:'2.1 Prokaryote vs. Eukaryote', text:'Which of these is true of a prokaryotic cell?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.1 Prokaryote vs. Eukaryote', text:'Which of these is true of a prokaryotic cell?', opts:[
     'Has membrane-bound organelles but no cell membrane','Is always multicellular','No nucleus and no membrane-bound organelles','Has a nucleus but no ribosomes'
   ], correct:2, explain:'Prokaryotic cells have no nucleus and no membrane-bound organelles — but they DO have ribosomes, a cell membrane, cytoplasm, and DNA.'},
 
-  {sec:'2.1–2.2', kicker:'2.1 Prokaryote vs. Eukaryote — Diagram', text:'This cell has no nucleus, a single loop of DNA, and scattered ribosomes. What kind of cell is it?', diagram:'prokaryotic', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.1 Prokaryote vs. Eukaryote — Diagram', text:'This cell has no nucleus, a single loop of DNA, and scattered ribosomes. What kind of cell is it?', diagram:'prokaryotic', opts:[
     'A cell with membrane-bound organelles','Prokaryotic','A plant cell only','Eukaryotic'
   ], correct:1, explain:'No nucleus plus a single loop of DNA (the nucleoid) is the signature of a prokaryotic cell.'},
 
-  {sec:'2.1–2.2', kicker:'2.1 Prokaryote vs. Eukaryote', text:'Which of these were the first cells on Earth, and changed Earth\'s atmosphere?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.1 Prokaryote vs. Eukaryote', text:'Which of these were the first cells on Earth, and changed Earth\'s atmosphere?', opts:[
     'Cyanobacteria (a prokaryote)','Protists','Eukaryotic cells','Fungi'
   ], correct:0, explain:'Cyanobacteria — a type of prokaryote — were among the first cells on Earth and changed the atmosphere.'},
 
-  {sec:'2.1–2.2', kicker:'2.1 Endosymbiosis', text:'In the two-event version of Endosymbiosis Theory, what does the host cell engulf to eventually form the mitochondrion?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.1 Endosymbiosis', text:'In the two-event version of Endosymbiosis Theory, what does the host cell engulf to eventually form the mitochondrion?', opts:[
     'A cyanobacterium','Another eukaryotic cell','A virus','An α-proteobacterium'
   ], correct:3, explain:'Host cell engulfs an α-proteobacterium → becomes the mitochondrion. (A separate, later engulfment of a cyanobacterium becomes the chloroplast.)'},
 
-  {sec:'2.1–2.2', kicker:'2.1 Endosymbiosis — Diagram', text:'This diagram shows a cell engulfing smaller cells in two steps. What does Endosymbiosis Theory say happens to those engulfed cells?', diagram:'endosymbiosis', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.1 Endosymbiosis — Diagram', text:'This diagram shows a cell engulfing smaller cells in two steps. What does Endosymbiosis Theory say happens to those engulfed cells?', diagram:'endosymbiosis', opts:[
     'They escape the host cell right away','They become permanent, beneficial residents of the host cell — the mitochondrion and chloroplast','They are digested immediately for energy and destroyed','They turn into ribosomes'
   ], correct:1, explain:'Endosymbiosis Theory: the engulfed prokaryotes end up living inside the host, both benefit, and this is passed on to future generations — becoming mitochondria and chloroplasts.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Organelles', text:'Which organelle is surrounded by a double nuclear membrane and is also responsible for synthesizing ribosomal RNA (rRNA)?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.2 Organelles', text:'Which organelle is surrounded by a double nuclear membrane and is also responsible for synthesizing ribosomal RNA (rRNA)?', opts:[
     'Golgi Apparatus','Rough ER','Nucleus','Nucleolus'
   ], correct:2, explain:'The Nucleus — double nuclear membrane, houses/protects DNA, and synthesizes rRNA.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Organelles', text:'What is the Nucleolus responsible for?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.2 Organelles', text:'What is the Nucleolus responsible for?', opts:[
     'Packaging and shipping proteins','Site of ribosome synthesis in the cell','Breaking down hydrogen peroxide','Detoxifying cell wastes'
   ], correct:1, explain:'The Nucleolus is the site of ribosome synthesis in the cell.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Organelles', text:'Which organelle is contiguous with the nucleus, has ribosomes attached, and sends proteins on to the Golgi Apparatus?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.2 Organelles', text:'Which organelle is contiguous with the nucleus, has ribosomes attached, and sends proteins on to the Golgi Apparatus?', opts:[
     'Smooth ER','Rough ER','Lysosome','Peroxisome'
   ], correct:1, explain:'Rough ER — "rough" because of the attached ribosomes; it transports proteins onward to the Golgi.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Organelles — Diagram', text:'This organelle is a stack of curved plates with a receiving (cis) side and a shipping (trans) side. What is it?', diagram:'golgi', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.2 Organelles — Diagram', text:'This organelle is a stack of curved plates with a receiving (cis) side and a shipping (trans) side. What is it?', diagram:'golgi', opts:[
     'Nucleolus','Mitochondrion','Rough ER','Golgi Apparatus'
   ], correct:3, explain:'The Golgi Apparatus — cis face receives from the ER, trans face ships materials out. (Think: Amazon warehouse.)'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Organelles', text:'Which organelle breaks down cell waste and denatured proteins with hydrolytic enzymes, and is also involved in apoptosis (programmed cell death)?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.2 Organelles', text:'Which organelle breaks down cell waste and denatured proteins with hydrolytic enzymes, and is also involved in apoptosis (programmed cell death)?', opts:[
     'Vacuole','Lysosome','Peroxisome','Ribosome'
   ], correct:1, explain:'Lysosome — hydrolytic enzymes break waste into monomers; it\'s also involved in apoptosis.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Organelles', text:'Which organelle uses catalase to break down hydrogen peroxide?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.2 Organelles', text:'Which organelle uses catalase to break down hydrogen peroxide?', opts:[
     'Golgi Apparatus','Peroxisome','Lysosome','Mitochondrion'
   ], correct:1, explain:'Peroxisome — catalase breaks down toxic hydrogen peroxide, alongside lipid hydrolysis.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Organelles', text:'What is the Mitochondrion responsible for?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.2 Organelles', text:'What is the Mitochondrion responsible for?', opts:[
     'Some of the processes that synthesize ATP','Breaking down hydrogen peroxide','Making ribosomal RNA','Storing water for the cell'
   ], correct:0, explain:'The Mitochondrion is responsible for some of the processes that synthesize ATP — the Citric Acid Cycle in the matrix, and oxidative phosphorylation on the inner membrane.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Organelles', text:'The chloroplast\'s internal anatomy is arranged in stacks of thylakoid membranes. What are those stacks called, and why do they matter?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.2 Organelles', text:'The chloroplast\'s internal anatomy is arranged in stacks of thylakoid membranes. What are those stacks called, and why do they matter?', opts:[
     'Cristae — they store DNA','Grana — they increase surface area so more chemical reactions can occur','Vesicles — they transport waste out of the cell','Nucleoids — they hold genetic material'
   ], correct:1, explain:'Grana — stacks of thylakoid membranes; more thylakoids means more surface area for chemical reactions to occur.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Organelles', text:'Per your teacher\'s notes, which category is the Cell Membrane grouped under?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.2 Organelles', text:'Per your teacher\'s notes, which category is the Cell Membrane grouped under?', opts:[
     'Non-Membrane Bound Organelles','It isn\'t classified as an organelle','Membrane Bound Organelles','Cytoskeleton'
   ], correct:0, explain:'Unusual but true, per the slides: Cell Membrane is grouped under Non-Membrane Bound Organelles, alongside cell wall, ribosomes, cytoplasm, cytoskeleton, centriole/spindle fibers, and flagella/cilia.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Organelles', text:'Per your teacher\'s notes, what makes up the Cytoskeleton?', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.2 Organelles', text:'Per your teacher\'s notes, what makes up the Cytoskeleton?', opts:[
     'Actin, Cilia, Flagella','Actin, Microtubules, Actin filaments','Actin, Microtubules, Intermediate filaments','Microtubules, Ribosomes, Centrioles'
   ], correct:1, explain:'Your teacher\'s own notes list "Actin, Microtubules, Actin filaments" (actin appears twice — likely a slide typo, but that\'s what\'s written, not the standard textbook "intermediate filaments").'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Ribosomes — Diagram', text:'This structure has a large and small subunit with a strand threading through the middle. What is it, and what is it doing?', diagram:'ribosome', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.2 Ribosomes — Diagram', text:'This structure has a large and small subunit with a strand threading through the middle. What is it, and what is it doing?', diagram:'ribosome', opts:[
     'Mitochondrion, making ATP','Nucleus, storing DNA','Golgi Apparatus, shipping a protein','Ribosome, making a protein'
   ], correct:3, explain:'A ribosome — made of a large and small subunit — with mRNA threading through as it builds a protein.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Plant vs. Animal — Diagram', text:'This diagram highlights parts found ONLY in the plant cell. Which set is correct?', diagram:'plantAnimal', opts:[
+  {lvl:'R', sec:'2.1–2.2', kicker:'2.2 Plant vs. Animal — Diagram', text:'This diagram highlights parts found ONLY in the plant cell. Which set is correct?', diagram:'plantAnimal', opts:[
     'Nucleus, Ribosomes, Mitochondrion','Cell Wall, Chloroplast, Large Central Vacuole','Lysosome, Peroxisome, Centriole','Cell Membrane, Cytoplasm, Golgi Apparatus'
   ], correct:1, explain:'Cell wall, chloroplast, and a large central vacuole are the classic plant-only features versus an animal cell.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Cell Clinic — Room 1', text:'Room 1: A patient reports constant fatigue with no other symptoms. Which organelle is most likely involved?', opts:[
+  {lvl:'A', sec:'2.1–2.2', kicker:'2.2 Cell Clinic — Room 1', text:'Room 1: A patient reports constant fatigue with no other symptoms. Which organelle is most likely involved?', opts:[
     'Mitochondrion','Ribosome','Nucleus','Golgi Apparatus'
   ], correct:0, explain:'Fatigue points to the Mitochondrion — it\'s responsible for some of the processes that synthesize ATP.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Cell Clinic — Room 3', text:'Room 3: A disorder is passed down from parent to child. Which organelle is most likely involved?', opts:[
+  {lvl:'A', sec:'2.1–2.2', kicker:'2.2 Cell Clinic — Room 3', text:'Room 3: A disorder is passed down from parent to child. Which organelle is most likely involved?', opts:[
     'Golgi Apparatus','Lysosome','Nucleus','Cell Membrane'
   ], correct:2, explain:'Inherited disorders trace back to the Nucleus, which houses and protects the DNA.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Cell Clinic — Room 4', text:'Room 4: A cell needs to build and ship out an antibody (a protein). What is the correct order it travels through the cell?', opts:[
+  {lvl:'A', sec:'2.1–2.2', kicker:'2.2 Cell Clinic — Room 4', text:'Room 4: A cell needs to build and ship out an antibody (a protein). What is the correct order it travels through the cell?', opts:[
     'Nucleus → Mitochondrion → Golgi Apparatus','Golgi Apparatus → Ribosome → Rough ER','Rough ER → Ribosome → Lysosome','Ribosome → Rough ER → Golgi Apparatus → vesicle'
   ], correct:3, explain:'Proteins like antibodies follow: made at the Ribosome → processed by the Rough ER → packaged/shipped by the Golgi Apparatus → sent out in a vesicle.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Cell Clinic — Room 5', text:'Room 5: A cell is experiencing water intoxication — too much water is moving in or out. Which organelle/structure is involved?', opts:[
+  {lvl:'A', sec:'2.1–2.2', kicker:'2.2 Cell Clinic — Room 5', text:'Room 5: A cell is experiencing water intoxication — too much water is moving in or out. Which organelle/structure is involved?', opts:[
     'Cell Membrane','Nucleolus','Peroxisome','Vacuole'
   ], correct:0, explain:'The Cell Membrane is the permeability barrier that controls what moves into and out of the cell.'},
 
-  {sec:'2.1–2.2', kicker:'2.2 Cell Clinic — Rooms 6 & 7', text:'Room 6 involves a bacterial infection where enzymes are released to destroy it; Room 7 involves a cell that can\'t package its enzymes and bile. In order (Room 6, then Room 7), which organelles are involved?', opts:[
+  {lvl:'A', sec:'2.1–2.2', kicker:'2.2 Cell Clinic — Rooms 6 & 7', text:'Room 6 involves a bacterial infection where enzymes are released to destroy it; Room 7 involves a cell that can\'t package its enzymes and bile. In order (Room 6, then Room 7), which organelles are involved?', opts:[
     'Ribosome, then Peroxisome','Golgi Apparatus, then Lysosome','Lysosome, then Golgi Apparatus','Mitochondrion, then Nucleus'
   ], correct:2, explain:'Room 6 = Lysosome (hydrolytic enzymes break things down). Room 7 = Golgi Apparatus (packages and ships enzymes/bile onward).'},
 
-  {sec:'2.3', kicker:'2.3 Job of the membrane', text:'What does "selectively permeable" mean?', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Job of the membrane', text:'What does "selectively permeable" mean?', opts:[
     'The membrane lets nothing in or out.','The membrane only lets water through.','The membrane chooses what can enter and exit the cell.','The membrane lets everything pass freely.'
   ], correct:2, explain:'Selective = it discriminates. Some things pass easily, some need help, and some can\'t pass at all.'},
-  {sec:'2.3', kicker:'2.3 Fluid mosaic model', text:'In the "fluid mosaic" model, what does "mosaic" refer to?', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Fluid mosaic model', text:'In the "fluid mosaic" model, what does "mosaic" refer to?', opts:[
     'Carbohydrates form colorful patterns.','The membrane has two layers.','The membrane is made of many different macromolecules.','Proteins and lipids move sideways.'
   ], correct:2, explain:'Mosaic = made of many different pieces. "Fluid" is the part about lipids and proteins shifting sideways.'},
-  {sec:'2.3', kicker:'2.3 Fluid mosaic model', text:'Which part of the membrane moves faster sideways, and why?', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Fluid mosaic model', text:'Which part of the membrane moves faster sideways, and why?', opts:[
     'Lipids, because they are smaller than proteins.','Nothing moves; the membrane is rigid.','Carbohydrates, because they are on the outside.','Proteins, because they are larger than lipids.'
   ], correct:0, explain:'Both lipids and proteins shift laterally, but the smaller lipids move faster.'},
-  {sec:'2.3', kicker:'2.3 Membrane components', text:'Which macromolecule is NOT part of the cell membrane?', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Membrane components', text:'Which macromolecule is NOT part of the cell membrane?', opts:[
     'Nucleic acids','Proteins','Carbohydrates','Lipids'
   ], correct:0, explain:'The membrane has lipids, proteins, and carbohydrates. Nucleic acids are the one left out.'},
-  {sec:'2.3', kicker:'2.3 Phospholipid — Diagram', text:'On this phospholipid, which part is hydrophilic?', diagram:'phospholipid', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Phospholipid — Diagram', text:'On this phospholipid, which part is hydrophilic?', diagram:'phospholipid', opts:[
     'The head (phosphate group + glycerol)','The unsaturated tail','The saturated tail','Both fatty acid tails'
   ], correct:0, explain:'The head is polar, so it interacts well with water (also polar). The fatty acid tails are nonpolar and hydrophobic.'},
-  {sec:'2.3', kicker:'2.3 Phospholipid', text:'The two tails of a phospholipid are best described as:', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Phospholipid', text:'The two tails of a phospholipid are best described as:', opts:[
     'Fatty acids, one saturated and one unsaturated, both nonpolar','Two phosphate groups, both polar','Carbohydrate chains used as ID tags','Glycerol chains that attract water'
   ], correct:0, explain:'The tails are fatty acids (one saturated, one unsaturated). They are nonpolar, so they are hydrophobic.'},
-  {sec:'2.3', kicker:'2.3 Bilayer — Diagram', text:'Why do the tails in this bilayer point toward each other in the middle?', diagram:'bilayer', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Bilayer — Diagram', text:'Why do the tails in this bilayer point toward each other in the middle?', diagram:'bilayer', opts:[
     'They are hydrophilic and are attracted to each other.','Cholesterol pulls them together.','They are charged and repel the heads.','They are hydrophobic, so they fold inward away from the water on both sides.'
   ], correct:3, explain:'Both sides of the membrane are watery (cytoplasm inside, interstitial fluid outside), so the hydrophobic tails tuck into the middle.'},
-  {sec:'2.3', kicker:'2.3 Bilayer', text:'The fluid between cells, such as blood and lymph, is called:', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Bilayer', text:'The fluid between cells, such as blood and lymph, is called:', opts:[
     'Interstitial fluid','Cytosolic fluid','Glycerol','Cytoplasm'
   ], correct:0, explain:'Interstitial fluid is outside the cells (extracellular). Cytoplasm/cytosolic fluid is inside. Both are mostly water.'},
-  {sec:'2.3', kicker:'2.3 Cholesterol', text:'What is cholesterol\'s job in the cell membrane?', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Cholesterol', text:'What is cholesterol\'s job in the cell membrane?', opts:[
     'It forms the phospholipid heads.','It keeps fluidity balanced: not too much movement, and no solidifying in the cold.','It transports glucose into the cell.','It acts as an ID tag for cell recognition.'
   ], correct:1, explain:'Cholesterol stops phospholipids from moving too freely and stops them from packing too closely at low temperatures.'},
-  {sec:'2.3', kicker:'2.3 Cholesterol', text:'Where is cholesterol found in the membrane?', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Cholesterol', text:'Where is cholesterol found in the membrane?', opts:[
     'Only on peripheral proteins','In the hydrophobic middle, among the fatty acid tails','Attached to carbohydrates on the outside','Floating in the cytoplasm'
   ], correct:1, explain:'Cholesterol is a lipid and is hydrophobic, so it sits in the hydrophobic region.'},
-  {sec:'2.3', kicker:'2.3 Membrane proteins — Diagram', text:'According to the lecture, what makes a protein "integral"?', diagram:'parts', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Membrane proteins — Diagram', text:'According to the lecture, what makes a protein "integral"?', diagram:'parts', opts:[
     'It is built into the hydrophobic middle, either all the way across or partway.','It only touches the phosphate heads.','It has a carbohydrate attached.','It is found only inside the cell.'
   ], correct:0, explain:'Integral proteins are integrated into the hydrophobic region. Peripheral proteins sit loosely on the surface.'},
-  {sec:'2.3', kicker:'2.3 Membrane proteins', text:'According to the lecture and slides, a peripheral protein is:', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Membrane proteins', text:'According to the lecture and slides, a peripheral protein is:', opts:[
     'Spanning the membrane from inside to outside','A lipid with a sugar attached','Not embedded; loosely bound to the membrane surface or to other proteins','Always a transport protein'
   ], correct:2, explain:'"Peripheral" = on the edge. (The 2.6 worksheet uses different categories, so ask which version the test uses.)'},
-  {sec:'2.3', kicker:'2.3 Membrane proteins', text:'Which membrane protein function is the main focus of this unit?', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Membrane proteins', text:'Which membrane protein function is the main focus of this unit?', opts:[
     'Transport','Signal transduction','Intercellular joining','Attachment to the cytoskeleton'
   ], correct:0, explain:'Transport is this unit\'s focus. Enzymatic activity comes back in Unit 3.'},
-  {sec:'2.3', kicker:'2.3 Carbohydrates', text:'A carbohydrate chain attached to a protein is called a:', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Carbohydrates', text:'A carbohydrate chain attached to a protein is called a:', opts:[
     'Aquaporin','Phospholipid','Glycoprotein','Glycolipid'
   ], correct:2, explain:'"Glyco" = carbohydrate. Attached to a protein = glycoprotein; attached to a lipid = glycolipid.'},
-  {sec:'2.3', kicker:'2.3 Carbohydrates', text:'What is the main job of carbohydrates on the membrane?', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Carbohydrates', text:'What is the main job of carbohydrates on the membrane?', opts:[
     'Cell-to-cell recognition (ID tags)','Storing genetic information','Moving water into the cell','Keeping the membrane from freezing'
   ], correct:0, explain:'Carbohydrate chains, mostly on the outside, help cells recognize each other.'},
-  {sec:'2.3', kicker:'2.3 Selective permeability — Diagram', text:'Which of these crosses the phospholipid bilayer most easily on its own?', diagram:'permeability', opts:[
+  {lvl:'A', sec:'2.3', kicker:'2.3 Selective permeability — Diagram', text:'Which of these crosses the phospholipid bilayer most easily on its own?', diagram:'permeability', opts:[
     'A large protein','A charged ion','Oxygen gas','Glucose'
   ], correct:2, explain:'Gases are small and nonpolar, so they pass easily. Glucose is large, ions are charged, and proteins are large.'},
-  {sec:'2.3', kicker:'2.3 Selective permeability', text:'How does water move across the phospholipid bilayer on its own?', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Selective permeability', text:'How does water move across the phospholipid bilayer on its own?', opts:[
     'Only by attaching to cholesterol.','It crosses faster than any other molecule.','It can\'t cross at all.','Some gets through, but slowly and not in large amounts.'
   ], correct:3, explain:'Water is small but polar, so it crosses the bilayer poorly. Aquaporins let large amounts through.'},
-  {sec:'2.3', kicker:'2.3 Selective permeability', text:'"Large and in charge" is a hint for remembering which molecules:', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Selective permeability', text:'"Large and in charge" is a hint for remembering which molecules:', opts:[
     'Cross the bilayer the fastest','Act as ID tags','Make up the phospholipid heads','Cannot cross the bilayer on their own'
   ], correct:3, explain:'Large polar molecules and charged particles are blocked by the hydrophobic middle and need a transport protein.'},
-  {sec:'2.3', kicker:'2.3 Transport proteins', text:'Cells need glucose, but it can\'t pass between phospholipids. How does it get in?', opts:[
+  {lvl:'A', sec:'2.3', kicker:'2.3 Transport proteins', text:'Cells need glucose, but it can\'t pass between phospholipids. How does it get in?', opts:[
     'It dissolves in the fatty acid tails','It attaches to a glycolipid','Cholesterol carries it','Through a transport protein'
   ], correct:3, explain:'Glucose is too large for the bilayer, so it needs a transport protein.'},
-  {sec:'2.3', kicker:'2.3 Transport proteins — Diagram', text:'In this diagram, how is the carrier protein (right) different from the channel protein (left)?', diagram:'channelCarrier', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Transport proteins — Diagram', text:'In this diagram, how is the carrier protein (right) different from the channel protein (left)?', diagram:'channelCarrier', opts:[
     'The carrier moves only water.','The carrier is peripheral; the channel is integral.','The carrier binds the material and changes shape; the channel stays open like a tunnel.','There is no difference.'
   ], correct:2, explain:'Channels are open hydrophilic tunnels. Carriers bind a specific material, then change shape to shuttle it across.'},
-  {sec:'2.3', kicker:'2.3 Transport proteins', text:'An aquaporin is:', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Transport proteins', text:'An aquaporin is:', opts:[
     'A carrier protein for glucose','A glycoprotein ID tag','A type of cholesterol','A channel protein that lets large amounts of water in and out'
   ], correct:3, explain:'Aquaporins are water channels. Water can cross the bilayer on its own, but only slowly.'},
-  {sec:'2.3', kicker:'2.3 Transport proteins', text:'Which statement about transport proteins is true?', opts:[
+  {lvl:'R', sec:'2.3', kicker:'2.3 Transport proteins', text:'Which statement about transport proteins is true?', opts:[
     'Any transport protein can move any molecule.','They are integral, transmembrane proteins, and each is specific to what it transports.','They are peripheral proteins on the outer surface.','They are made of phospholipids.'
   ], correct:1, explain:'Transport proteins span the whole membrane, and each one only moves certain materials.'},
 
-  {sec:'2.7', kicker:'2.7 Passive Transport', text:'Which statement is true of ALL passive transport?', opts:[
+  {lvl:'R', sec:'2.7', kicker:'2.7 Passive Transport', text:'Which statement is true of ALL passive transport?', opts:[
     'It always uses a transport protein.','It only moves water.','It needs no energy from the cell.','It moves materials from low to high concentration.'
   ], correct:2, explain:'Passive transport never uses the cell\'s energy. Only facilitated diffusion uses a protein, and all passive transport goes high → low.'},
-  {sec:'2.7', kicker:'2.7 Simple Diffusion', text:'A drop of food coloring spreads through a glass of still water until the color is even. What is the even state called?', opts:[
+  {lvl:'A', sec:'2.7', kicker:'2.7 Simple Diffusion', text:'A drop of food coloring spreads through a glass of still water until the color is even. What is the even state called?', opts:[
     'Equilibrium','Active transport','Concentration gradient','Cytolysis'
   ], correct:0, explain:'Once molecules are evenly spread, the system is at equilibrium. They still move, but with no net change.'},
-  {sec:'2.7', kicker:'2.7 Simple Diffusion', text:'In simple diffusion, molecules move:', opts:[
+  {lvl:'R', sec:'2.7', kicker:'2.7 Simple Diffusion', text:'In simple diffusion, molecules move:', opts:[
     'From low concentration to high concentration','Only through channel proteins','Only when ATP is present','From high concentration to low concentration'
   ], correct:3, explain:'Diffusion runs down the concentration gradient, high → low, with no energy.'},
-  {sec:'2.7', kicker:'2.7 Facilitated Diffusion', text:'Glucose enters a cell through a carrier protein, moving from high to low concentration. What kind of transport is this?', opts:[
+  {lvl:'A', sec:'2.7', kicker:'2.7 Facilitated Diffusion', text:'Glucose enters a cell through a carrier protein, moving from high to low concentration. What kind of transport is this?', opts:[
     'Facilitated diffusion (passive)','Endocytosis','Primary active transport','Simple diffusion'
   ], correct:0, explain:'A protein is helping, but it\'s high → low with no energy, so it\'s facilitated diffusion, which is passive.'},
-  {sec:'2.7', kicker:'2.7 Facilitated Diffusion', text:'An ion channel is closed. There is much more of the ion outside the cell than inside. What happens?', opts:[
+  {lvl:'A', sec:'2.7', kicker:'2.7 Facilitated Diffusion', text:'An ion channel is closed. There is much more of the ion outside the cell than inside. What happens?', opts:[
     'Ions flow out.','The cell uses ATP to force it open.','Ions flow in anyway.','No ions flow through that channel until it opens.'
   ], correct:3, explain:'Gated channels can open and close. A closed channel lets nothing through, even with a gradient.'},
-  {sec:'2.8', kicker:'2.7–2.8 Osmosis', text:'Osmosis is best described as:', opts:[
+  {lvl:'R', sec:'2.8', kicker:'2.7–2.8 Osmosis', text:'Osmosis is best described as:', opts:[
     'Movement of solutes from low to high concentration','Movement of water from where there\'s more water to where there\'s less water','Movement of water using ATP','A cell engulfing a large particle'
   ], correct:1, explain:'Osmosis is diffusion of water: more water → less water, no energy.'},
-  {sec:'2.8', kicker:'2.8 Tonicity — Diagram', text:'In the middle panel, water leaves the cell and it shrinks. The solution around it is:', diagram:'tonicity', opts:[
+  {lvl:'R', sec:'2.8', kicker:'2.8 Tonicity — Diagram', text:'In the middle panel, water leaves the cell and it shrinks. The solution around it is:', diagram:'tonicity', opts:[
     'Equilibrium','Isotonic','Hypertonic','Hypotonic'
   ], correct:2, explain:'Hyper = more solute outside, so water moves out toward the solute and the cell shrinks.'},
-  {sec:'2.8', kicker:'2.8 Tonicity', text:'A cell\'s inside is 1% salt. It is placed in a 4% salt solution. Which way does water move? (original numbers)', opts:[
+  {lvl:'A', sec:'2.8', kicker:'2.8 Tonicity', text:'A cell\'s inside is 1% salt. It is placed in a 4% salt solution. Which way does water move? (original numbers)', opts:[
     'Water can\'t cross the membrane','Out of the cell','No net movement','Into the cell'
   ], correct:1, explain:'The solution has more solute, so it\'s hypertonic. Water moves toward the solute, out of the cell.'},
-  {sec:'2.8', kicker:'2.8 Tonicity', text:'The same 1%-salt cell is placed in a 0.2% salt solution. What happens to an animal cell?', opts:[
+  {lvl:'A', sec:'2.8', kicker:'2.8 Tonicity', text:'The same 1%-salt cell is placed in a 0.2% salt solution. What happens to an animal cell?', opts:[
     'It undergoes plasmolysis.','Water moves out; it shrivels.','Nothing changes.','Water moves in; it swells and may burst (cytolysis).'
   ], correct:3, explain:'Less solute outside = hypotonic. Water rushes in, and with no cell wall an animal cell can burst.'},
-  {sec:'2.8', kicker:'2.8 Tonicity', text:'A plant cell in a hypotonic solution becomes:', opts:[
+  {lvl:'A', sec:'2.8', kicker:'2.8 Tonicity', text:'A plant cell in a hypotonic solution becomes:', opts:[
     'Shriveled','Turgid (firm against its cell wall)','Plasmolyzed','Burst (cytolysis)'
   ], correct:1, explain:'Water rushes in, but the cell wall stops it from bursting. The cell presses firmly against the wall, which is healthy for a plant.'},
-  {sec:'2.8', kicker:'2.8 Tonicity', text:'A wilting plant cell\'s membrane has pulled away from its cell wall. This is:', opts:[
+  {lvl:'A', sec:'2.8', kicker:'2.8 Tonicity', text:'A wilting plant cell\'s membrane has pulled away from its cell wall. This is:', opts:[
     'Turgor, caused by an isotonic environment','Endocytosis','Plasmolysis, caused by a hypertonic environment','Cytolysis, caused by a hypotonic environment'
   ], correct:2, explain:'In a hypertonic solution water leaves, and the membrane shrinks away from the wall. That\'s plasmolysis.'},
-  {sec:'2.8', kicker:'2.8 Tonicity', text:'"Isotonic" means:', opts:[
+  {lvl:'A', sec:'2.8', kicker:'2.8 Tonicity', text:'"Isotonic" means:', opts:[
     'Equal solute concentrations, so no net water movement','The cell has a cell wall','Less solute outside the cell','More solute outside the cell'
   ], correct:0, explain:'Iso = same. Water still moves both ways, but there\'s no net change and the cell stays the same size.'},
-  {sec:'2.10', kicker:'2.10 SA:V — Diagram', text:'What is the surface area to volume ratio of a 4 cm cube? (SA = l × w × 6, V = l × w × h)', diagram:'cubes', opts:[
+  {lvl:'A', sec:'2.10', kicker:'2.10 SA:V — Diagram', text:'What is the surface area to volume ratio of a 4 cm cube? (SA = l × w × 6, V = l × w × h)', diagram:'cubes', opts:[
     '1:1','3:2','6:1','2:1'
   ], correct:1, explain:'SA = 4×4×6 = 96. V = 4×4×4 = 64. 96:64 simplifies to 3:2.'},
-  {sec:'2.10', kicker:'2.10 SA:V', text:'As a cube (or cell) gets larger, its surface area to volume ratio:', opts:[
+  {lvl:'R', sec:'2.10', kicker:'2.10 SA:V', text:'As a cube (or cell) gets larger, its surface area to volume ratio:', opts:[
     'Becomes zero','Stays the same','Increases, because surface area grows faster','Decreases, because volume grows faster than surface area'
   ], correct:3, explain:'Both grow, but volume grows faster, so there\'s less membrane per amount of cell.'},
-  {sec:'2.10', kicker:'2.10 SA:V', text:'Which cell can get rid of its wastes by diffusion most efficiently?', opts:[
+  {lvl:'A', sec:'2.10', kicker:'2.10 SA:V', text:'Which cell can get rid of its wastes by diffusion most efficiently?', opts:[
     'A small cell, because it has a larger SA:V ratio','A large cell, because it has more surface area in total','They are all equally efficient','A large cell, because it has more volume'
   ], correct:0, explain:'More membrane relative to its inside means materials reach and leave the whole cell faster.'},
-  {sec:'2.10', kicker:'2.10 Agar Cubes', text:'In the agar cube experiment, pink agar turns clear as acid diffuses in. After the same amount of time, which cube still has the most pink in its center?', opts:[
+  {lvl:'A', sec:'2.10', kicker:'2.10 Agar Cubes', text:'In the agar cube experiment, pink agar turns clear as acid diffuses in. After the same amount of time, which cube still has the most pink in its center?', opts:[
     'All cubes are equally pink','The smallest cube','The largest cube','None, since all cubes turn clear instantly'
   ], correct:2, explain:'Diffusion can\'t reach the center of a big cube as quickly. That\'s why cells stay small.'},
-  {sec:'2.11', kicker:'2.11 Active Transport', text:'Which is a defining feature of active transport?', opts:[
+  {lvl:'R', sec:'2.11', kicker:'2.11 Active Transport', text:'Which is a defining feature of active transport?', opts:[
     'It happens only through open channels.','It only moves water.','It moves substances from high to low with no energy.','It moves substances against the concentration gradient using ATP.'
   ], correct:3, explain:'Active = low → high (against the gradient), powered by ATP, usually by a carrier protein or pump.'},
-  {sec:'2.11', kicker:'2.11 Symport & Antiport', text:'A transport protein moves one molecule into the cell while moving a different one out. It is a:', opts:[
+  {lvl:'R', sec:'2.11', kicker:'2.11 Symport & Antiport', text:'A transport protein moves one molecule into the cell while moving a different one out. It is a:', opts:[
     'Antiport','Vesicle','Symport','Channel protein'
   ], correct:0, explain:'Anti = opposite directions. Symport moves both the same way.'},
-  {sec:'2.11', kicker:'2.11 Na⁺/K⁺ Pump — Diagram', text:'Each cycle, the Na⁺/K⁺ pump moves:', diagram:'nakpump', opts:[
+  {lvl:'R', sec:'2.11', kicker:'2.11 Na⁺/K⁺ Pump — Diagram', text:'Each cycle, the Na⁺/K⁺ pump moves:', diagram:'nakpump', opts:[
     '3 Na⁺ out and 2 K⁺ in','2 Na⁺ out and 3 K⁺ in','3 Na⁺ in and 2 K⁺ out','1 Na⁺ out and 1 K⁺ in'
   ], correct:0, explain:'3 sodium out, 2 potassium in, using ATP. More positive charge goes out than in, so it\'s an electrogenic pump.'},
-  {sec:'2.11', kicker:'2.11 Types of Active Transport', text:'The Na⁺/K⁺ pump is an example of:', opts:[
+  {lvl:'R', sec:'2.11', kicker:'2.11 Types of Active Transport', text:'The Na⁺/K⁺ pump is an example of:', opts:[
     'Facilitated diffusion','Primary active transport','Secondary active transport','Osmosis'
   ], correct:1, explain:'It uses ATP directly, which is what makes it primary.'},
-  {sec:'2.11', kicker:'2.11 Types of Active Transport', text:'Which describes secondary active transport (cotransport)?', opts:[
+  {lvl:'R', sec:'2.11', kicker:'2.11 Types of Active Transport', text:'Which describes secondary active transport (cotransport)?', opts:[
     'It uses an existing electrochemical gradient, not ATP directly, to move a molecule against its gradient.','It moves molecules only from high to low.','It uses ATP directly to pump ions.','It moves water through aquaporins.'
   ], correct:0, explain:'Cotransport rides on a gradient (like sodium\'s) instead of spending ATP directly.'},
-  {sec:'2.11', kicker:'2.11 Cotransport', text:'Why does a drink with salt AND glucose help patients losing fluids from severe diarrhea?', opts:[
+  {lvl:'A', sec:'2.11', kicker:'2.11 Cotransport', text:'Why does a drink with salt AND glucose help patients losing fluids from severe diarrhea?', opts:[
     'Salt kills the bacteria causing it.','Glucose blocks the Na⁺/K⁺ pump.','It makes the gut hypertonic so water leaves the body.','Sodium–glucose cotransporters pull both in together, helping the gut absorb them (and water follows).'
   ], correct:3, explain:'The sodium–glucose symport moves both into intestine cells together. This is the medical use mentioned in the lecture.'},
-  {sec:'2.11', kicker:'2.11 Bulk Transport — Diagram', text:'A cell releases proteins by fusing a vesicle from the Golgi with its membrane. This is:', diagram:'bulk', opts:[
+  {lvl:'A', sec:'2.11', kicker:'2.11 Bulk Transport — Diagram', text:'A cell releases proteins by fusing a vesicle from the Golgi with its membrane. This is:', diagram:'bulk', opts:[
     'Endocytosis','Facilitated diffusion','Osmosis','Exocytosis'
   ], correct:3, explain:'Exo = out. The vesicle fuses and releases its contents. Bulk transport requires energy.'},
-  {sec:'2.11', kicker:'2.11 Bulk Transport', text:'Which is NOT one of the three types of endocytosis from the notes?', opts:[
+  {lvl:'R', sec:'2.11', kicker:'2.11 Bulk Transport', text:'Which is NOT one of the three types of endocytosis from the notes?', opts:[
     'Pinocytosis','Receptor-mediated endocytosis','Phagocytosis','Exocytosis'
   ], correct:3, explain:'Exocytosis is the opposite process (secreting). The three types of endocytosis are phagocytosis, pinocytosis, and receptor-mediated endocytosis.'},
-  {sec:'2.11', kicker:'2.11–2.12 Bulk Transport', text:'After a cell takes in a large molecule by endocytosis, which organelle breaks it down?', opts:[
+  {lvl:'A', sec:'2.11', kicker:'2.11–2.12 Bulk Transport', text:'After a cell takes in a large molecule by endocytosis, which organelle breaks it down?', opts:[
     'Cell wall','Nucleus','Lysosome','Ribosome'
-  ], correct:2, explain:'Lysosomes break down large molecules using enzymes (from 2.2).'}
+  ], correct:2, explain:'Lysosomes break down large molecules using enzymes (from 2.2).'},
+
+  /* ---- Apply questions (multi-step; original; built only from the Unit 2 material) ---- */
+  {sec:'2.1–2.2', lvl:'A', kicker:'2.1 Prokaryote vs. Eukaryote — Apply', text:'Cell 1 has no nucleus, one circular loop of DNA, and a cell wall. Cell 2 keeps its DNA in a nucleus and has mitochondria. Which pair of statements is correct?', opts:[
+    'Cell 1 is prokaryotic and reproduces by binary fission; Cell 2 is eukaryotic and has membrane-bound organelles.','Cell 1 is prokaryotic; Cell 2 is also prokaryotic, because mitochondria came from bacteria.','Cell 1 is eukaryotic because it has a cell wall; Cell 2 is prokaryotic because it has DNA.','Both are eukaryotic, since both cells have DNA and ribosomes.'
+  ], correct:0, explain:'No nucleus plus a circular DNA loop (nucleoid) = prokaryote, which divides by binary fission. A nucleus plus membrane-bound organelles = eukaryote. Both cell types have DNA, and prokaryotes can have a cell wall, so those facts don\'t decide it.'},
+
+  {sec:'2.1–2.2', lvl:'A', kicker:'2.1 Endosymbiosis — Apply', text:'A researcher finds a eukaryotic cell that has mitochondria but no chloroplasts. Using the two-event version of Endosymbiosis Theory, what is the best explanation?', opts:[
+    'It engulfed a cyanobacterium but never an α-proteobacterium.','Mitochondria come from engulfed cyanobacteria, so it must have skipped the chloroplast step on purpose.','It went through the first engulfing event (α-proteobacterium → mitochondrion) but never engulfed a cyanobacterium.','It had chloroplasts first and then lost them, because the chloroplast came before the mitochondrion.'
+  ], correct:2, explain:'In the two-event version the mitochondrion comes first (from an α-proteobacterium) and the chloroplast second (from a cyanobacterium). A cell with only mitochondria stopped after the first event.'},
+
+  {sec:'2.1–2.2', lvl:'A', kicker:'2.2 Organelles — Apply', text:'A mutation stops a cell\'s lysosomes from working. Which problem would you most expect to see building up inside the cell?', opts:[
+    'Hydrogen peroxide that was never broken down','Ribosomes that were never assembled','Lipids and hormones that were never made','Cell waste and denatured proteins that were never broken down'
+  ], correct:3, explain:'Lysosomes use hydrolytic enzymes to break down cell waste and denatured proteins. Hydrogen peroxide is the peroxisome\'s job (catalase), ribosome synthesis is the nucleolus, and lipid/hormone synthesis is the smooth ER.'},
+
+  {sec:'2.1–2.2', lvl:'A', kicker:'2.2 Organelles — Apply', text:'A cell\'s DNA looks normal and its rough ER looks normal, but it cannot build new ribosomes. Which organelle is most likely the problem, and what will happen to the cell\'s protein production?', opts:[
+    'The nucleolus; protein production is unaffected because the rough ER makes the proteins.','The smooth ER; protein production drops because it assembles the ribosomes.','The nucleolus; protein production drops because ribosomes are where proteins are made.','The Golgi apparatus; protein production drops because it makes the ribosomes.'
+  ], correct:2, explain:'The nucleolus is the site of ribosome synthesis. Ribosomes are where proteins are made (free or attached to the rough ER), so fewer ribosomes means less protein. The rough ER can\'t make proteins without ribosomes attached.'},
+
+  {sec:'2.3', lvl:'A', kicker:'2.3 Cholesterol — Apply', text:'A membrane is chilled and its phospholipids begin to pack too closely together. Which molecule keeps the membrane from solidifying, and where does it sit?', opts:[
+    'A glycoprotein, in the phosphate-head layer','A peripheral protein, loosely bound to the surface','Cholesterol, in the hydrophobic middle among the fatty acid tails','Cholesterol, on the outer surface attached to carbohydrate chains'
+  ], correct:2, explain:'Cholesterol is a lipid and hydrophobic, so it sits in the hydrophobic middle. There it stops phospholipids from moving too freely and from packing too closely (solidifying) in the cold.'},
+
+  {sec:'2.3', lvl:'A', kicker:'2.3 Selective permeability — Apply', text:'Oxygen, glucose, and a sodium ion (Na⁺) are placed outside a plain phospholipid bilayer that has no proteins in it. What happens?', opts:[
+    'Oxygen and Na⁺ both cross because they are small; glucose is blocked.','Oxygen crosses easily; glucose and Na⁺ are blocked.','All three cross, just at different speeds.','Glucose crosses because the cell needs it; oxygen and Na⁺ are blocked.'
+  ], correct:1, explain:'Gases are small and nonpolar, so they pass easily. Glucose is large and polar, and ions are charged ("large and in charge"), so both need a transport protein. A cell\'s need for a molecule doesn\'t let it through the bilayer.'},
+
+  {sec:'2.3', lvl:'A', kicker:'2.3 Aquaporins — Apply', text:'A cell is changed so that it can no longer make aquaporins. Which prediction is best?', opts:[
+    'Water crosses faster, because nothing is in the way.','No water can cross the membrane at all.','Glucose can no longer enter, because aquaporins carry glucose.','Some water still crosses the bilayer, but slowly and not in large amounts.'
+  ], correct:3, explain:'Water is small but polar, so a little crosses the bilayer on its own, slowly. Aquaporins are channel proteins that let large amounts of water through. They don\'t carry glucose.'},
+
+  {sec:'2.3', lvl:'A', kicker:'2.3 Membrane proteins — Apply', text:'A cell has a carrier protein for glucose. A different large molecule, molecule X, is outside the cell. What is the best prediction?', opts:[
+    'Molecule X can\'t use the glucose carrier, because each transport protein is specific to what it moves.','Molecule X will use the carrier, but only after cholesterol changes its shape.','Molecule X can use it, because any transport protein can move any large molecule.','Molecule X will dissolve in the fatty acid tails and cross anyway.'
+  ], correct:0, explain:'Transport proteins are integral, transmembrane proteins, and each one only moves certain materials. A large molecule can\'t slip through the hydrophobic middle either.'},
+
+  {sec:'2.3', lvl:'A', kicker:'2.3 Carbohydrates — Apply', text:'The carbohydrate chains on the outside of a cell\'s membrane are removed. Which membrane job is most directly affected?', opts:[
+    'Cell-to-cell recognition (the cell\'s ID tags)','Keeping phospholipid tails from packing too closely','Letting large amounts of water cross','Making ATP'
+  ], correct:0, explain:'Carbohydrate chains attached to lipids or proteins, mostly on the outside, work as ID tags for cell recognition. Water channels are aquaporins, fluidity balance is cholesterol, and ATP is made in the mitochondrion.'},
+
+  {sec:'2.7', lvl:'A', kicker:'2.7 Facilitated Diffusion — Apply', text:'A cell has glucose carrier proteins. Glucose is higher outside than inside, but the cell has run out of ATP. What happens to glucose?', opts:[
+    'It moves out of the cell, because the carrier can\'t work without ATP.','It still moves in by facilitated diffusion, because it goes high → low and needs no ATP.','It stops moving, because every carrier protein needs ATP.','It moves in only by simple diffusion through the bilayer.'
+  ], correct:1, explain:'Facilitated diffusion uses a protein, but the material still moves down its gradient (high → low), so it is passive and uses no ATP. Glucose is too large to cross the bilayer on its own.'},
+
+  {sec:'2.7', lvl:'A', kicker:'2.7 Passive vs. Active — Apply', text:'Substance X starts at 8 units inside a cell and 2 units outside. After 30 minutes it is 10 units inside and 1 unit outside. When the cell\'s ATP is blocked, nothing moves. What kind of transport is this?', opts:[
+    'Osmosis: X is moving from where there is more water to less.','Active transport: X moved against its gradient and needed ATP.','Simple diffusion: X moved until it reached equilibrium.','Facilitated diffusion: X moved through a protein.'
+  ], correct:1, explain:'X moved from the lower concentration (outside) to the higher concentration (inside), against its gradient, and only with ATP. That is active transport. Passive transport never moves things low → high.'},
+
+  {sec:'2.7', lvl:'A', kicker:'2.7 Passive vs. Active — Apply', text:'A student says, "Facilitated diffusion uses a protein, so it must be active transport." Which correction is best?', opts:[
+    'Any process that uses a protein is active, so the student is right.','It is passive only if the protein is a channel, never a carrier.','Direction and energy decide it: high → low with no ATP is passive, even when a protein helps.','Facilitated diffusion is active because it moves water.'
+  ], correct:2, explain:'The test for passive vs. active is the direction (down or against the gradient) and whether the cell spends ATP, not whether a protein is involved.'},
+
+  {sec:'2.8', lvl:'A', kicker:'2.8 Tonicity — Apply', text:'An animal cell and a plant cell, each 1% salt inside, are placed in a 0.1% salt solution. Which pair of results is correct?', opts:[
+    'The animal cell swells and may burst (cytolysis); the plant cell becomes turgid.','Both cells shrink, because water moves toward the salt.','Both cells burst, because the solution is hypotonic.','The animal cell becomes turgid; the plant cell bursts.'
+  ], correct:0, explain:'Less solute outside = hypotonic, so water moves in. An animal cell has no wall and can burst. A plant cell\'s wall holds it back, so it presses firmly against the wall (turgid), which is healthy.'},
+
+  {sec:'2.8', lvl:'A', kicker:'2.8 Tonicity — Apply', text:'After 20 minutes in a solution, a cell has gained mass. What can you conclude?', opts:[
+    'The solution was isotonic, because the cell changed size.','Water moved in, so the solution was hypotonic to the cell (less solute outside).','Solutes moved out of the cell, so the solution had more solute.','Water moved out, so the solution was hypertonic to the cell.'
+  ], correct:1, explain:'A gain in mass means net water movement into the cell. Water moves toward more solute, so the cell had more solute than the solution: the solution was hypotonic.'},
+
+  {sec:'2.8', lvl:'A', kicker:'2.8 Tonicity — Apply', text:'A cell has 2% sugar inside, and sugar can\'t cross its membrane. It is placed in three solutions: A = 5% sugar, B = 2% sugar, C = 0.5% sugar. Which order ranks them from the most water moving INTO the cell to the least (or most leaving)?', opts:[
+    'C, then A, then B','C, then B, then A','B, then C, then A','A, then B, then C'
+  ], correct:1, explain:'C is hypotonic (water rushes in), B is isotonic (no net movement), and A is hypertonic (water leaves). So the order from most water in to most water out is C, B, A.'},
+
+  {sec:'2.8', lvl:'A', kicker:'2.8 Tonicity — Apply', text:'Wilted lettuce is placed in plain water and becomes crisp. What best explains this?', opts:[
+    'Solutes moved out of the cells by active transport.','The cells burst (cytolysis), which made the lettuce crisp.','Water moved out of the cells, which made them plasmolyzed and firm.','Water moved into the cells (a hypotonic environment), making them turgid against their cell walls.'
+  ], correct:3, explain:'Plain water has less solute than the cells, so water moves in by osmosis. The cell wall stops bursting, and the cell presses firmly against it (turgid), which makes the plant crisp.'},
+
+  {sec:'2.8', lvl:'A', kicker:'2.8 Isotonic — Apply', text:'A cell sits in an isotonic solution. A student says, "No water is moving at all." Which response is best?', opts:[
+    'Not quite: water still moves both ways, but there is no net movement, so the cell stays the same size.','Correct: but only because the cell has a cell wall.','Not quite: water moves out of the cell until the cell shrinks.','Correct: isotonic means water movement stops completely.'
+  ], correct:0, explain:'Isotonic means equal solute concentrations. Molecules still move, but in equal amounts both ways, so there is no net change.'},
+
+  {sec:'2.10', lvl:'A', kicker:'2.10 SA:V — Apply', text:'Cell X is modeled as a 3 cm cube and Cell Y as a 5 cm cube. (SA = l × w × 6, V = l × w × h.) Which statement is correct?', opts:[
+    'Both have the same SA:V ratio, because both are cubes.','Y has the larger SA:V ratio, because it has more total surface area.','X has the larger SA:V ratio (6:5 compared with 2:1), so it exchanges materials more efficiently.','X has the larger SA:V ratio (2:1 compared with 6:5), so it exchanges materials more efficiently.'
+  ], correct:3, explain:'X: SA = 3×3×6 = 54, V = 27, ratio 2:1. Y: SA = 5×5×6 = 150, V = 125, ratio 6:5. Y has more total surface area, but less membrane per amount of inside, so X is more efficient.'},
+
+  {sec:'2.10', lvl:'A', kicker:'2.10 SA:V — Apply', text:'A cell grows from a 1 cm cube to a 2 cm cube. Which description of the change is correct?', opts:[
+    'Surface area grows 4 times and volume grows 8 times, so the ratio rises from 3:1 to 6:1.','Surface area and volume both double, so the ratio stays the same.','Surface area grows 4 times (6 → 24) and volume grows 8 times (1 → 8), so the SA:V ratio falls from 6:1 to 3:1.','Surface area grows 8 times and volume grows 4 times, so the ratio rises.'
+  ], correct:2, explain:'1 cm cube: SA = 6, V = 1. 2 cm cube: SA = 24, V = 8. Volume grows faster than surface area, so the SA:V ratio gets smaller.'},
+
+  {sec:'2.10', lvl:'A', kicker:'2.10 SA:V — Apply', text:'A growing cell\'s wastes are building up faster than they can diffuse out. Which response best fits what you know about SA:V?', opts:[
+    'Nothing would help, because SA:V doesn\'t affect waste removal.','Making its volume bigger would speed up diffusion.','Dividing into two smaller cells would give it back a larger SA:V ratio.','Growing larger would give it more membrane per amount of inside.'
+  ], correct:2, explain:'As a cell gets bigger, volume outgrows surface area. Smaller cells have more membrane relative to their inside, so diffusion reaches the whole cell faster. That\'s why large cells usually divide or stop growing.'},
+
+  {sec:'2.11', lvl:'A', kicker:'2.11 Cotransport — Apply', text:'In an intestine cell, sodium is high outside and low inside. One protein brings glucose into the cell, against its gradient, at the same time as sodium moves in. How is this best classified?', opts:[
+    'Exocytosis, because a vesicle is used','Facilitated diffusion, because a protein is used','Primary active transport (an antiport) that uses ATP directly','Secondary active transport (a symport) that uses sodium\'s gradient instead of using ATP directly'
+  ], correct:3, explain:'Both molecules move the same way (symport), and glucose goes against its gradient by riding on sodium\'s gradient. That is secondary active transport, or cotransport.'},
+
+  {sec:'2.11', lvl:'A', kicker:'2.11 Active Transport — Apply', text:'A poison shuts down a cell\'s ATP supply. Which prediction is best?', opts:[
+    'The Na⁺/K⁺ pump stops, while simple diffusion, facilitated diffusion, and osmosis keep going.','All transport across the membrane stops.','Facilitated diffusion stops because it uses a protein.','Osmosis stops, but the Na⁺/K⁺ pump keeps going.'
+  ], correct:0, explain:'Active transport uses ATP, so the pump stops. Passive transport (simple diffusion, facilitated diffusion, osmosis) needs no ATP and continues down its gradient.'},
+
+  {sec:'2.11', lvl:'A', kicker:'2.11 Na⁺/K⁺ Pump — Apply', text:'A Na⁺/K⁺ pump runs for 10 cycles. What is the result?', opts:[
+    '30 Na⁺ out and 20 K⁺ in, so more positive charge leaves than enters','30 Na⁺ out and 30 K⁺ in, so the charge is balanced','20 Na⁺ out and 30 K⁺ in, so more positive charge enters than leaves','10 Na⁺ out and 10 K⁺ in, so nothing changes'
+  ], correct:0, explain:'Each cycle moves 3 Na⁺ out and 2 K⁺ in. Ten cycles = 30 out and 20 in, so more positive charge goes out than in (electrogenic).'},
+
+  {sec:'2.11', lvl:'A', kicker:'2.11 Bulk Transport — Apply', text:'A student says, "Endocytosis is passive transport because no pump protein is involved." Which correction is best?', opts:[
+    'The student is right: any process without a pump is passive.','Endocytosis moves water by osmosis, so it uses no ATP.','Endocytosis is passive, but exocytosis is active.','Endocytosis needs ATP, so it is active transport.'
+  ], correct:3, explain:'Bulk transport (endocytosis and exocytosis) requires energy. Passive transport is only simple diffusion, facilitated diffusion, and osmosis.'},
+
+  {sec:'2.11', lvl:'A', kicker:'2.11–2.12 Energy — Apply', text:'Which of these cells is spending energy (ATP) to move material?', opts:[
+    'A cell taking in oxygen from higher to lower concentration','A cell releasing proteins by fusing a vesicle with its membrane (exocytosis)','A cell gaining water in a hypotonic solution','A cell taking in glucose through a carrier protein, high → low'
+  ], correct:1, explain:'Exocytosis is bulk transport and needs energy. Oxygen diffusion, osmosis, and facilitated diffusion are all passive.'}
 ];
 var Q = ALLQ.slice();
 
+var CURSEC='all';
 var idx = 0, score = 0, answered = false, missed = [];
 
 function render(){
@@ -699,7 +805,7 @@ function render(){
   document.getElementById('qTotal').textContent = Q.length;
   document.getElementById('scoreLive').textContent = 'Score: '+score;
   document.getElementById('progressFill').style.width = Math.round((idx/Q.length)*100)+'%';
-  document.getElementById('qKicker').textContent = q.kicker;
+  document.getElementById('qKicker').innerHTML = q.kicker+'<span class="lvl-tag '+(q.lvl==='A'?'apply':'')+'">'+(q.lvl==='A'?'Apply':'Recall')+'</span>';
   document.getElementById('qText').textContent = q.text;
 
   var dWrap = document.getElementById('diagramWrap');
@@ -758,7 +864,9 @@ function showResults(){
   else if(pct>=80) msg = 'Strong work. Review the missed ones below and you\'ve got it.';
   else if(pct>=60) msg = 'Good start — a few gaps to close. Check the missed questions below.';
   else msg = 'Worth another pass through the flashcards before the next round.';
-  document.getElementById('finalMsg').textContent = msg+' ('+pct+'%)';
+  var rT=0,aT=0,rM=0,aM=0; Q.forEach(function(x){ if(x.lvl==='A') aT++; else rT++; }); missed.forEach(function(x){ if(x.lvl==='A') aM++; else rM++; });
+  var split = (rT&&aT) ? ' Recall: '+(rT-rM)+'/'+rT+' · Apply: '+(aT-aM)+'/'+aT+'.' : '';
+  document.getElementById('finalMsg').textContent = msg+' ('+pct+'%)'+split;
 
   var list = document.getElementById('missedList');
   list.innerHTML='';
@@ -781,18 +889,24 @@ document.getElementById('btnRetake').addEventListener('click', function(){
   render();
 });
 
+var LVL='all';
+var LVLS=[['all','All levels'],['R','Recall only'],['A','Apply only']];
 var SECS=[['all','All of Unit 2'],['2.1–2.2','2.1–2.2 Cells & Organelles'],['2.3','2.3 Cell Membrane'],['2.7','2.7 Passive Transport'],['2.8','2.8 Osmosis & Tonicity'],['2.10','2.10 Surface Area : Volume'],['2.11','2.11–2.12 Active Transport']];
 function startSec(k){
-  Q = k==='all' ? ALLQ.slice() : ALLQ.filter(function(x){return x.sec===k;});
+  CURSEC=k;
+  Q = ALLQ.filter(function(x){ return (k==='all' || x.sec===k) && (LVL==='all' || x.lvl===LVL); });
   idx=0; score=0; missed=[]; answered=false;
   document.getElementById('resultsArea').style.display='none';
   document.getElementById('quizArea').style.display='block';
   var label=SECS.filter(function(s){return s[0]===k;})[0][1];
-  document.getElementById('heroSub').textContent = Q.length+' questions · '+label+'. Pick a lesson below or take the whole unit.';
+  var lvlName=LVLS.filter(function(l){return l[0]===LVL;})[0][1];
+  document.getElementById('heroSub').textContent = Q.length+' questions · '+label+' · '+lvlName+'. Recall = remember a fact. Apply = use the idea on a new situation (the kind your real tests lean on).';
   Array.prototype.forEach.call(document.getElementById('secPicker').children,function(b){b.classList.toggle('active',b.dataset.k===k);});
   render();
 }
-(function(){ var p=document.getElementById('secPicker');
+(function(){ var lp=document.getElementById('lvlPicker');
+  LVLS.forEach(function(l){ var b=document.createElement('button'); b.textContent=l[1]; b.dataset.l=l[0]; b.onclick=function(){LVL=l[0]; Array.prototype.forEach.call(lp.children,function(x){x.classList.toggle('active',x.dataset.l===LVL);}); startSec(CURSEC);}; if(l[0]==='all') b.classList.add('active'); lp.appendChild(b); });
+  var p=document.getElementById('secPicker');
   SECS.forEach(function(s){ var b=document.createElement('button'); b.textContent=s[1]; b.dataset.k=s[0]; b.onclick=function(){startSec(s[0]);}; p.appendChild(b); });
 })();
 startSec('all');
